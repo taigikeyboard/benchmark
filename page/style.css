@@ -19,13 +19,14 @@
 .taiwanesetaigi { --own: #8a74e8; }
 .taigihakka { --own: #f5cf5a; }
 
-body { max-width: 84rem; margin: 0 auto; padding: 1.5rem 1rem; }
-h1 { font-size: clamp(2rem, 4.5vw, 3.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-align: center; text-wrap: balance; margin: 2.5rem 0 3.5rem; }
-h1 span { display: inline-block; }
+body { max-width: 58rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 5vw, 4rem); }
+h1 { font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-align: center; text-wrap: balance; margin: 2.5rem 0 3.5rem; }
+h1 span { display: inline-block; white-space: nowrap; }
 h2 { font-size: 1.875rem; font-weight: 700; margin: 0; color: var(--accent); }
 h3 { font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem; }
 h3 small { display: block; font-size: 1rem; font-weight: 400; }
-h3 small[lang] { display: inline-block; margin-left: 0.25rem; }
+h3 small[lang], h2 small[lang] { display: inline-block; white-space: nowrap; }
+h3 small[lang] { margin-left: 0.25rem; }
 h2 small { font-size: 1.25rem; font-weight: 400; margin-left: 0.25rem; }
 small { font-size: inherit; color: var(--soft); }
 main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; }
@@ -34,13 +35,14 @@ main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3re
 figure, details { margin: 0; border-top: 1px solid #767676; padding-top: 0.75rem; }
 figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
 .key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.125rem 1.25rem; margin: 0.625rem 0 1.25rem; padding: 0; font-size: 0.8125rem; }
+.key li { white-space: nowrap; }
 .key li::before { content: ""; display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--own); margin-right: 0.375rem; }
 
 .axis, .group { display: grid; grid-template-columns: 5.75rem 1fr; }
 .axis div { position: relative; height: 1.5rem; font-size: 0.75rem; color: var(--soft); font-variant-numeric: tabular-nums; }
 .axis i { position: absolute; font-style: normal; transform: translateX(-50%); }
 .group { position: relative; align-items: center; }
-.name { font-size: 0.875rem; }
+.name { font-size: 0.875rem; white-space: nowrap; }
 .name small { display: block; font-size: 0.8125rem; }
 .plot { position: relative; padding: 1rem 0; border-left: 1px solid var(--soft);
   background: repeating-linear-gradient(to right, transparent 0 calc(var(--step) - 1px), var(--grid) calc(var(--step) - 1px) var(--step)); }
@@ -151,12 +153,22 @@ symbol path { fill: none; stroke: var(--mark); stroke-width: 2.25; stroke-lineca
 footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 2.5rem 0 0; padding: 0; font-size: 0.75rem; color: var(--soft); }
 a { color: inherit; text-underline-offset: 0.2em; }
 
+/* Too narrow for the names in one row, or for two charts side by side. */
+@media (max-width: 56rem) {
+  .halves { grid-template-columns: minmax(0, 1fr); }
+  :is(figure, details) > .key:not(.tints) { display: grid; grid-template-columns: repeat(2, max-content); }
+}
 @media (max-width: 48rem) {
-  main, .halves, .three { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: clamp(1.25rem, 6.8vw, 2.5rem); }
+  h1 span { display: block; }
+  main, .three { grid-template-columns: minmax(0, 1fr); }
   .sentence { grid-template-columns: 1fr; }
   .axis, .group { grid-template-columns: 5.75rem 1fr; }
   .tip { padding: 0.375rem 0.5rem; max-width: calc(100vw - 2rem); box-sizing: border-box; }
   .tip tbody th { white-space: normal; }
   .tip table { font-size: 0.6875rem; }
   .tip th, .tip td { padding-left: 0.5rem; }
+}
+@media (max-width: 36rem) {
+  :is(figure, details) > .key:not(.tints) { grid-template-columns: max-content; }
 }

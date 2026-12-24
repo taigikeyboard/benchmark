@@ -115,13 +115,13 @@ def characters(runs: dict, toned: bool) -> str:
         if min(found.values()) < 0:
             raise SystemExit(f"{title}: more errors than characters, which this chart cannot show")
         groups.append((title, found, {}, tip(f"{title}・{KEYS[toned]}", ["字正確率"], {s: [f"{v:.1f}%"] for s, v in found.items()})))
-    return grouped(groups, (100, 10, 10), "%")
+    return grouped(groups, (100, 10, 20), "%")
 
 
 def whole(runs: dict, toned: bool) -> str:
     """Whole sentences typed at once: sentences right on the left, characters right on the right."""
     return panel(KEYS[toned] + WAYS[False], '<div class="parts halves">'
-                 f'<section class="part"><h3>{RIGHT} <small lang="en">Sentence accuracy</small></h3>{rights(runs, [c for c in CONDITIONS if c[1] == toned], (100, 10, 10), by_word=False)}</section>'
+                 f'<section class="part"><h3>{RIGHT} <small lang="en">Sentence accuracy</small></h3>{rights(runs, [c for c in CONDITIONS if c[1] == toned], (100, 10, 20), by_word=False)}</section>'
                  f'<section class="part"><h3>字正確率 <small lang="en">Character accuracy</small></h3>{characters(runs, toned)}</section></div>', wide=True)
 
 
@@ -158,7 +158,7 @@ def dictionaries(about: dict) -> str:
     lines = [("taigikeyboard", SYSTEMS["taigikeyboard"], ours["all"]),
              ("taiwanesetaigi-no-word-mode", "教育部臺灣台語輸入法", ministry["default"]), ("taigihakka", SYSTEMS["taigihakka"], fhl["default"])]
     return stacked([(s, name, f"{sum(n.values()):,}", {SYLLABLES[k]: v for k, v in n.items()}) for s, name, n in lines],
-                   180_000, 30_000, lambda t: f"{t // 10_000} 萬" if t else "0", lambda n: f"{n / 10_000:.1f} 萬")
+                   180_000, 60_000, lambda t: f"{t // 10_000} 萬" if t else "0", lambda n: f"{n / 10_000:.1f} 萬")
 
 
 def tops(ranks: dict, toned: bool) -> str:
@@ -170,7 +170,7 @@ def tops(ranks: dict, toned: bool) -> str:
         between = {s: score.wilson(x, n) for s, x in found.items()}
         detail = tip(f"Top-{k}・{KEYS[toned]}", ["揣著", "比例", "95% 區間"], {s: [f"{x}/{n}", percent(x / n), "–".join(map(percent, between[s]))] for s, x in found.items()})
         groups.append((f"Top-{k}", {s: 100 * x / n for s, x in found.items()}, {s: [100 * b for b in between[s]] for s in found}, detail))
-    return grouped(groups, (100, 10, 10), "%")
+    return grouped(groups, (100, 10, 20), "%")
 
 
 def usage(uses: dict) -> str:
@@ -199,7 +199,7 @@ def speed(uses: dict) -> str:
     """How long a key takes: over all keys, and as the sentence gets longer, for those that convert whole sentences."""
     groups = [(title, {s: u["key_ms"][k] for s, u in uses.items()}, {}, tip(title, ["毫秒"], {s: [number(u["key_ms"][k])] for s, u in uses.items()})) for k, title in WAITS.items()]
     places = {s: u["key_ms_by_place"] for s, u in uses.items() if not u["by_word"]}
-    return ('<div class="parts halves">'
+    return ('<div class="parts">'
             f'<section class="part"><h3>拍一齒愛等偌久<small>毫秒</small></h3>{grouped(groups, (200, 20, 40))}</section>'
             f'<section class="part"><h3>句愈長，拍一齒愛等偌久<small>毫秒</small></h3>{curves(places, 1, (40, 10), (120, 20), "第幾齒")}</section></div>')
 
@@ -248,11 +248,11 @@ def page() -> str:
     charts = "".join((
         whole(runs, False),
         whole(runs, True),
-        panel(WAYS[True], f'<section class="part"><h3>{RIGHT} <small lang="en">Sentence accuracy</small></h3>{rights(runs, CONDITIONS, (100, 10, 10), by_word=True)}</section>', wide=True),
+        panel(WAYS[True], f'<section class="part"><h3>{RIGHT} <small lang="en">Sentence accuracy</small></h3>{rights(runs, CONDITIONS, (100, 10, 20), by_word=True)}</section>', wide=True),
         panel('候選字正確率 <small lang="en">Top-K accuracy</small>', '<div class="parts halves">' + "".join(f'<section class="part"><h3>{KEYS[t]}</h3>{tops(ranks, t)}</section>' for t in KEYS) + "</div>", wide=True),
         panel("詞庫量", dictionaries(about), wide=True, keyed=False),
         panel("拍字速度", speed(uses), wide=True),
-        panel("記憶體佮資源", f'<section class="part"><h3>拍愈濟句，記憶體用偌濟<small>MB</small></h3>{memory(uses)}</section>{usage(uses)}', wide=True),
+        panel("佔用資源", f'<section class="part"><h3>拍愈濟句，記憶體用偌濟<small>MB</small></h3>{memory(uses)}</section>{usage(uses)}', wide=True),
         panel("試驗資料", sentences(rows, runs), wide=True, folded=True)))
     versions = "".join(f"<li>{escape(v)}</li>" for v in (f"台語齒盤 {uses['taigikeyboard']['version']}", f"教育部臺灣台語輸入法 {uses['taiwanesetaigi']['version']}",
                                                          f"信望愛台語客語輸入法 {uses['taigihakka']['version']}"))
