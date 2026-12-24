@@ -1,0 +1,13 @@
+# TaigiKeyboard's desktop core typed into directly, no installed input method. Built by runner/engine.py against
+# the checkout in build/taigikeyboard; Cargo.lock starts as that checkout's own, so the dependencies are the shipped ones.
+[package]
+name = "taigikeyboard-engine"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+taigi-desktop-core = { path = "../../../build/taigikeyboard/desktop/crates/taigi-desktop-core", features = ["user-data"] }
+serde_json = "1"
+
+[workspace]

@@ -1,0 +1,22 @@
+{
+ "name": "English keyboard (control)",
+ "platform": "macos",
+ "form": "TL",
+ "toned": true,
+ "confirm_by": "sentence",
+ "control": true,
+ "settings": {},
+ "confirm": null,
+ "learned_data": "none",
+ "warm_up": [
+  "gua2behkhi3",
+  "tosia7li2"
+ ],
+ "commit_quiet_s": 0.2,
+ "set": "c1",
+ "set_sha256": "69fd8a857dd50517b6036e14c6c7e3c33047002dc6573c486fe1d3e96cd0d843",
+ "started": "2026-12-24T13:25:40+0800",
+ "os": "macOS 27.3",
+ "machine": "arm64",
+ "version": "27.3"
+}

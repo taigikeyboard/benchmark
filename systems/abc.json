@@ -1,0 +1,8 @@
+{
+ "name": "English keyboard (control)",
+ "control": true,
+ "source": "com.apple.keylayout.ABC",
+ "keys": "TL",
+ "confirm_by": "sentence",
+ "forms": {"TL": {}}
+}

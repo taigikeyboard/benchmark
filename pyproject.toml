@@ -1,0 +1,12 @@
+[project]
+name = "ime-benchmark"
+version = "0.0.0"
+description = "Benchmark of Taiwanese (Taigi) input methods on Windows, macOS and Linux"
+requires-python = ">=3.13"
+dependencies = ["python-calamine"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110

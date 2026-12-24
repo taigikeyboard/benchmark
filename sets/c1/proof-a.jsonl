@@ -1,0 +1,60 @@
+{"id": "health-4", "verdict": "ok", "alts": ["這/tsit 款/khuán 藥仔/io̍h-á 無/bô 補助/póo-tsōo 愛/ài 照/tsiàu 原價/guân-kè 賣/bē"], "note": "買換成賣也通"}
+{"id": "service-2", "verdict": "ok", "alts": [], "note": "明細教典未收，用字通行"}
+{"id": "subtitle-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "forum-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "review-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "subtitle-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "news-1", "verdict": "ok", "alts": [], "note": "光電教典未收，用字通行"}
+{"id": "prose-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "tech-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "review-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "verse-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "chat-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "education-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "subtitle-3", "verdict": "ok", "alts": [], "note": "記憶卡教典未收，用字通行"}
+{"id": "forum-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "chat-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "service-3", "verdict": "ok", "alts": [], "note": "保溫罐教典未收，用字通行"}
+{"id": "subtitle-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "verse-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "travel-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "forum-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "prose-2", "verdict": "ok", "alts": ["伊/i 煞/suah 先/sing 共/kā 陽台/iông-tâi 的/ê 衫/sann 一/tsi̍t 領/niá 一/tsi̍t 領/niá 修/siu 好/hó"], "note": "收換成修也通；陽台教典未收"}
+{"id": "health-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "tech-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "chat-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "prose-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "review-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "travel-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "education-2", "verdict": "fix", "words": "佗/tó 一/tsi̍t 種/tsióng 昆蟲/khun-thiông 的/ê 成長/sîng-tióng 過程/kuè-tîng 無/bô 經過/king-kuè 蛹/ióng 的/ê 階段/kai-tuānn", "alts": [], "note": "教典無「佗一」詞目，例句分寫 tó tsi̍t"}
+{"id": "travel-1", "verdict": "fix", "words": "元宵/Guân-siau 的/ê 主燈/tsú-ting 逐/ta̍k 暗/àm 六/la̍k 點/tiám 準時/tsún-sî 點火/tiám-hué", "alts": [], "note": "元宵為節日專名，教典首字大寫"}
+{"id": "education-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "news-4", "verdict": "fix", "words": "有/ū 人/lâng 共/kā 假/ké 酒/tsiú 插濫/tshap-lām 佇/tī 真/tsin 酒/tsiú 內底/lāi-té 賣/bē", "alts": [], "note": "教典無「有人」詞目，例句分寫 ū lâng"}
+{"id": "prose-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "forum-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "news-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "news-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "health-3", "verdict": "ok", "alts": [], "note": "肝硬化教典未收，用字通行"}
+{"id": "tech-1", "verdict": "ok", "alts": [], "note": "鍵盤教典未收；鈕仔指螢幕按鈕可通"}
+{"id": "verse-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "travel-3", "verdict": "fix", "words": "有/ū 的/ê 擔仔/tànn-á 干焦/kan-na 收/siu 現金/hiān-kim", "alts": [], "note": "教典無「有的」詞目，例句分寫 ū ê"}
+{"id": "review-5", "verdict": "fix", "words": "這/tsit 个/ê 角色/kak-sik 對/tuì 家己/ka-kī 的/ê 囝/kiánn 真/tsin 不仁/put-jîn", "alts": [], "note": "教典第一讀音為 ka-kī，ka-tī 為又唸作"}
+{"id": "forum-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "service-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "health-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "education-1", "verdict": "fix", "words": "圖/tôo 內底/lāi-té 佗/tó 一/tsi̍t 个/ê 所在/sóo-tsāi 上/siōng 容易/iông-ī 積水/tsik-tsuí", "alts": [], "note": "教典無「佗一」詞目，例句分寫 tó tsi̍t"}
+{"id": "chat-1", "verdict": "fix", "words": "這/tsit 批/phue 貨/huè 後/āu 禮拜一/lé-pài-it 早起/tsá-khí 就/tō 會/ē 送/sàng 到/kàu 倉庫/tshng-khòo", "alts": [], "note": "早起第一音 tsá-khí；教典分寫後、禮拜一"}
+{"id": "service-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "health-2", "verdict": "ok", "alts": [], "note": "肺阻塞教典未收，阻塞依通行讀 tsóo-sik"}
+{"id": "tech-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "travel-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "subtitle-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "chat-2", "verdict": "ok", "alts": [], "note": "鞋櫥仔教典未收，用字通行"}
+{"id": "review-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "verse-4", "verdict": "fix", "words": "杉仔柴/sam-á-tshâ 的/ê 芳味/phang-bī 留/lâu 佇/tī 阿公/a-kong 的/ê 衫/sann 頂懸/tíng-kuân", "alts": [], "note": "「衣服上」宜補方位詞頂懸；語感判斷，非必改"}
+{"id": "education-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "verse-2", "verdict": "fix", "words": "鐘聲/tsing-siann 拄/tú 停/thîng 走廊/tsáu-lông 就/tō 罩霧/tà-bū", "alts": [], "note": "亭仔跤是騎樓，走廊教典有收 tsáu-lông"}
+{"id": "tech-4", "verdict": "ok", "alts": [], "note": "上線教典未收，用字通行"}
+{"id": "news-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "prose-1", "verdict": "ok", "alts": [], "note": "遺物教典未收，用字通行"}
+{"id": "service-5", "verdict": "ok", "alts": [], "note": ""}

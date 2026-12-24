@@ -1,0 +1,24 @@
+{
+ "name": "教育部 TaiwaneseTaigi",
+ "engine": "taiwanesetaigi",
+ "source": "tw.edu.inputmethod.TaiwaneseTaigi",
+ "app": "~/Library/Input Methods/TaiwaneseTaigi.app",
+ "process": "TaiwaneseTaigi",
+ "data": "~/Library/Application Support/TaiwaneseTaigi",
+ "preferences": "tw.edu.inputmethod.TaiwaneseTaigi",
+ "keys": "TL",
+ "confirm_by": "sentence",
+ "confirm": "enter",
+ "forms": {
+  "HAN": {
+   "tailo": false,
+   "autoSpace": true,
+   "islandDoctrine": true
+  },
+  "TL": {
+   "tailo": true,
+   "autoSpace": true,
+   "islandDoctrine": true
+  }
+ }
+}

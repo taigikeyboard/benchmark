@@ -1,0 +1,12 @@
+# Five sentences to try the runner with a real input method. Never scored in a report; not from c1.
+tryout-1 | dict | - | 我今天沒空 | 我/guá 今仔日/kin-á-ji̍t 無/bô 閒/îng
+tryout-2 | dict | - | 他在廚房煮飯 | 伊/i 佇/tī 灶跤/tsàu-kha 煮飯/tsú-pn̄g
+tryout-3 | dict | - | 我們明天要去臺南 | 阮/guán 明仔載/bîn-á-tsài 欲/beh 去/khì 臺南/Tâi-lâm
+tryout-4 | dict | - | 雨下得很大 | 雨/hōo 落/lo̍h 甲/kah 足/tsiok 大/tuā
+tryout-5 | dict | - | 孩子都回去了 | 囡仔/gín-á 攏/lóng 轉去/tńg--khì 矣/--ah
+# Again in reverse: an output that depends on the sentence before it shows as a difference.
+tryout-5r | dict | - | 孩子都回去了 | 囡仔/gín-á 攏/lóng 轉去/tńg--khì 矣/--ah
+tryout-4r | dict | - | 雨下得很大 | 雨/hōo 落/lo̍h 甲/kah 足/tsiok 大/tuā
+tryout-3r | dict | - | 我們明天要去臺南 | 阮/guán 明仔載/bîn-á-tsài 欲/beh 去/khì 臺南/Tâi-lâm
+tryout-2r | dict | - | 他在廚房煮飯 | 伊/i 佇/tī 灶跤/tsàu-kha 煮飯/tsú-pn̄g
+tryout-1r | dict | - | 我今天沒空 | 我/guá 今仔日/kin-á-ji̍t 無/bô 閒/îng

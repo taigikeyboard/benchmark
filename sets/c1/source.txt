@@ -1,0 +1,63 @@
+# The sentences of c1: id | route | seed | Mandarin | Hanji/TL words | other right sentences, `;` between.
+# After a correction run corpus/rows.py and renew sets/c1/SHA256SUMS (README.md).
+
+chat-1 | zh | gemini:chat:68 | 這批貨下禮拜一上午就會送到倉庫 | 這/tsit 批/phue 貨/huè 後/āu 禮拜一/lé-pài-it 早起/tsá-khí 就/tō 會/ē 送/sàng 到/kàu 倉庫/tshng-khòo
+chat-2 | zh | opus:chat:12 | 鑰匙放在鞋櫃上面 | 鎖匙/só-sî 囥/khǹg 佇/tī 鞋櫥仔/ê-tû-á 頂懸/tíng-kuân
+chat-3 | zh | opus:chat:63 | 系統今天晚上十點要更新 | 系統/hē-thóng 下昏暗/e-hng-àm 十/tsa̍p 點/tiám 欲/beh 更新/king-sin
+chat-4 | dict | 2154 合用 | 這個辦法不適用於我們公司 | 這/tsit 个/ê 辦法/pān-huat 對/tuì 咱/lán 公司/kong-si 無/bô 合用/ha̍h-īng
+chat-5 | dict | 7590 爽快 | 今天全家一起吃飯心情真愉快 | 今仔日/kin-á-ji̍t 規家伙仔/kui-ke-hué-á 做伙/tsò-hué 食飯/tsia̍h-pn̄g 心情/sim-tsîng 真/tsin 爽快/sóng-khuài
+forum-1 | zh | gpt:forum:63 | 今天騎車繞出去才發現前面又封一段 | 今仔日/kin-á-ji̍t 騎車/khiâ-tshia 踅/se̍h 出去/--tshut-khì 才/tsiah 發現/huat-hiān 頭前/thâu-tsîng 閣/koh 封/hong 一/tsi̍t 段/tuānn
+forum-2 | zh | gemini:forum:21 | 我也一樣踩到雷 | 我/guá 嘛/mā 仝款/kāng-khuán 踏著/ta̍h-tio̍h 地雷/tē-luî
+forum-3 | zh | gpt:forum:83 | 下大雨時鞋子還是會濕 | 落/lo̍h 大雨/tuā-hōo 的/ê 時陣/sî-tsūn 鞋仔/ê-á 猶是/iáu-sī 會/ē 澹/tâm 去/--khì
+forum-4 | dict | 20253 大紅花 | 我家門前的院子種了一棵扶桑花 | 阮/guán 兜/tau 門口埕/mn̂g-kháu-tiânn 種/tsìng 一/tsi̍t 欉/tsâng 大紅花/tuā-âng-hue
+forum-5 | dict | 9570 楗 | 門壞了要用椅子把它頂住 | 門/mn̂g 歹/pháinn 去/--khì 愛/ài 用/īng 椅仔/í-á 共/kā 伊/i 楗/kīng 咧/--leh
+service-1 | zh | gpt:service:10 | 鑰匙先放在櫃檯抽屜 | 鎖匙/só-sî 先/sing 囥/khǹg 佇/tī 櫃台/kuī-tâi 的/ê 屜仔/thuah-á 內/lāi
+service-2 | zh | gemini:service:2 | 明細上明明有寫兩瓶 | 明細/bîng-sè 頂懸/tíng-kuân 明明/bîng-bîng 有/ū 寫/siá 兩/nn̄g 罐/kuàn
+service-3 | zh | gemini:service:1 | 請問這款保溫瓶還有現貨嗎 | 請問/tshiánn-mn̄g 這/tsit 款/khuán 保溫罐/pó-un-kuàn 猶/iáu 有/ū 現貨/hiān-huè 無/--bô
+service-4 | dict | 11786 燒肉 | 我們店裡的燒肉便當今天都賣完了 | 阮/guán 店/tiàm 的/ê 燒肉/sio-bah 飯包/pn̄g-pau 今仔日/kin-á-ji̍t 攏/lóng 賣/bē 了/liáu 矣/--ah
+service-5 | dict | 10024 補添 | 材料如果不夠我們會馬上幫你補充 | 材料/tsâi-liāu 若/nā 無夠/bô-kàu 阮/guán 會/ē 隨/suî 共/kā 你/lí 補添/póo-thiam
+review-1 | zh | gemini:review:64 | 記帳只要三秒鐘就好 | 記數/kì-siàu 干焦/kan-na 愛/ài 三/sann 秒鐘/bió-tsing 就/tō 好/hó
+review-2 | zh | gemini:review:29 | 重點兩頁就能講完 | 重點/tiōng-tiám 兩/nn̄g 頁/ia̍h 就/tō 講/kóng 會/ē 了/liáu
+review-3 | zh | opus:review:36 | 其中一件的領口有線頭沒剪乾淨 | 其中/kî-tiong 一/tsi̍t 領/niá 的/ê 頷領/ām-niá 有/ū 線頭/suànn-thâu 無/bô 鉸/ka 清氣/tshing-khì
+review-4 | dict | 5315 穿 | 這雙鞋子穿久了腳會痛 | 這/tsit 雙/siang 鞋仔/ê-á 穿/tshīng 久/kú 跤/kha 會/ē 疼/thiànn
+review-5 | dict | 598 不仁 | 這個角色對自己的孩子很不仁慈 | 這/tsit 个/ê 角色/kak-sik 對/tuì 家己/ka-kī 的/ê 囝/kiánn 真/tsin 不仁/put-jîn
+subtitle-1 | zh | gpt:subtitle:46 | 石牆裡面沒有石灰 | 石/tsio̍h 牆仔/tshiûnn-á 內底/lāi-té 無/bô 石灰/tsio̍h-hue
+subtitle-2 | zh | gpt:subtitle:84 | 我本來打算把抽屜全部清空 | 我/guá 本來/pún-lâi 想欲/siūnn-beh 共/kā 屜仔/thuah-á 攏總/lóng-tsóng 清/tshing 予/hōo 空/khang
+subtitle-3 | zh | gpt:subtitle:83 | 昨天拍到一半記憶卡就滿了 | 昨昏/tsa-hng 翕/hip 到/kàu 一半/tsi̍t-puànn 記憶卡/kì-ik-khah 就/tō 滿/muá 矣/--ah
+subtitle-4 | dict | 6049 捙跋反 | 小孩在地上翻滾玩得全身是汗 | 囡仔/gín-á 佇/tī 塗跤/thôo-kha 捙跋反/tshia-pua̍h-píng 耍/sńg 甲/kah 規/kui 身軀/sin-khu 汗/kuānn
+subtitle-5 | dict | 13416 鑿仔 | 師傅拿鑿子在木板上鑿一個洞 | 師傅/sai-hū 攑/gia̍h 鑿仔/tsha̍k-á 佇/tī 柴枋/tshâ-pang 頂懸/tíng-kuân 鑿/tsha̍k 一/tsi̍t 空/khang
+prose-1 | zh | opus:prose:44 | 直到整理遺物時才找到一疊筆記本 | 一直/it-ti̍t 到/kàu 整理/tsíng-lí 遺物/uî-bu̍t 的/ê 時陣/sî-tsūn 才/tsiah 揣著/tshuē-tio̍h 一/tsi̍t 疊/tha̍h 簿仔/phōo-á
+prose-2 | zh | gpt:prose:28 | 她卻先把陽台的衣服一件件收好 | 伊/i 煞/suah 先/sing 共/kā 陽台/iông-tâi 的/ê 衫/sann 一/tsi̍t 領/niá 一/tsi̍t 領/niá 收/siu 好/hó | 伊/i 煞/suah 先/sing 共/kā 陽台/iông-tâi 的/ê 衫/sann 一/tsi̍t 領/niá 一/tsi̍t 領/niá 修/siu 好/hó
+prose-3 | zh | opus:prose:56 | 每次經過那座廟他都會停下來拜三下 | 逐擺/ta̍k-pái 經過/king-kuè 彼/hit 間/king 廟/biō 伊/i 攏/lóng 會/ē 停/thîng 落來/--lo̍h-lâi 拜/pài 三/sann 下/ē
+prose-4 | dict | 14444 漳泉濫 | 他說話混著漳泉口音我聽了覺得很親切 | 伊/i 講話/kóng-uē 漳泉濫/Tsiang-Tsuân-lām 我/guá 聽著/thiann-tio̍h 煞/suah 感覺/kám-kak 真/tsin 親切/tshin-tshiat
+prose-5 | dict | 10063 誇口 | 他最喜歡在眾人面前說大話 | 伊/i 上/siōng 愛/ài 佇/tī 眾人/tsìng-lâng 面頭前/bīn-thâu-tsîng 誇口/khua-kháu
+verse-1 | zh | gpt:verse:42 | 火車過橋之後那片芒花就看不見了 | 火車/hué-tshia 過/kuè 橋/kiô 了後/liáu-āu 彼/hit 片/phiàn 菅芒花/kuann-bâng-hue 就/tō 看無/khuànn-bô 矣/--ah
+verse-2 | zh | gemini:verse:90 | 鐘聲剛停走廊就起霧 | 鐘聲/tsing-siann 拄/tú 停/thîng 走廊/tsáu-lông 就/tō 罩霧/tà-bū
+verse-3 | zh | opus:verse:47 | 電腦的光是我唯一的月亮 | 電腦/tiān-náu 的/ê 光/kng 是/sī 我/guá 唯一/uî-it 的/ê 月娘/gue̍h-niû
+verse-4 | dict | 3230 杉仔柴 | 杉木的香味留在祖父的衣服上 | 杉仔柴/sam-á-tshâ 的/ê 芳味/phang-bī 留/lâu 佇/tī 阿公/a-kong 的/ê 衫/sann 頂懸/tíng-kuân
+verse-5 | dict | 82 八仙桌 | 老家的八仙桌還在等我們回去 | 舊/kū 厝/tshù 的/ê 八仙桌/pat-sian-toh 猶/iáu 咧/teh 等/tán 阮/guán 轉去/tńg--khì
+education-1 | zh | gpt:education:20 | 圖中哪個位置最容易積水 | 圖/tôo 內底/lāi-té 佗/tó 一/tsi̍t 个/ê 所在/sóo-tsāi 上/siōng 容易/iông-ī 積水/tsik-tsuí
+education-2 | zh | gemini:education:52 | 哪一種昆蟲的成長過程不經過蛹的階段 | 佗/tó 一/tsi̍t 種/tsióng 昆蟲/khun-thiông 的/ê 成長/sîng-tióng 過程/kuè-tîng 無/bô 經過/king-kuè 蛹/ióng 的/ê 階段/kai-tuānn
+education-3 | zh | opus:education:54 | 磁鐵的同極會互相排斥 | 吸石/khip-tsio̍h 的/ê 仝/kāng 極/ki̍k 會/ē 互相/hōo-siong 排斥/pâi-thik
+education-4 | dict | 10965 厲害 | 這陣子感冒流行得很嚴重 | 這站/tsit-tsām 感冒/kám-mōo 流行/liû-hîng 甲/kah 真/tsin 厲害/lī-hāi
+education-5 | dict | 1 一 | 一個學生分一張紙 | 一/tsi̍t 个/ê 學生/ha̍k-sing 分/pun 一/tsi̍t 張/tiunn 紙/tsuá
+travel-1 | zh | gemini:travel:76 | 元宵的主燈每晚六點準時點亮 | 元宵/Guân-siau 的/ê 主燈/tsú-ting 逐/ta̍k 暗/àm 六/la̍k 點/tiám 準時/tsún-sî 點/tiám 予/hōo 光/kng
+travel-2 | zh | opus:travel:20 | 歡迎旅客把握時間訂房 | 歡迎/huan-gîng 人客/lâng-kheh 把握/pá-ak 時間/sî-kan 訂/tīng 房間/pâng-king
+travel-3 | zh | opus:travel:95 | 有的攤販只收現金 | 有/ū 的/ê 擔仔/tànn-á 干焦/kan-na 收/siu 現金/hiān-kim
+travel-4 | dict | 3947 拂 | 他拼了整晚才把行程排好 | 伊/i 拚/piànn 規/kui 暝/mê 才/tsiah 共/kā 行程/hîng-tîng 排/pâi 予/hōo 好/hó
+travel-5 | dict | 1538 出產 | 這個村莊生產的茶葉最有名 | 這/tsit 个/ê 庄頭/tsng-thâu 出產/tshut-sán 的/ê 茶米/tê-bí 上/siōng 出名/tshut-miâ
+tech-1 | zh | opus:tech:25 | 修正按鈕被鍵盤遮住的問題 | 修正/siu-tsìng 鈕仔/liú-á 予/hōo 鍵盤/kiān-puânn 閘牢/tsa̍h-tiâu 的/ê 問題/būn-tê
+tech-2 | zh | opus:tech:49 | 請等十五分鐘後再試試看 | 請/tshiánn 等/tán 十五/tsa̍p-gōo 分鐘/hun-tsing 了後/liáu-āu 才閣/tsiah-koh 試看覓/tshì-khuànn-māi
+tech-3 | zh | gemini:tech:21 | 這次更新後軟體啟動的速度變快了 | 這/tsit 擺/pái 更新/king-sin 了後/liáu-āu 軟體/nńg-thé 拍開/phah-khui 的/ê 速度/sok-tōo 變/piàn 較/khah 緊/kín
+tech-4 | dict | 4442 股東 | 股東都在問新系統什麼時候可以上線 | 股東/kóo-tong 攏/lóng 咧/teh 問/mn̄g 新/sin 系統/hē-thóng 啥物/siánn-mih 時陣/sî-tsūn 會當/ē-tàng 上線/siōng-suànn
+tech-5 | dict | 14114 金金相 | 他整天都盯著那個螢幕看 | 伊/i 規工/kui-kang 攏/lóng 對/tuì 彼/hit 个/ê 螢幕/îng-bōo 金金相/kim-kim-siòng
+news-1 | zh | cnews0070 | 目前各水庫都沒有新的光電計畫 | 目前/bo̍k-tsiân 各/kok 水庫/tsuí-khòo 攏/lóng 無/bô 新/sin 的/ê 光電/kong-tiān 計畫/kè-uē
+news-2 | zh | cnews0163 | 海關想了解業者的需求 | 海關/hái-kuan 想欲/siūnn-beh 了解/liáu-kái 業者/gia̍p-tsiá 的/ê 需求/su-kiû
+news-3 | zh | cnews0275 | 要看老闆的要求有沒有超過合理的範圍 | 愛/ài 看/khuànn 頭家/thâu-ke 的/ê 要求/iau-kiû 敢/kám 有/ū 超過/tshiau-kuè 合理/ha̍p-lí 的/ê 範圍/huān-uî
+news-4 | dict | 13738 插濫 | 有人把假酒混在真酒裡面賣 | 有/ū 人/lâng 共/kā 假/ké 酒/tsiú 插濫/tshap-lām 佇/tī 真/tsin 酒/tsiú 內底/lāi-té 賣/bē
+news-5 | dict | 5907 師兄 | 廟裡的師兄都出來幫忙救災 | 廟/biō 內/lāi 的/ê 師兄/su-hiann 攏/lóng 出來/tshut-lâi 鬥相共/tàu-sann-kāng 救災/kiù-tsai
+health-1 | zh | chealth0023 | 國民健康署特別提醒大家要注意 | 國民/kok-bîn 健康署/kiān-khong-sú 特別/ti̍k-pia̍t 提醒/thê-tshénn 逐家/ta̍k-ke 愛/ài 注意/tsù-ì
+health-2 | zh | chealth0127 | 患者好幾年前就確診肺阻塞 | 患者/huān-tsiá 幾若/kuí-nā 年/nî 前/tsîng 就/tō 確診/khak-tsín 肺阻塞/hì-tsóo-sik
+health-3 | zh | chealth0084 | 慢慢變成肝硬化甚至肝癌 | 沓沓仔/ta̍uh-ta̍uh-á 變做/piàn-tsò 肝硬化/kuann-ngē-huà 甚至/sīm-tsì 肝癌/kuann-gâm
+health-4 | dict | 5845 原價 | 這種藥沒有補助要照原價買 | 這/tsit 款/khuán 藥仔/io̍h-á 無/bô 補助/póo-tsōo 愛/ài 照/tsiàu 原價/guân-kè 買/bé | 這/tsit 款/khuán 藥仔/io̍h-á 無/bô 補助/póo-tsōo 愛/ài 照/tsiàu 原價/guân-kè 賣/bē
+health-5 | dict | 9755 當時 | 醫生問他什麼時候開始發燒 | 醫生/i-sing 問/mn̄g 伊/i 當時/tang-sî 開始/khai-sí 發燒/huat-sio

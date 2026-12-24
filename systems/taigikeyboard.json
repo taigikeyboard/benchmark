@@ -1,0 +1,20 @@
+{
+ "name": "TaigiKeyboard",
+ "engine": "taigikeyboard",
+ "commit": "cb857d80b",
+ "app_sha256": "1279b4f48ec3b156a6225968b2d76286bc148fb678ba59abd8f4900dd18c4cdd",
+ "source": "com.siansiansu.inputmethod.TaigiKeyboard",
+ "app": "~/Library/Input Methods/TaigiKeyboard.app",
+ "process": "TaigiInputMethod",
+ "data": "~/Library/Application Support/com.siansiansu.inputmethod.TaigiKeyboard",
+ "preferences": "com.siansiansu.inputmethod.TaigiKeyboard",
+ "keys": "TL",
+ "quiet": {"updateNextCheckDate": "2099-01-01T00:00:00Z"},
+ "confirm_by": "sentence",
+ "confirm": "space",
+ "forms": {
+  "HAN": {},
+  "HL": {"hanLoMixedEnabled": true},
+  "TL": {"isTranslateSwapped": false}
+ }
+}

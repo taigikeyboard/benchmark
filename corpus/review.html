@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>台語題庫校對</title>
+<style>
+/* system-ui on macOS draws tone 8 (U+030D) as a broken glyph: Helvetica Neue first */
+:root { color-scheme: light dark; --ink: light-dark(#1c2321, #e8ece9); --dim: light-dark(#5d6965, #9aa8a2);
+  --bg: light-dark(#f7f8f6, #151a18); --card: light-dark(#fff, #1e2522); --line: light-dark(#d5dbd7, #36413c);
+  --lo: light-dark(#0b6b57, #6fd3b8); --warn: light-dark(#8a4b00, #f0b866); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Helvetica Neue", Arial, "PingFang TC", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 16px 120px; }
+header { display: flex; gap: 12px; align-items: center; color: var(--dim); font-size: 15px; }
+progress { flex: 1; height: 8px; accent-color: var(--lo); }
+h1 { font-size: 24px; margin: 20px 0 12px; font-weight: 600; }
+#words { display: flex; flex-wrap: wrap; gap: 8px; }
+#words button { display: grid; justify-items: center; min-width: 52px; padding: 6px 10px; line-height: 1.35; }
+#words b { font-size: 24px; font-weight: 500; } #words small { color: var(--dim); font-size: 12px; }
+#words .lo, #words .either { border-color: var(--lo); } #words .lo small, #words .either small { color: var(--lo); }
+dl { display: grid; grid-template-columns: 4em 1fr; gap: 4px 12px; margin: 18px 0; } dt { color: var(--dim); } dd { margin: 0; font-size: 19px; }
+button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--lo); outline-offset: 1px; }
+textarea, input { width: 100%; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+label { display: block; margin: 14px 0; } label span { display: block; color: var(--dim); font-size: 15px; }
+.note { border-left: 3px solid var(--warn); padding: 4px 12px; margin: 10px 0; } .note p { margin: 2px 0; } .note s { color: var(--dim); }
+.flag { color: var(--warn); margin: 2px 0; font-size: 15px; }
+footer { position: fixed; inset: auto 0 0; background: var(--card); border-top: 1px solid var(--line); }
+footer div { max-width: 860px; margin: auto; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#ok { background: var(--lo); color: var(--bg); border-color: var(--lo); } #state { margin-left: auto; color: var(--dim); font-size: 15px; }
+</style>
+<main>
+  <header><span id="count"></span><progress id="bar"></progress></header>
+  <h1 id="zh"></h1>
+  <div id="words"></div>
+  <dl><dt>漢羅</dt><dd id="HL"></dd><dt>全漢</dt><dd id="HAN"></dd><dt>全羅</dt><dd id="TL"></dd></dl>
+  <div id="flags"></div>
+  <div id="proposals"></div>
+  <label><span>修改（漢字/台羅，詞與詞用空白隔開）</span><textarea id="text" rows="3"></textarea></label>
+  <label><span>同樣字母、不看聲調，還能打出的另一句通順的話（選填，格式同上，一行一句）</span><textarea id="alts" rows="1"></textarea></label>
+  <label><span>備註（選填）</span><input id="note"></label>
+</main>
+<footer><div>
+  <button id="prev">← 上一句</button><button id="next">下一句 →</button>
+  <button id="no">退件（R）</button><button id="ok">接受（Enter）</button><span id="state" role="status"></span>
+</div></footer>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const post = (path, body) => fetch(path, { method: "POST", body: JSON.stringify(body) });
+const { items, decisions } = await (await fetch("/items")).json();
+const LABEL = { han: "漢字", lo: "羅馬字", either: "兩可" };
+let at = 0, words = [], original = "", spent = 0, since = performance.now();
+
+const asText = (ws) => ws.map((w) => `${w.han}/${w.tl}`).join(" ");
+const tick = () => { if (!document.hidden) spent += performance.now() - since; since = performance.now(); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) { spent += performance.now() - since; } since = performance.now(); });
+
+function form(kind) {
+  let out = "", last = false;
+  for (const w of words) {
+    const lo = kind === "TL" || (kind === "HL" && w.prefer === "lo");
+    const part = lo ? w.tl : w.han;
+    out += (lo && last && !part.startsWith("--") ? " " : "") + part;
+    last = lo;
+  }
+  return out;
+}
+function draw() {
+  $("words").replaceChildren(...words.map((w, i) => {
+    const b = document.createElement("button");
+    b.className = w.script;
+    b.title = "按一下換寫法：漢字 → 羅馬字 → 兩可";
+    b.append(Object.assign(document.createElement("small"), { textContent: w.tl }), Object.assign(document.createElement("b"), { textContent: w.han }),
+      Object.assign(document.createElement("small"), { textContent: LABEL[w.script] + (w.script === "either" ? `（${LABEL[w.prefer]}較多）` : "") }));
+    b.onclick = () => { cycle(w); draw(); $("words").children[i].focus(); };
+    return b;
+  }));
+  for (const k of ["HL", "HAN", "TL"]) $(k).textContent = form(k);
+}
+function cycle(w) {
+  w.script = { han: "lo", lo: "either", either: "han" }[w.script];
+  if (w.script !== "either") w.prefer = w.script;
+}
+function flags(list) {
+  $("flags").replaceChildren(...list.map((t) => Object.assign(document.createElement("p"), { className: "flag", textContent: "⚠ " + t })));
+}
+async function parse(text) {
+  const kept = new Map(words.map((w) => [`${w.han}/${w.tl}`, w]));
+  const r = await post("/words", { text });
+  const d = await r.json();
+  if (!r.ok) { $("state").textContent = d.error; return false; }
+  words = d.words.map((w) => kept.get(`${w.han}/${w.tl}`) ?? w);
+  $("text").value = asText(words); $("state").textContent = "";
+  flags(d.flags); draw();
+  return true;
+}
+function show(i) {
+  at = Math.max(0, Math.min(items.length - 1, i));
+  const item = items[at], done = decisions[item.n];
+  words = structuredClone(done?.words ?? item.words); original = JSON.stringify(item.words);
+  $("zh").textContent = item.zh; $("text").value = asText(words);
+  $("alts").value = (done?.alts ?? item.alts).join("\n"); $("note").value = done?.note ?? "";
+  flags(item.flags);
+  $("proposals").replaceChildren(...item.proposals.map((p) => {
+    const box = Object.assign(document.createElement("div"), { className: "note" });
+    box.append(Object.assign(document.createElement("p"), { textContent: `校對者 ${p.by}：${p.note}` }));
+    if (p.words) {
+      const use = Object.assign(document.createElement("button"), { textContent: "套用" });
+      use.onclick = () => parse(p.words);
+      box.append(Object.assign(document.createElement("p"), { textContent: p.changed.join("；") }), use);
+    }
+    return box;
+  }));
+  const n = Object.keys(decisions).length;
+  $("count").textContent = `第 ${at + 1} 句，已完成 ${n}／${items.length}`; $("bar").max = items.length; $("bar").value = n;
+  $("state").textContent = done ? `已${{ ok: "接受", fix: "修改後接受", reject: "退件" }[done.verdict]}` : n === items.length ? "全部完成" : "";
+  spent = 0; since = performance.now(); draw(); scrollTo(0, 0); document.activeElement.blur();
+}
+async function decide(verdict) {
+  if ($("text").value.trim() !== asText(words) && !(await parse($("text").value))) return;
+  tick();
+  const item = items[at];
+  const d = { n: item.n, words, alts: $("alts").value.split("\n").map((s) => s.trim()).filter(Boolean), note: $("note").value.trim(),
+    verdict: verdict === "ok" && JSON.stringify(words) !== original ? "fix" : verdict, ms: Math.round(spent) + (decisions[item.n]?.ms ?? 0) };
+  if (!(await post("/decide", d)).ok) { $("state").textContent = "沒有存成功，請確認程式還在執行"; return; }
+  decisions[item.n] = d;
+  const left = [...items.keys()].map((k) => (at + 1 + k) % items.length).find((k) => !decisions[items[k].n]);
+  show(left ?? at);
+}
+$("ok").onclick = () => decide("ok"); $("no").onclick = () => decide("reject");
+$("prev").onclick = () => show(at - 1); $("next").onclick = () => show(at + 1);
+$("text").onchange = () => parse($("text").value);
+addEventListener("keydown", (e) => {
+  if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.target.closest("textarea, input, button")) return;
+  const act = { Enter: () => decide("ok"), r: () => decide("reject"), ArrowLeft: () => show(at - 1), ArrowRight: () => show(at + 1) }[e.key];
+  if (act) { e.preventDefault(); act(); }
+});
+const first = items.findIndex((x) => !decisions[x.n]);
+show(first < 0 ? 0 : first);
+</script>
+</html>

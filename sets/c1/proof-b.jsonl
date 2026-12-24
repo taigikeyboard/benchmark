@@ -1,0 +1,60 @@
+{"id": "health-4", "verdict": "ok", "alts": ["這/tsit 款/khuán 藥仔/io̍h-á 無/bô 補助/póo-tsōo 愛/ài 照/tsiàu 原價/guân-kè 賣/bē"], "note": "買賣僅聲調不同，兩句皆通"}
+{"id": "service-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "subtitle-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "forum-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "review-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "subtitle-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "news-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "prose-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "tech-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "review-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "verse-1", "verdict": "fix", "words": "火車/hué-tshia 過/kuè 橋/kiô 了後/liáu-āu 彼/hit 片/phiàn 菅芒花/kuann-bâng-hue 就/tō 看無/khuànn-bô 矣/--ah", "alts": [], "note": "指一大片範圍，片讀 phiàn"}
+{"id": "chat-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "education-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "subtitle-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "forum-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "chat-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "service-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "subtitle-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "verse-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "travel-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "forum-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "prose-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "health-1", "verdict": "ok", "alts": [], "note": "署有 sú、sū 二音，取首列 sú"}
+{"id": "tech-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "chat-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "prose-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "review-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "travel-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "education-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "travel-1", "verdict": "fix", "words": "元宵/guân-siau 的/ê 主燈/tsú-ting 逐/ta̍k 暗/àm 六/la̍k 點/tiám 準時/tsún-sî 點/tiám 予/hōo 光/kng", "alts": [], "note": "主燈點亮不說點火，改點予光"}
+{"id": "education-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "news-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "prose-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "forum-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "news-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "news-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "health-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "tech-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "verse-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "travel-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "review-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "forum-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "service-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "health-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "education-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "chat-1", "verdict": "fix", "words": "這/tsit 批/phue 貨/huè 後禮拜/āu-lé-pài 拜一/pài-it 早起/tsá-khí 就/tō 會/ē 送/sàng 到/kàu 倉庫/tshng-khòo", "alts": [], "note": "教典首列音為 tsá-khí"}
+{"id": "service-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "health-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "tech-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "travel-4", "verdict": "fix", "words": "伊/i 拚/piànn 規/kui 暝/mê 才/tsiah 共/kā 行程/hîng-tîng 排/pâi 予/hōo 好/hó", "alts": [], "note": "拂是蠻幹，熬夜趕工應用拚"}
+{"id": "subtitle-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "chat-2", "verdict": "ok", "alts": [], "note": ""}
+{"id": "review-3", "verdict": "ok", "alts": [], "note": ""}
+{"id": "verse-4", "verdict": "fix", "words": "杉仔柴/sam-á-tshâ 的/ê 芳味/phang-bī 留/lâu 佇/tī 阿公/a-kong 的/ê 衫/sann 頂/tíng", "alts": [], "note": "「衣服上」補「頂」較自然"}
+{"id": "education-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "verse-2", "verdict": "fix", "words": "鐘聲/tsing-siann 拄/tú 停/thîng 走廊/tsáu-lông 就/tō 罩霧/tà-bū", "alts": [], "note": "亭仔跤是騎樓，非走廊"}
+{"id": "tech-4", "verdict": "ok", "alts": [], "note": ""}
+{"id": "news-5", "verdict": "ok", "alts": [], "note": ""}
+{"id": "prose-1", "verdict": "ok", "alts": [], "note": ""}
+{"id": "service-5", "verdict": "ok", "alts": [], "note": ""}

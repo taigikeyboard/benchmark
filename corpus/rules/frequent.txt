@@ -1,0 +1,182 @@
+# Frequent words whose reading or Hanji is ambiguous, judged by hand: one word per line,
+#   <recommended Hanji> <readings, the first is the key> [<other Hanji Han-Lo text writes for it>]
+# Without a line here an ambiguous word is not counted (script_table.py). Hanji alone stands for this
+# word only when it is not part of a longer dictionary word.
+的 ê,--ê 个
+佇 tī 在
+予 hōo 乎
+會 ē
+共 kā
+佮 kap
+甲 kah
+這 tsit,tse
+嘛 mā 也
+攏 lóng
+欲 beh 要
+閣 koh 擱
+毋 m̄ 不
+咱 lán
+𪜶 in
+袂 bē,buē 未
+咧 leh,--leh,teh
+才 tsiah
+愛 ài
+彼 hit,he
+較 khah 卡
+矣 --ah,ah
+誠 tsiânn
+足 tsiok
+遮的 tsia-ê
+轉 tńg,--tńg
+若 nā
+猶 iáu
+敢 kám
+煞 suah
+捌 bat,pat 曾
+抑 iah,ah
+陣 tsūn
+通 thang
+物 mi̍h,mih
+對 uì,tuì
+和 hām,hàm
+啊 --ah,--a
+著 tio̍h,--tio̍h
+恁 lín
+懸 kuân 高
+紲 suà
+綴 tuè,tè 跟
+都 to
+𤆬 tshuā 帶
+相 sio
+啦 --lah
+罔 bóng
+傷 siunn 太
+向 ǹg
+莫 mài
+今 tann
+阮 guán,gún
+媠 suí 美
+是 sī
+啉 lim 飲
+耍 sńg 玩
+喝 huah
+𠢕 gâu 賢
+少 siàu
+掃 sàu
+踅 se̍h
+鬥 tàu
+伊 i
+爾 niâ,--niâ
+跖 peh
+有 ū
+抾 khioh
+無 bô,--bô
+人 lâng
+就 tō,tiō,tio̍h
+我 guá
+你 lí
+啥 siánn,sánn 甚
+來 lâi,--lâi
+去 khì,--khì
+看 khuànn
+講 kóng
+食 tsia̍h
+做 tsò
+好 hó
+大 tuā
+真 tsin
+濟 tsē,tsuē
+出 tshut
+入 ji̍p,li̍p
+行 kiânn
+寫 siá
+讀 tha̍k
+聽 thiann
+想 siūnn,siǹg
+走 tsáu
+買 bé,bué
+賣 bē,buē
+開 khui
+水 tsuí
+錢 tsînn
+路 lōo
+車 tshia
+書 tsheh
+冊 tsheh
+字 jī,lī
+話 uē
+日 ji̍t,li̍t
+年 nî
+月 gue̍h,ge̍h
+天 thinn
+心 sim
+手 tshiú
+家 ke
+花 hue
+山 suann
+一 tsi̍t
+兩 nn̄g
+三 sann
+新 sin
+舊 kū
+小 sió
+老 lāu
+囝 kiánn
+某 bóo
+翁 ang
+頂 tíng
+上 siōng
+頭 thâu
+尾 bué,bé
+內 lāi
+外 guā
+過 kuè,kè,--kuè
+坐 tsē
+用 īng,iōng
+問 mn̄g
+叫 kiò
+知 tsai
+驚 kiann
+歡 huann
+等 tán
+提 the̍h 拿
+放 pàng
+落 lo̍h,--lo̍h
+起 khí,--khí
+倒 tó
+徛 khiā
+搬 puann
+遮 tsia
+遐 hia
+爾爾 niā-niā
+時陣 sî-tsūn
+頂懸 tíng-kuân
+塗跤 thôo-kha 土跤
+囡仔 gín-á 囝仔
+佗位 tó-uī
+佗一 tó-tsi̍t,toh-tsi̍t
+仝 kāng
+仝款 kāng-khuán 同款
+猶是 iáu-sī
+內底 lāi-té
+做伙 tsò-hué,tsuè-hué,tsò-hé
+規 kui
+跤 kha 腳
+揣 tshuē,tshē
+囥 khǹg
+攑 gia̍h
+拄 tú
+翕 hip
+攢 tshuân
+捒 sak
+戇 gōng
+覕 bih
+䆀 bái
+焦 ta
+捷 tsia̍p
+吼 háu
+癢 tsiūnn
+逐家 ta̍k-ke
+逐 ta̍k
+澹 tâm
+分 pun
