@@ -38,13 +38,12 @@ def passed_over(source: str) -> set[tuple[str, int]]:
     return {(form, int(n)) for form, numbers in re.findall(r"^#- (HAN|HL|TL) ((?:\d+ )+)", source, re.MULTILINE) for n in numbers.split()}
 
 
-def romanized_words(d: dict) -> list[tuple[str, str]]:
-    """TL: each printed word with its syllables' Hanji from the sentence beside it."""
-    han = [u.value for u in text.units(d["hanji"])]
+def romanized_words(d: dict, han: str) -> list[tuple[str, str]]:
+    """TL: each printed word with its syllables' Hanji."""
     out = []
     for word in re.findall(r"(?:--)?[^\s-]+(?:-[^\s-]+)*", d["text"]):
         n = len(tl.syllables(word))
-        out.append(("".join(han[:n]), word))
+        out.append((han[:n], word))
         han = han[n:]
     if han:
         raise SystemExit(f"{d['text']}: more Hanji than syllables")
@@ -95,7 +94,7 @@ def build(folder: Path) -> list[dict]:
             continue
         form, n, words, *alts = (f.strip() for f in line.split("|"))
         d = drawn[form, int(n)]
-        pairs = [tuple(w.split("/")) for w in words.split()] or romanized_words(d)
+        pairs = romanized_words(d, words) if form == "TL" else [tuple(w.split("/")) for w in words.split()]
         used.setdefault(form, []).append(int(n))
         row = {"id": f"{form.lower()}-{len(used[form])}", "form": form, "register": d["source"].split(":")[0], "route": "real",
                "seed": d["source"], "date": d["date"],

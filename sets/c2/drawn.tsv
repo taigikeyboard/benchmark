@@ -1,4 +1,4 @@
-form	source	date	text	hanji
+form	source	date	text	printed
 HAN	taigitv_news:31344	2026-07-28	兄弟姊妹特留分	
 HAN	taigitv_news:31933	2026-10-01	猶是需要評估家庭支持而且加強溝通	
 HAN	taigitv_news:32146	2026-10-26	挑戰美國支持的過渡政權	
@@ -219,113 +219,113 @@ HL	tsbp:2015-04_phang-e	2015-04-14	有時內底ē加寡肉酥
 HL	tsbp:2015-04_khah-leh	2015-04-07	進前bat tī電視看過tsit款情景	
 HL	tsbp:2019-10_e	2015-10-01	高tshiâng大漢--ê去大國	
 HL	tsbp:2015-03_tuiekap	2015-03-06	結果處理委員會內底根本就有藏政府ê人	
-TL	sinpak_900leku:644	2015	Guá kah i bô tshin	我佮伊無親
-TL	kok4hau7:安可9-5	2007	tsia̍h-pá tsiah tńg-khì	食飽才轉去
-TL	sinpak_900leku:193	2015	bē-hiáu khuànn lâng ê ba̍k-sik pān-tshiò-bīn	袂曉看人的目色扮笑面
-TL	kok4hau7:安可10-3	2007	pái tī bōng-tsîng pài tsóo-kong	擺佇墓前拜祖公
-TL	sinpak_900leku:059	2015	kàu-tann iáu siu bē tńg--lâi	到今猶收袂轉來
-TL	kok4hau7:安可7-3	2007	ǹg-bāng tuā-hàn ē-tàng tsò lāu-su	向望大漢會當做老師
-TL	sinpak_900leku:889	2015	Lí ū beh khì tia̍h-bí--bô	你有欲去糴米無
-TL	kok4hau7:巧兒12-5		Suann-tíng tsi̍t phiàn iû-tông tshiū	山頂一片油桐樹
-TL	sinpak_900leku:103	2015	tsiah bē āu-pái sann lâng gōo ba̍k	才袂後擺三人五目
-TL	kok4hau7:康軒10-5	2010	guā-kok ná tshù-pinn	外國若厝邊
-TL	sinpak_900leku:773	2015	bē-su teh au-kiâm-tshài--leh	袂輸咧漚鹹菜咧
-TL	kok4hau7:真平12-3	2010	Lí sī thinn-tíng siōng kng hit lia̍p tshinn	你是天頂上光彼粒星
-TL	sinpak_900leku:236	2015	Guá tsit-kú bô-îng	我這久無閒
-TL	kok4hau7:真平1-3	2009	Gún tau ê lâng gōo ê	阮兜的人五个
-TL	sinpak_900leku:082	2015	Nā-sī tsi̍t ê m̄ hó-sè	若是一个毋好勢
-TL	kok4hau7:康軒2-1	2010	ta̍k-ke lóng tsiânn huann-hí	逐家攏誠歡喜
-TL	sinpak_900leku:708	2015	Lí sūn-lōo sàng i tńg--khì	你順路送伊轉去
-TL	kok4hau7:巧兒05-7		Tshit lia̍p lîng-gíng peh ki ue	七粒龍眼八枝椏
-TL	sinpak_900leku:742	2015	mài mn̄g i khah hó	莫問伊較好
-TL	kok4hau7:巧兒05-8		Si̍t-tsāi tsin pi-ai	實在真悲哀
-TL	sinpak_900leku:203	2015	thôo-sua lóng tîm-té--ah	塗沙攏沉底矣
-TL	kok4hau7:安可4-7	2007	tshiú iô tsin sim-sik	手搖真心適
-TL	sinpak_900leku:761	2015	Bô-lōo-īng ê kha-siàu	無路用的跤數
-TL	kok4hau7:安可9-8	2007	gín-á huann-hí tshiò-bi-bi	囡仔歡喜笑微微
-TL	sinpak_900leku:711	2015	Pn̄g ē-sái oo-pe̍h tsia̍h	飯會使烏白食
-TL	kok4hau7:巧兒08-2		Kin-tsio ōng-lâi tsuí-bi̍t-thô	芎蕉鳳梨水蜜桃
-TL	sinpak_900leku:865	2015	kui kang teh nǹg-tsînn-khang	規工咧軁錢空
-TL	kok4hau7:巧兒07-8		Guā-kong guā-má thiànn-sioh gún	外公外嬤疼惜阮
-TL	sinpak_900leku:367	2015	Lah-sap lâng sin-khu sann kang bô sé-tn̄g	垃圾人身軀三工無洗盪
-TL	kok4hau7:巧兒01-6		Siūnn beh thau tsia̍h-bí	想欲偷食米
-TL	sinpak_900leku:097	2015	Hué-tshia khí-kiânn ē tân-tsuí-lê	火車起行會霆水螺
-TL	kok4hau7:安可4-6	2007	ioh khuànn-māi sī siánn-mih-lâng	臆看覓是啥乜人
-TL	sinpak_900leku:126	2015	īng ê sî ài khah tsù-ì--tsi̍t-ē	用的時愛較注意一下
-TL	kok4hau7:真平10-1	2010	Uân-lîm kóo miâ kiò-tsò nâ-á-ke	員林古名叫做林仔街
-TL	sinpak_900leku:104	2015	Tshù-lāi tuā-sè hāng tāi-tsì lóng-sī i teh hua̍t-lo̍h	厝內大細項代誌攏是伊咧發落
-TL	kok4hau7:安可8-3	2007	lán lâi-khì tsia̍h khuànn-māi--leh	咱來去食看覓咧
-TL	sinpak_900leku:854	2015	I siōng kiann lâng kā i ngiau-ti	伊上驚人共伊擽呧
-TL	kok4hau7:翰林11-5	2009	guá beh ián-káng ê tê-bo̍k sī	我欲演講的題目是
-TL	sinpak_900leku:107	2015	I tsa-àm tshut-tsiú	伊昨暗出酒
-TL	kok4hau7:安可1-7	2007	kiò guá tē-it miâ	叫我第一名
-TL	sinpak_900leku:575	2015	bé-tio̍h hit niá sann	買著彼領衫
-TL	kok4hau7:安可10-2	2007	kau-thong king-tsè siōng kài hó	交通經濟上蓋好
-TL	sinpak_900leku:213	2015	Pháinn gín-á siōng kiann siù-se-á	歹囡仔上驚秀梳仔
-TL	kok4hau7:安可2-4	2007	kòng phuà thôo-kha lóng sī tsînn	摃破塗跤攏是錢
-TL	sinpak_900leku:363	2015	lí kám bē him-siān	你敢袂欣羨
-TL	kok4hau7:巧兒03-7		Iā thang hōo enn-á tsò tōo-tsè	也通予嬰仔做度晬
-TL	sinpak_900leku:667	2015	Kuì-tiōng ê mi̍h-kiānn ài khǹg hōo i hó	貴重的物件愛囥予伊好
-TL	kok4hau7:巧兒03-9		Tuā-lâng jīn-tsin khì thàn-tsînn	大人認真去趁錢
-TL	sinpak_900leku:811	2015	Sui-jiân lín sī hó pîng-iú	雖然恁是好朋友
-TL	kok4hau7:康軒8-2	2010	kiânn kàu tshia-thâu gue̍h-tâi-pinn	行到車頭月臺邊
-TL	sinpak_900leku:453	2015	I muí ha̍k-kî lóng tsò pan-tiúnn	伊每學期攏做班長
-TL	kok4hau7:康軒8-1	2010	bián tán guā kú uānn tshenn-ting	免等偌久換青燈
-TL	sinpak_900leku:029	2015	I tī hit king gîn-hâng ū tsi̍t ê kháu-tsō	伊佇彼間銀行有一个口座
-TL	kok4hau7:真平6-5	2010	pua̍t-á kah lián-bū	菝仔佮蓮霧
-TL	sinpak_900leku:755	2015	I siōng ài lia̍h lâng ê uē-kut	伊上愛掠人的話骨
-TL	kok4hau7:真平9-3	2009	lí nā-sī m̄ kóng--tshut-lâi	你若是毋講出來
-TL	sinpak_900leku:135	2015	Hit tè piánn senn-koo--ah	彼塊餅生菇矣
-TL	kok4hau7:巧兒02-7		Ka-līng ka-līng bah hōo lí tsia̍h	鵁鴒鵁鴒肉予你食
-TL	sinpak_900leku:863	2015	Guá khuànn-tio̍h thâng ngia̍uh-ngia̍uh-sô ē khí-ke-bó-phuê	我看著蟲蟯蟯趖會起雞母皮
-TL	kok4hau7:巧兒12-6		Tsiah o̍h káu pê ôo-tia̍p pue	才學狗爬蝴蝶飛
-TL	sinpak_900leku:589	2015	Tē-jī tshù tāi tsiàn sí--khì ê lâng ū kui-tshing-bān	第二次大戰死去的人有規千萬
-TL	kok4hau7:巧兒10-4		lia̍h tio̍h thòo-á tshuē bô pòo	掠著兔仔揣無布
-TL	sinpak_900leku:065	2015	Kū-li̍k tsiann gue̍h tshe-káu sī Thinn-kong-senn	舊曆正月初九是天公生
-TL	kok4hau7:巧兒07-2		Iōng hit ki to-á	用彼支刀仔
-TL	sinpak_900leku:013	2015	Sann-kak-thang ê tshù lâi tsò tiàm-bīn siōng hó	三角窗的厝來做店面上好
-TL	kok4hau7:真平4-3	2010	kám ài iōng sann tiunn tuā bîn-tshn̂g	敢愛用三張大眠床
-TL	sinpak_900leku:509	2015	Tsa-àm i koh kah pîng-iú lim-tsiú lim kah má-se-má-se	昨暗伊閣佮朋友啉酒啉甲馬西馬西
-TL	kok4hau7:安可10-6	2007	bē-sái tshòng-tī lâng	袂使創治人
-TL	sinpak_900leku:784	2015	sing kā thâu-ke sia-siàu	先共頭家賒數
-TL	kok4hau7:真平8-3	2010	kuàn-á kan-á hun tshing-tshó	罐仔矸仔分清楚
-TL	sinpak_900leku:058	2015	m̄-thang kong-tshin piàn sū-tsú	毋通公親變事主
-TL	kok4hau7:巧兒09-1		bô-kha ē kiânn-lōo	無跤會行路
-TL	sinpak_900leku:883	2015	Pua̍h kah phih--lo̍h-khì	跋甲躄落去
-TL	kok4hau7:巧兒05-4		Tê-khoo tīng-tīng tsin phái-īng	茶箍碇碇真歹用
-TL	sinpak_900leku:359	2015	The̍h í-á lâi khuè kha	提椅仔來架跤
-TL	kok4hau7:安可10-4	2007	tshinn-tshuì ê suann-lûn	清翠的山崙
-TL	sinpak_900leku:238	2015	Ū ê kua-tshiú tsū sè-hàn tō sì-kè khì tsáu-tshiùnn	有的歌手自細漢就四界去走唱
-TL	kok4hau7:安可12-2	2007	Ióng-kám hiòng-tsîng kiânn	勇敢向前行
-TL	sinpak_900leku:531	2015	Kià-uē senn-uē ē hāi lâng khí uan-ke	寄話生話會害人起冤家
-TL	kok4hau7:巧兒06-3		Káu khoo tsa̍p khoo lâi-khì uānn	九元十元來去換
-TL	sinpak_900leku:600	2015	khuànn tio̍h thâu-hîn-ba̍k-àm	看著頭眩目暗
-TL	kok4hau7:巧兒06-2		Tsheh-pau phāinn tiàm ka-tsiah āu	冊包揹惦胛脊後
-TL	sinpak_900leku:290	2015	Lí m̄-thang phah-sńg lâng ê mi̍h-kiānn	你毋通拍損人的物件
-TL	kok4hau7:巧兒03-2		Siáu-phàng-ko ài tsia̍h-tsho	小胖哥愛食臊
-TL	sinpak_900leku:026	2015	tán--leh huān-sè ē lo̍h-hōo	等咧凡勢會落雨
-TL	kok4hau7:安可11-2	2007	him-sióng iā-kíng tiàm ài-hô	欣賞夜景踮愛河
-TL	sinpak_900leku:436	2015	I tī tiânn-táu teh sàu thôo-kha	伊佇埕斗咧掃塗跤
-TL	kok4hau7:巧兒01-1		Huann-huann-hí-hí lâi ha̍k-hāu	歡歡喜喜來學校
-TL	sinpak_900leku:014	2015	Sann-kha-niau tshiò tsi̍t ba̍k káu	三跤貓笑一目狗
-TL	kok4hau7:巧兒10-3		Kun kún kùn kut kûn kún kūn ku̍t	君滾棍骨群滾郡滑
-TL	sinpak_900leku:205	2015	Guá khuànn-tio̍h ū-lâng tī tsuí-té bo̍k-bo̍k-siû	我看著有人佇水底沐沐泅
-TL	kok4hau7:安可2-6	2007	ta̍k-ke huann-hí pàng hong-tshue	逐家歡喜放風吹
-TL	sinpak_900leku:672	2015	Tsit kiānn tāi-tsì huì-khì-huì-tak	這件代誌費氣費觸
-TL	kok4hau7:巧兒04-7		Tshù-tsîng tsi̍t tsiah m̄-tsiânn káu	厝前一隻毋成狗
-TL	sinpak_900leku:061	2015	Tāi-tsì tsò iáu-buē tsi̍t-puànn	代誌做猶未一半
-TL	kok4hau7:巧兒07-3		Sin-khu kuân-tuā tn̂g-kóng-phīnn	身軀懸大長管鼻
-TL	sinpak_900leku:673	2015	Guá ka-kī siūnn pān-huat	我家己想辦法
-TL	kok4hau7:巧兒10-2		Ma-ma ài tsia̍h hiunn-koo ke	媽媽愛食香菇雞
-TL	sinpak_900leku:494	2015	I koh teh khí-sū--ah	伊閣咧起事矣
-TL	kok4hau7:巧兒03-6		Biō-lāi tsi̍t tsiah niau	廟內一隻貓
-TL	sinpak_900leku:362	2015	Tsuânn-tsuí tsuí-tsit nā hó	泉水水質若好
-TL	kok4hau7:康軒9-1	2009	kan-na a-má it-ti̍t huah	干焦阿媽一直喝
-TL	sinpak_900leku:537	2015	tsiah ē huat-sìng-tē	才會發性地
-TL	kok4hau7:巧兒04-3		Tshut-tshiú kā i siàn--tsi̍t-ē	出手給予搧一下
-TL	sinpak_900leku:728	2015	I ta̍k kang siōng-pan tio̍h kuánn-tshia kah puann-tshia	伊逐工上班著趕車佮搬車
-TL	kok4hau7:康軒7-3	2009	thih-bé khiâ tuì kau-goā khì	鐵馬騎對郊外去
-TL	sinpak_900leku:206	2015	Thôo-kha ài tshiâng-tsuí tsiah sé ē tshing-khì	塗跤愛沖水才洗會清氣
-TL	kok4hau7:真平3-5	2009	hōo guán a-pa thàn-tuā-tsînn	予阮阿爸趁大錢
-TL	sinpak_900leku:327	2015	lí mài khì kāng--i	你莫去共伊
-TL	kok4hau7:巧兒03-8		Pe̍h-pe̍h tshing-bí-pn̄g	白白清米飯
+TL	ungian_guliau_supin:POJ:1399	2003	kái iōng phing-im-jī kì-lo̍k	kai2 iong7 pheng-im-ji7 ki3-lok8
+TL	ungian_guliau_supin:POJ:1155	2001	hong iàu hû-tshî ji̍t iàu jia	Hong iau3 hu5-chhi5 jit8 iau3 jia
+TL	ungian_guliau_supin:POJ:1074	2000	jîn-kan khóo-lo̍k bô juā-kú	Jin5-kan khou2-lok8 bo5 joa7-ku2
+TL	ungian_guliau_supin:POJ:1545	2002	tang-sî-á ua̍t-thâu khuànn	Tang-si5-a2 oat8-thau5 khoaN3
+TL	ungian_guliau_supin:POJ:225	2001	kòo-hiong ê hái-huānn	Kou3-hiong e5 hai2-hoaN7
+TL	ungian_guliau_supin:POJ:1102	2001	tse tsiū-sī tsing-bi̍t	Che chiu7-si7 cheng-bit8
+TL	ungian_guliau_supin:POJ:1455	2005	in tong-jiân tsai-iánn	in tong-jian5 chai-iaN2
+TL	ungian_guliau_supin:POJ:1180	2002	tsit-pún-tsheh kā iú-kuan kng-sok ê būn-tê khǹg tī siōng thâu-tsîng	Chit-pun2-chheh ka7 iu2-koan kng-sok e5 bun7-te5 khng3 ti7 siong7 thau5-cheng5
+TL	ungian_guliau_supin:POJ:1087	2000	lán ê bó-gí hō tsò tâi-uân bó-gí	Lan2 e5 bo2-gi2 ho7 cho3 Tai5-oan5 Bo2-gi2
+TL	ungian_guliau_supin:POJ:1426	2004	bí-lē ê hue-hn̂g	bi2-le7 e5 hoe-hng5
+TL	ungian_guliau_supin:POJ:1439	2004	pīng m̄-sī bûn-jī	peng7 m7-si7 bun5-ji7
+TL	ungian_guliau_supin:POJ:1162	2001	sì kè pâi tànn-á teh bé-bē	si3 ke3 pai5 taN3-a2 teh be2-be7
+TL	ungian_guliau_supin:POJ:1449	2004	siau bí-khîm ê ing-gí miâ tsū-pún to̍h sī	Siau Bi2-khim5 e5 Eng-gi2 mia5 chu7-pun2 toh8 si7
+TL	ungian_guliau_supin:POJ:1427	2004	koh kánn tuā-siann kóng--tshut-lâi	koh kaN2 toa7-siaN kong2--chhut-lai5
+TL	ungian_guliau_supin:POJ:1532	2005	sī khah siau-kik ê pē-bú	si7 khah siau-kek e5 pe7-bu2
+TL	ungian_guliau_supin:POJ:1242	2004	khì tsē pue-lîng-ki	khi3 che7 poe-leng5-ki
+TL	ungian_guliau_supin:POJ:1099	2004	tse sī sian-tsìn kok-ka phing-im bûn-jī li̍k-sú ê huat-tián-huat	Che si7 sian-chin3 kok-ka pheng-im bun5-ji7 lek8-su2 e5 hoat-tian2-hoat
+TL	ungian_guliau_supin:POJ:1118	2001	tuì siá-tsok ê lâng tsin ū kè-tat	tui3 sia2-chok e5 lang5 chin u7 ke3-tat
+TL	ungian_guliau_supin:POJ:519	2004	tse ē tshiò phuah lâng ê tshuì	che e7 chhio3 phoah lang5 e5 chhui3
+TL	ungian_guliau_supin:POJ:83	2002	lóng sú-iōng siā-huē siōng tuì tsān-tsiong-tsiá tài ū kî-sī koh put-ngá ê tshing-hoo	long2 su2-iong7 sia7-hoe7 siong7 tui3 chan7-chiong-chia2 tai3 u7 ki5-si7 koh put-nga2 e5 chheng-hou
+TL	ungian_guliau_supin:POJ:1524	2004	lōng-hue-tsiat jîn-sing	Long7-hoe-chiat jin5-seng
+TL	ungian_guliau_supin:POJ:1104	2001	tsiànn-káng ê hàn-jîn	chiaN3-kang2 e5 Han3-jin5
+TL	ungian_guliau_supin:POJ:1366	2002	i khuànn thàng guá ê sim	I khoaN3 thang3 goa2 e5 sim
+TL	ungian_guliau_supin:POJ:1167	2001	mài-khuh nā gia̍h--tio̍h	Mai3-khuh na7 giah8--tioh8
+TL	ungian_guliau_supin:POJ:242	200x	tshiò kàu bīn-á âng-kòng-kòng	Chhio3 kau3 bin7-a2 ang5-kong3-kong3
+TL	ungian_guliau_supin:POJ:1239	2005	kap bûn-huà ì-sik	kap bun5-hoa3 i3-sek
+TL	ungian_guliau_supin:POJ:1410	2003	khak-si̍t ū pá-ak tsò ē kàu--ê	khak-sit8 u7 pa2-ak cho3 e7 kau3--e5
+TL	ungian_guliau_supin:POJ:1500	2002	kui-ê pâng-king ná teh sìm--leh	Kui-e5 pang5-keng na2 teh sim3--leh
+TL	ungian_guliau_supin:POJ:1313	2000	án-tsuánn nuá só-á to bē khui	an2-choaN2 noa2 so2-a2 to be7 khui
+TL	ungian_guliau_supin:POJ:1054	2000	hōo huē-bū sūn-lī thui-tián	hou7 hoe7-bu7 sun7-li7 thui-tian2
+TL	ungian_guliau_supin:POJ:1445	2004	kì-tsiá án-ni mn̄g	ki3-chia2 an2-ni mng7
+TL	ungian_guliau_supin:POJ:1123	2001	tshài-tshuah-bīn ê kòo-sū	Chhai3-chhoah-bin7 e5 Kou3-su7
+TL	ungian_guliau_supin:POJ:521	2004	sai-lê-khe iáu bô kiô	Sai-le5-khe iau2 bo5 kio5
+TL	ungian_guliau_supin:POJ:1372	2002	āng-siann tshut-thuat bīn-tsú kuà bē tiâu	Ang7-siaN chhut-thoat bin7-chu2 koa3 be7 tiau5
+TL	ungian_guliau_supin:POJ:1077	2000	tâi-gi beh àn-tsuánn kà	Tai5-gi beh an3-choaN2 ka3
+TL	ungian_guliau_supin:POJ:1035	2003	ing-bûn siá-phue hōo guá	Eng-bun5 sia2-phoe hou7 goa2
+TL	ungian_guliau_supin:POJ:1335	2001	kā hué kìm--khí-lâi	Ka7 hoe2 kim3--khi2-lai5
+TL	ungian_guliau_supin:POJ:1487	2005	ū-lâng n̂g thâu-mn̂g	U7-lang5 ng5 thau5-mng5
+TL	ungian_guliau_supin:POJ:1073	2000	ia̍h tsiū-sī kóng iù-jî tsiong sóo o̍h--tio̍h ê gí-giân	Iah8 chiu7-si7 kong2 iu3-ji5 chiong sou2 oh8--tioh8 e5 gi2-gian5
+TL	ungian_guliau_supin:POJ:1540	2006	tsi̍t-tuì kim ê hinn-kau-á	chit8-tui3 kim e5 hiN-kau-a2
+TL	ungian_guliau_supin:POJ:1238	2005	m̄-kú koh khuànn ē tshing-tshó	m7-ku2 koh khoaN3 e7 chheng-chho2
+TL	ungian_guliau_supin:POJ:1181	2002	guá ê sim beh pue ji̍p-khì tiong-iong suann-me̍h lāi-té	Goa2 e5 sim beh poe jip8-khi3 Tiong-iong SoaN-meh8 lai7-te2
+TL	ungian_guliau_supin:POJ:1341	2001	kám tō it-tīng ē kap lâng kāng-khuán	kam2 to7 it-teng7 e7 kap lang5 kang7-khoan2
+TL	ungian_guliau_supin:POJ:1380	2002	suî-tsāi lín án-tsuánn kiò	Sui5-chai7 lin2 an2-choaN2 kio3
+TL	ungian_guliau_supin:POJ:1210	2002	kàu-huē tshái-iōng ê sìng-si	Kau3-hoe7 chhai2-iong7 e5 seng3-si
+TL	ungian_guliau_supin:POJ:1052	2000	lâi tsò hàn-jī ê bûn-tha̍k-im	lai5 cho3 Han3-ji7 e5 bun5-thak8-im
+TL	ungian_guliau_supin:POJ:1301	2000	kai-kip thóng-tī bô piàn	kai-kip thong2-ti7 bo5 pian3
+TL	ungian_guliau_supin:POJ:1036	2003	kui-tīn khînn tī kiô-kha tán	Kui-tin7 khiN5 ti7 kio5-kha tan2
+TL	ungian_guliau_supin:POJ:1163	2001	bûn-jī-ha̍k ê bûn-hiàn tù-tsok	bun5-ji7-hak8 e5 bun5-hian3 tu3-chok
+TL	ungian_guliau_supin:POJ:1412	2003	kám tsin-tsiànn tuì ki-bîn sī hó--ê	kam2 chin-chiaN3 tui3 ki-bin5 si7 ho2--e5
+TL	ungian_guliau_supin:POJ:1075	2000	tiong-sī sin-bûn tsú-phian luā suī-khing	Tiong-Si7 Sin-bun5 Chu2-phian Loa7 Sui7-kheng
+TL	ungian_guliau_supin:POJ:191	2000	koh ti̍k-pia̍t kau-tài tsi̍t ê hōo i	Koh tek8-piat8 kau-tai3 chit8 e5 hou7 i
+TL	ungian_guliau_supin:POJ:1329	2000	in huán-khòng guā-lâi-tsiá bô sîng-kong tō suah--a	in hoan2-khong3 goa7-lai5-chia2 bo5 seng5-kong to7 soah--a
+TL	ungian_guliau_supin:POJ:420	2003	a-pa giâ tsheh-pau	A-pa gia5 chheh-pau
+TL	ungian_guliau_supin:POJ:1344	2001	m̄-koh mā bô in huat-tōo	m7-koh ma7 bo5 in hoat-tou7
+TL	ungian_guliau_supin:POJ:1433	2004	sī gún hái-tsha̍t ê kì-hō	Si7 gun2 hai2-chhat8 e5 ki3-ho7
+TL	ungian_guliau_supin:POJ:1542	2006	kun-kong-kàu bián la̍p-suè	kun-kong-kau3 bian2 lap8-soe3
+TL	ungian_guliau_supin:POJ:1227	2004	uē lóng kóng buē tshut--lâi	oe7 long2 kong2 boe7 chhut--lai5
+TL	ungian_guliau_supin:POJ:1158	2000	hōo ka-kī ê lâng khau-sé	Hou7 ka-ki7 e5 lang5 khau-se2
+TL	ungian_guliau_supin:POJ:1046	2000	kua khá-lē huan-i̍k	Koa kha2-le7 hoan-ek8
+TL	ungian_guliau_supin:POJ:1133	2001	guá sī tsiah ê tsú-lâng	Goa2 si7 chiah e5 chu2-lang5
+TL	ungian_guliau_supin:POJ:9	2002	ài pān tshui-kóng ua̍h-tāng	ai3 pan7 chhui-kong2 oah8-tang7
+TL	ungian_guliau_supin:POJ:1416	2003	siūnn tsīn pān-huat phah-piànn ha̍k-si̍p tsiânn-tsò thâu-lâng ê ki-gē	siuN7 chin7 pan7-hoat phah-piaN3 hak8-sip8 chiaN5-cho3 thau5-lang5 e5 ki-ge7
+TL	ungian_guliau_supin:POJ:1511	2003	guá koh kā khue kong	goa2 koh ka7 khoe kong
+TL	ungian_guliau_supin:POJ:551	2001	ha̍k-hāu kí-pān tâi-gí ián-káng pí-sài	hak8-hau7 ki2-pan7 Tai5-gi2 ian2-kang2 pi2-sai3
+TL	ungian_guliau_supin:POJ:1270	2004	ū i kóng-uē āng-siann-khuì	U7 i kong2-oe7 ang7-siaN-khui3
+TL	ungian_guliau_supin:POJ:1291	2000	nā sî thó-iah--guá	Na7 si5 tho2-iah--goa2
+TL	ungian_guliau_supin:POJ:1124	2001	lâu i-su ê ka-sio̍k kā tiàu-tī lîng-tn̂g ê tiong-ng	Lau5 I-su e5 ka-siok8 ka7 tiau3-ti7 leng5-tng5 e5 tiong-ng
+TL	ungian_guliau_supin:POJ:1166	2001	tsú-tshî-jîn teh kóng sím-mi̍h	Chu2-chhi5-jin5 teh kong2 sim2-mih8
+TL	ungian_guliau_supin:POJ:1328	2000	thài-iông-sîn tsè-tián	Thai3-iong5-sin5 che3-tian2
+TL	ungian_guliau_supin:POJ:1324	2000	lí lóng tsiok bô-îng--ê	li2 long2 chiok bo5-eng5--e5
+TL	ungian_guliau_supin:POJ:81	2002	hōo guán ē ǹg tsuē sí	Hou7 goan2 e7 ng3 choe7 si2
+TL	ungian_guliau_supin:POJ:1122	2001	lán it-puann tiānn khuànn--tio̍h--ê ê la-ting-jī	Lan2 it-poaN tiaN7 khoaN3--tioh8--e5 e5 La-teng-ji7
+TL	ungian_guliau_supin:POJ:1144	2001	tsia̍h-pn̄g sī teh hiáng-siū	chiah8-png7 si7 teh hiang2-siu7
+TL	ungian_guliau_supin:POJ:239	2004	tsò ta-ba̍k-iām ê bu̍t-lí tī-liâu	Cho3 ta-bak8-iam7 e5 but8-li2 ti7-liau5
+TL	ungian_guliau_supin:POJ:1044	2000	kán-bîng tâi-uân-sú	Kan2-beng5 Tai5-oan5-su2
+TL	ungian_guliau_supin:POJ:1095	2002	sīm-tsí lóng bô piau tiāu-hō	sim7-chi2 long2 bo5 piau tiau7-ho7
+TL	ungian_guliau_supin:POJ:1221	2004	mā tshuā-tshuā tshut lâi tàu nāu-jia̍t	ma7 chhoa7-chhoa7 chhut lai5 tau3 nau7-jiat8
+TL	ungian_guliau_supin:POJ:1224	2004	li̍k-sik tsip-tsìng phín-tsit pó-tsìng	lek8-sek chip-cheng3 phin2-chit po2-cheng3
+TL	ungian_guliau_supin:POJ:15	2003	lín tsiâ ê lâng bô siá-sì	Lin2 chia5 e5 lang5 bo5 sia2-si3
+TL	ungian_guliau_supin:POJ:1200	2002	hó-miā ê gín-á-sî	Ho2-mia7 e5 Gin2-a2-si5
+TL	ungian_guliau_supin:POJ:1404	2003	guá tuì lí kian-tīng put-î	goa2 tui3 li2 kian-teng7 put-i5
+TL	ungian_guliau_supin:POJ:1357	2001	tsit-ê bē-hiáu huán-síng ê thé-tsè	Chit-e5 be7-hiau2 hoan2-seng2 e5 the2-che3
+TL	ungian_guliau_supin:POJ:30	2003	i tsò-lâng tō-sì tsiah-nī kui-khì	I cho3-lang5 to7-si3 chiah-ni7 kui-khi3
+TL	ungian_guliau_supin:POJ:1057	2000	tī tsit ê tsìng-tóng lûn-liû tsip-tsìng ê sî-tāi	ti7 chit e5 cheng3-tong2 lun5-liu5 chip-cheng3 e5 si5-tai7
+TL	ungian_guliau_supin:POJ:1058	2000	tâi-uân gí-bûn lô-má-jī-huà	Tai5-oan5 Gi2-bun5 Lo5-ma2-ji7-hoa3
+TL	ungian_guliau_supin:POJ:189	2000	jiân-āu koh iōng khau-sé ê khuì-kháu mn̄g	Jian5-au7 koh iong7 khau-se2 e5 khui3-khau2 mng7
+TL	ungian_guliau_supin:POJ:1262	2003	tsiah koh sái hui-lîng-ki	Chiah koh sai2 hui-leng5-ki
+TL	ungian_guliau_supin:POJ:288	2004	thang hó lâi bé-phiò	thang ho2 lai5 be2-phio3
+TL	ungian_guliau_supin:POJ:1080	2000	tsit phinn bûn ê kám-tshio̍k	Chit PhiN Bun5 e5 Kam2-chhiok8
+TL	ungian_guliau_supin:POJ:1294	2000	guá khia tī thang-á-pinn tshue-hong	Goa2 khia ti7 thang-a2-piN chhoe-hong
+TL	ungian_guliau_supin:POJ:1293	2000	mā tsiok ū ānn--ê	ma7 chiok u7 aN7--e5
+TL	ungian_guliau_supin:POJ:1209	2002	í-king tiàu-uán ê ji̍t-tsí	I2-keng Tiau3-oan2 e5 Jit8-chi2
+TL	ungian_guliau_supin:POJ:1065	2000	kang tiōng-huâ phok-sū	Kang Tiong7-hoa5 phok-su7
+TL	ungian_guliau_supin:POJ:1168	2001	tsa̍p-lia̍p ke-nn̄g hē bí-táu	Chap8-liap8 ke-nng7 he7 bi2-tau2
+TL	ungian_guliau_supin:POJ:1356	2001	li̍k-sú m̄ kóng lán mā m̄ tsai	Lek8-su2 m7 kong2 lan2 ma7 m7 chai
+TL	ungian_guliau_supin:POJ:1101	2001	hōo lán tī kāng sî-kan lāi thang kóng khah-tsē uē	hou7 lan2 ti7 kang7 si5-kan lai7 thang kong2 khah-che7 oe7
+TL	ungian_guliau_supin:POJ:1534	2005	koh khah án-tsuánn tshàn-hué	koh khah an2-choann2 chhan3-hoe2
+TL	ungian_guliau_supin:POJ:1315	2000	lī-khui kòo-hiong hiah tsē nî	Li7-khui kou3-hiong hiah che7 ni5
+TL	ungian_guliau_supin:POJ:1351	2001	in tsiok kuan-sim jī-jī-pat kám ū hioh	In chiok koan-sim Ji7-ji7-pat kam2 u7 hioh
+TL	ungian_guliau_supin:POJ:1218	2003	tshīng phòng-se-sann ê lâng tsông-tshut tsông-ji̍p ê sî	chheng7 phong3-se-saN e5 lang5 chong5-chhut chong5-jip8 e5 si5
+TL	ungian_guliau_supin:POJ:1230	2004	liāu hing-tsiang sian-sin	Liau7 Heng-chiang Sian-sin
+TL	ungian_guliau_supin:POJ:1443	2004	tú-tsiah khai-káng ê sî	Tu2-chiah khai-kang2 e5 si5
+TL	ungian_guliau_supin:POJ:1223	2004	ing-gí ê sìng-king	Eng-gi2 e5 Seng3-keng
+TL	ungian_guliau_supin:POJ:1140	2001	sī án-tsuánn khin-siann ū-ê sóo-tsāi iōng	si7 an2-choaN2 khin-siaN u7-e5 sou2-chai7 iong7
+TL	ungian_guliau_supin:POJ:1323	2000	pā-bián-àn pún-tué sī tsi-na-lâng tín-sōo-tsong tshuā-thâu huah	Pa7-bian2-an3 pun2-toe2 si7 Chi-na-lang5 Tin2-sou7-chong chhoa7-thau5 hoah
+TL	ungian_guliau_supin:POJ:421	2003	tan khò tsi̍t-tsō bé-thâu sng bē-tiâu	Tan kho3 chit8-cho7 be2-thau5 sng be7-tiau5
+TL	ungian_guliau_supin:POJ:1208	2002	sa bô liâu-á-mn̂g	sa bo5 liau5-a2-mng5
+TL	ungian_guliau_supin:POJ:1306	2000	gî-huī siá ê si	Gi5-hui7 Sia2 e5 Si
+TL	ungian_guliau_supin:POJ:1533	2005	hio̍k--á kap táng--ê	Hiok8--a2 kap Tang2--e5
