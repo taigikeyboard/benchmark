@@ -1,15 +1,19 @@
 """Types a set into an input method's own engine, with no window or permission; and measures what the engine uses.
 
-  uv run python runner/engine.py systems/<name>.json --form HAN HL TL [--toned] [--set sets/c1] [--out results]
+  uv run python runner/engine.py systems/<name>.json --form HAN HL TL [--toned] [--by-word] [--set sets/c1] [--out results]
   uv run python runner/engine.py systems/<name>.json --resources
 
 Every scored sentence gets a new process and an empty data folder. Writes the same files as run.py, in
-<out>/engine/<system>/<form>[-toned]/, or resources.json beside them.
+<out>/engine/<system>/<form>[-toned][-word]/, or resources.json beside them.
 
 `"engine": "taigikeyboard"`: built from the checkout in build/taigikeyboard, at the system file's `commit`:
   git clone https://github.com/taigikeyboard/taigikeyboard build/taigikeyboard && git -C build/taigikeyboard checkout <commit>
 Its core is shared by macOS, Windows and Linux: each sentence is typed as all three, and a set on which they differ is refused.
 `"engine": "taiwanesetaigi"`: the framework inside the installed app.
+`"engine": "taigihakka"`: a copy of the installed app, in build/, with runner/engines/taigihakka loaded into it.
+
+--by-word types and confirms one word of the standard answer at a time, with nothing before it. That gives away where
+the words end, so score.py keeps it apart from whole sentences.
 """
 
 import argparse
@@ -18,10 +22,14 @@ import hashlib
 import json
 import os
 import platform
+import plistlib
+import re
+import shutil
 import statistics
 import subprocess
 import tempfile
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -91,7 +99,37 @@ class TaiwaneseTaigi:
         return ["sandbox-exec", "-p", fence, self.program, json.dumps(settings)], {"CFFIXED_USER_HOME": str(data)}
 
 
-KINDS = {"taigikeyboard": TaigiKeyboard, "taiwanesetaigi": TaiwaneseTaigi}
+class TaigiHakka:
+    PLATFORMS = ("macos",)
+
+    def __init__(self, system: dict) -> None:
+        app, build = Path(system["app"]).expanduser(), ROOT / "build/taigihakka"
+        self.about = {k: v for k, v in macos.describe(system).items() if k not in ("os", "machine")}
+        copy, source = build / app.name, ENGINES / "taigihakka"
+        shutil.rmtree(copy, ignore_errors=True)
+        shutil.copytree(app, copy, symlinks=True)
+        # Signed again, because the maker's signature lets no other library in. The installed app stays as it is.
+        output_of(["codesign", "--force", "--sign", "-", copy])
+        self.launch, self.library = build / "launch", build / "taigihakka-engine.dylib"
+        output_of(["clang", "-O1", source / "launch.c", "-o", self.launch])
+        output_of(["clang", "-O1", "-Wall", "-fobjc-arc", "-dynamiclib", "-framework", "Cocoa", "-framework", "InputMethodKit",
+                   source / "main.m", "-o", self.library])
+        self.program, self.preferences = copy / "Contents/MacOS" / system["process"], system["preferences"]
+
+    def command(self, settings: dict, data: Path, on: str) -> tuple[list, dict]:
+        (data / "Library/Application Support").mkdir(parents=True)
+        (data / "Library/Preferences").mkdir()
+        if settings:
+            (data / "Library/Preferences" / f"{self.preferences}.plist").write_bytes(plistlib.dumps(settings))
+        # It finds its files through HOME. Were that to fail, it still could not write to the person's own, nor look for updates.
+        # The preferences service writes for it, outside its sandbox, so that is out of reach as well.
+        library = json.dumps(str(Path.home() / "Library"), ensure_ascii=False)
+        fence = f"(version 1)(allow default)(deny network*)(deny file-write* (subpath {library}))"
+        fence += '(deny user-preference-write)(deny mach-lookup (global-name "com.apple.cfprefsd.agent") (global-name "com.apple.cfprefsd.daemon"))'
+        return ["sandbox-exec", "-p", fence, self.launch, self.library, self.program], {"HOME": str(data), "CFFIXED_USER_HOME": str(data)}
+
+
+KINDS = {"taigikeyboard": TaigiKeyboard, "taiwanesetaigi": TaiwaneseTaigi, "taigihakka": TaigiHakka}
 
 
 class Process:
@@ -130,28 +168,45 @@ class Process:
         self.folder.cleanup()
 
 
-def measure(engine, system: dict, rows: list[dict], form: str, *, toned: bool) -> list[dict]:
-    def sentence(typed: str, on: str) -> dict:
+def lines(row: dict, *, toned: bool, by_word: bool) -> list[str]:
+    """The keys between one confirming and the next."""
+    return [keys.typed([w], toned=toned) for w in row["words"]] if by_word else [keys.typed(row["words"], toned=toned)]
+
+
+def joined(words: list[str]) -> str:
+    """Words confirmed one by one, with the space that a person types between two romanized ones."""
+    out = ""
+    for word in (w.strip() for w in words):
+        out += (" " if out and word and not re.search(r"[\u3400-\u9fff\U00020000-\U0003ffff-]$", out) and unicodedata.name(word[0], "").startswith("LATIN") else "") + word
+    return out
+
+
+def measure(engine, system: dict, rows: list[dict], form: str, *, toned: bool, by_word: bool = False) -> list[dict]:
+    def sentence(typed: list[str], on: str) -> dict:
         with contextlib.closing(Process(engine, system["forms"][form], on)) as process:
-            return process.type(typed)
+            got = [process.type(line) for line in typed]
+        return {"output": joined([g["output"] for g in got]) if by_word else got[0]["output"], "left": "".join(g["left"] for g in got),
+                "shown": " ".join(g["shown"] for g in got), "presses": sum(g["presses"] for g in got), "key_us": [t for g in got for t in g["key_us"]]}
 
     def one(row: dict) -> dict:
-        typed = keys.typed(row["words"], toned=toned)
+        typed = lines(row, toned=toned, by_word=by_word)
         got = {on: sentence(typed, on) for on in engine.PLATFORMS}
         first = got[engine.PLATFORMS[0]]
         ms = round(sum(first["key_us"]) / 1000, 3)
         seen = [{k: v for k, v in g.items() if k != "key_us"} for g in got.values()]
         if any(s != seen[0] for s in seen):
             raise macos.RunError(f"{row['id']}: the platforms differ: {got}")
-        return {"id": row["id"], "keys": typed, "ms": ms} | seen[0]
+        return {"id": row["id"], "keys": " ".join(typed), "ms": ms} | seen[0]
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         return list(pool.map(one, rows))
 
 
 def resources(engine, system: dict, rows: list[dict], form: str) -> dict:
-    """One process types the whole set, as in a long session; the median of some runs, one after the other."""
-    typed = [keys.typed(row["words"], toned=False) for row in rows]
+    """One process types the whole set, as in a long session; the median of some runs, one after the other. An input
+    method that only converts words gets them one by one: a whole sentence would never make it convert."""
+    by_word = system.get("converts") == "word"
+    typed = [line for row in rows for line in lines(row, toned=False, by_word=by_word)]
     runs = []
     for _ in range(RESOURCE_RUNS):
         start = time.monotonic()
@@ -164,7 +219,7 @@ def resources(engine, system: dict, rows: list[dict], form: str) -> dict:
                      "memory_after_mb": after["memory_mb"], "memory_peak_mb": after["peak_memory_mb"],
                      "cpu_ms_per_key": (after["cpu_ms"] - before["cpu_ms"]) / len(times), "key_ms_median": times[len(times) // 2] / 1000,
                      "key_ms_p95": times[int(len(times) * 0.95)] / 1000, "key_ms_worst": times[-1] / 1000})
-    return {"runs": len(runs), "keys": len(times)} | {k: round(statistics.median(r[k] for r in runs), 3) for k in runs[0]}
+    return {"by_word": by_word, "runs": len(runs), "keys": len(times)} | {k: round(statistics.median(r[k] for r in runs), 3) for k in runs[0]}
 
 
 def main() -> None:
@@ -172,6 +227,7 @@ def main() -> None:
     p.add_argument("system", type=Path)
     p.add_argument("--form", choices=("TL", "HAN", "HL"), nargs="+")
     p.add_argument("--toned", action="store_true")
+    p.add_argument("--by-word", action="store_true", help="confirm after every word instead of once per sentence")
     p.add_argument("--resources", action="store_true", help="memory, CPU and time per key instead of what is written")
     p.add_argument("--set", type=Path, default=ROOT / "sets/c1")
     p.add_argument("--out", type=Path, default=ROOT / "results")
@@ -195,15 +251,17 @@ def main() -> None:
         path.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(json.dumps({k: v for k, v in found.items() if isinstance(v, float)}, indent=1))
     for form in a.form or ():
-        folder = home / (form + ("-toned" if a.toned else ""))
+        folder = home / (form + ("-toned" if a.toned else "") + ("-word" if a.by_word else ""))
         if folder.exists():
             print(f"already there, never overwritten: {folder}")
             continue
         started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-        done = measure(engine, system, rows, form, toned=a.toned)
-        if (lacks := run.wrong_scripts("".join(d["output"] for d in done), form)).startswith("no "):
+        done = measure(engine, system, rows, form, toned=a.toned, by_word=a.by_word)
+        # Whole sentences are rarely entries of a word list, so there the letters that were typed may be all there is.
+        found_words = a.by_word or system.get("converts") != "word"
+        if found_words and (lacks := run.wrong_scripts("".join(d["output"] for d in done), form)).startswith("no "):
             raise macos.RunError(f"the {form} output has {lacks}")
-        run.save(folder, done, {"name": system["name"], "platform": "engine", "form": form, "toned": a.toned, "confirm_by": system["confirm_by"],
+        run.save(folder, done, {"name": system["name"], "platform": "engine", "form": form, "toned": a.toned, "confirm_by": "word" if a.by_word else system["confirm_by"],
                                 "control": False, "settings": system["forms"][form], "confirm": system["confirm"],
                                 "learned_data": "a new process and an empty folder for every sentence", "started": started}
                  | run.set_version(a.set) | about)

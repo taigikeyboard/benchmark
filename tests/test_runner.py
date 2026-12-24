@@ -340,6 +340,29 @@ class MinistryEngine(unittest.TestCase):
         self.assertGreaterEqual(used["peak_memory_mb"], used["memory_mb"])
 
 
+FHL = json.loads((ROOT / "systems/taigihakka.json").read_text(encoding="utf-8"))
+
+
+@unittest.skipUnless(Path(FHL["app"]).expanduser().exists(), "Taigi-Hakka IME is not installed")
+class TaigiHakkaEngine(unittest.TestCase):
+    def test_converts_a_word_and_leaves_the_persons_files_alone(self):
+        def theirs():
+            files = [*Path(FHL["data"]).expanduser().rglob("*"), *Path("~/Library/Preferences").expanduser().glob("net.fhl.*")]
+            return {f: f.read_bytes() for f in files if f.is_file()}
+
+        before, tested = theirs(), engine.TaigiHakka(FHL)
+        for form, want in (("HAN", ["今仔日", "bo", "我欲去"]), ("TL", ["kin-á-ji̍t", "bo", "guá-beh-khì"])):
+            with contextlib.closing(engine.Process(tested, FHL["forms"][form], "macos")) as process:
+                self.assertEqual([process.type(k)["output"] for k in ("kinajit", "bo", "guabehkhi")], want)
+        self.assertEqual(theirs(), before)
+
+
+class ByWord(unittest.TestCase):
+    def test_a_space_goes_between_romanized_words_only(self):
+        for words, want in ((["guá ", "beh", "khì"], "guá beh khì"), (["我", "beh", "去"], "我beh去"), (["lâi", "--ah"], "lâi--ah"), (["我", "", "去"], "我去")):
+            self.assertEqual(engine.joined(words), want)
+
+
 class Output(unittest.TestCase):
     def test_cells_survive_the_file(self):
         with tempfile.TemporaryDirectory() as d:

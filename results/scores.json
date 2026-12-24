@@ -5,6 +5,69 @@
   "toned": false,
   "confirm_by": "sentence",
   "systems": {
+   "信望愛 Taigi-Hakka IME 3.5.0": {
+    "right": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "also": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "strict": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "by_register_mean": 0.0,
+    "error_rate": 0.9986431478968792,
+    "joined": 60,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 0
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 0
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 0
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 0
+     },
+     "dict": {
+      "rows": 24,
+      "right": 0
+     }
+    }
+   },
    "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
     "right": {
      "right": 13,
@@ -197,6 +260,45 @@
   },
   "pairs": [
    {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "a_only": 0,
+    "b_only": 13,
+    "difference": -0.21666666666666667,
+    "ci95": [
+     -0.31666666666666665,
+     -0.11666666666666667
+    ],
+    "p": 0.000244140625,
+    "p_holm": 0.00146484375
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 0,
+    "b_only": 0,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 5,
+    "difference": -0.08333333333333333,
+    "ci95": [
+     -0.15,
+     -0.016666666666666666
+    ],
+    "p": 0.0625,
+    "p_holm": 0.1875
+   },
+   {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "b": "教育部 TaiwaneseTaigi 1.7.0",
     "a_only": 13,
@@ -207,7 +309,7 @@
      0.31666666666666665
     ],
     "p": 0.000244140625,
-    "p_holm": 0.000732421875
+    "p_holm": 0.00146484375
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
@@ -220,7 +322,7 @@
      0.23333333333333334
     ],
     "p": 0.021484375,
-    "p_holm": 0.04296875
+    "p_holm": 0.0859375
    },
    {
     "a": "教育部 TaiwaneseTaigi 1.7.0",
@@ -233,7 +335,347 @@
      -0.016666666666666666
     ],
     "p": 0.0625,
-    "p_holm": 0.0625
+    "p_holm": 0.1875
+   }
+  ]
+ },
+ {
+  "platform": "engine",
+  "form": "HAN",
+  "toned": false,
+  "confirm_by": "word",
+  "systems": {
+   "信望愛 Taigi-Hakka IME 3.5.0": {
+    "right": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "also": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "strict": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "by_register_mean": 0.0,
+    "error_rate": 0.5128900949796472,
+    "joined": 6,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 0
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 0
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 0
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 0
+     },
+     "dict": {
+      "rows": 24,
+      "right": 0
+     }
+    }
+   },
+   "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
+    "right": {
+     "right": 13,
+     "share": 0.21666666666666667,
+     "wilson95": [
+      0.13123043995390482,
+      0.3362002767654906
+     ]
+    },
+    "also": {
+     "right": 13,
+     "share": 0.21666666666666667,
+     "wilson95": [
+      0.13123043995390482,
+      0.3362002767654906
+     ]
+    },
+    "strict": {
+     "right": 13,
+     "share": 0.21666666666666667,
+     "wilson95": [
+      0.13123043995390482,
+      0.3362002767654906
+     ]
+    },
+    "by_register_mean": 0.21666666666666667,
+    "error_rate": 0.14111261872455902,
+    "joined": 0,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 2
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 11
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 10
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 3
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 8
+     },
+     "dict": {
+      "rows": 24,
+      "right": 5
+     }
+    }
+   },
+   "教育部 TaiwaneseTaigi 1.7.0": {
+    "right": {
+     "right": 11,
+     "share": 0.18333333333333332,
+     "wilson95": [
+      0.10557796842900966,
+      0.2991975384926676
+     ]
+    },
+    "also": {
+     "right": 11,
+     "share": 0.18333333333333332,
+     "wilson95": [
+      0.10557796842900966,
+      0.2991975384926676
+     ]
+    },
+    "strict": {
+     "right": 11,
+     "share": 0.18333333333333332,
+     "wilson95": [
+      0.10557796842900966,
+      0.2991975384926676
+     ]
+    },
+    "by_register_mean": 0.18333333333333335,
+    "error_rate": 0.1723202170963365,
+    "joined": 0,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 11
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 8
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 3
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 6
+     },
+     "dict": {
+      "rows": 24,
+      "right": 5
+     }
+    }
+   },
+   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+    "right": {
+     "right": 11,
+     "share": 0.18333333333333332,
+     "wilson95": [
+      0.10557796842900966,
+      0.2991975384926676
+     ]
+    },
+    "also": {
+     "right": 11,
+     "share": 0.18333333333333332,
+     "wilson95": [
+      0.10557796842900966,
+      0.2991975384926676
+     ]
+    },
+    "strict": {
+     "right": 11,
+     "share": 0.18333333333333332,
+     "wilson95": [
+      0.10557796842900966,
+      0.2991975384926676
+     ]
+    },
+    "by_register_mean": 0.18333333333333335,
+    "error_rate": 0.17096336499321574,
+    "joined": 0,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 11
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 8
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 3
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 6
+     },
+     "dict": {
+      "rows": 24,
+      "right": 5
+     }
+    }
+   }
+  },
+  "pairs": [
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "a_only": 0,
+    "b_only": 13,
+    "difference": -0.21666666666666667,
+    "ci95": [
+     -0.31666666666666665,
+     -0.11666666666666667
+    ],
+    "p": 0.000244140625,
+    "p_holm": 0.00146484375
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 0,
+    "b_only": 11,
+    "difference": -0.18333333333333332,
+    "ci95": [
+     -0.2833333333333333,
+     -0.1
+    ],
+    "p": 0.0009765625,
+    "p_holm": 0.0048828125
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 11,
+    "difference": -0.18333333333333332,
+    "ci95": [
+     -0.2833333333333333,
+     -0.1
+    ],
+    "p": 0.0009765625,
+    "p_holm": 0.0048828125
+   },
+   {
+    "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 5,
+    "b_only": 3,
+    "difference": 0.03333333333333333,
+    "ci95": [
+     -0.05,
+     0.13333333333333333
+    ],
+    "p": 0.7265625,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 5,
+    "b_only": 3,
+    "difference": 0.03333333333333333,
+    "ci95": [
+     -0.05,
+     0.13333333333333333
+    ],
+    "p": 0.7265625,
+    "p_holm": 1.0
+   },
+   {
+    "a": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 0,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "p_holm": 1.0
    }
   ]
  },
@@ -243,6 +685,69 @@
   "toned": true,
   "confirm_by": "sentence",
   "systems": {
+   "信望愛 Taigi-Hakka IME 3.5.0": {
+    "right": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "also": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "strict": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "by_register_mean": 0.0,
+    "error_rate": 0.751696065128901,
+    "joined": 45,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 0
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 0
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 0
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 0
+     },
+     "dict": {
+      "rows": 24,
+      "right": 0
+     }
+    }
+   },
    "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
     "right": {
      "right": 24,
@@ -435,6 +940,45 @@
   },
   "pairs": [
    {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "a_only": 0,
+    "b_only": 24,
+    "difference": -0.4,
+    "ci95": [
+     -0.5166666666666667,
+     -0.2833333333333333
+    ],
+    "p": 1.1920928955078125e-07,
+    "p_holm": 7.152557373046875e-07
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 0,
+    "b_only": 3,
+    "difference": -0.05,
+    "ci95": [
+     -0.11666666666666667,
+     0.0
+    ],
+    "p": 0.25,
+    "p_holm": 0.25
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 15,
+    "difference": -0.25,
+    "ci95": [
+     -0.36666666666666664,
+     -0.15
+    ],
+    "p": 6.103515625e-05,
+    "p_holm": 0.000244140625
+   },
+   {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "b": "教育部 TaiwaneseTaigi 1.7.0",
     "a_only": 23,
@@ -445,7 +989,7 @@
      0.48333333333333334
     ],
     "p": 1.9431114196777344e-05,
-    "p_holm": 5.829334259033203e-05
+    "p_holm": 9.715557098388672e-05
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
@@ -458,7 +1002,7 @@
      0.31666666666666665
     ],
     "p": 0.10775214433670044,
-    "p_holm": 0.10775214433670044
+    "p_holm": 0.21550428867340088
    },
    {
     "a": "教育部 TaiwaneseTaigi 1.7.0",
@@ -471,7 +1015,347 @@
      -0.08333333333333333
     ],
     "p": 0.0018310546875,
-    "p_holm": 0.003662109375
+    "p_holm": 0.0054931640625
+   }
+  ]
+ },
+ {
+  "platform": "engine",
+  "form": "HAN",
+  "toned": true,
+  "confirm_by": "word",
+  "systems": {
+   "信望愛 Taigi-Hakka IME 3.5.0": {
+    "right": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "also": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "strict": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "by_register_mean": 0.0,
+    "error_rate": 0.5956580732700135,
+    "joined": 31,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 0
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 0
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 0
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 0
+     },
+     "dict": {
+      "rows": 24,
+      "right": 0
+     }
+    }
+   },
+   "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
+    "right": {
+     "right": 18,
+     "share": 0.3,
+     "wilson95": [
+      0.1989816607185344,
+      0.4250870804951564
+     ]
+    },
+    "also": {
+     "right": 18,
+     "share": 0.3,
+     "wilson95": [
+      0.1989816607185344,
+      0.4250870804951564
+     ]
+    },
+    "strict": {
+     "right": 16,
+     "share": 0.26666666666666666,
+     "wilson95": [
+      0.17132639941674732,
+      0.3900871319992253
+     ]
+    },
+    "by_register_mean": 0.3,
+    "error_rate": 0.09090909090909091,
+    "joined": 0,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 2
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 16
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 14
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 4
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 10
+     },
+     "dict": {
+      "rows": 24,
+      "right": 8
+     }
+    }
+   },
+   "教育部 TaiwaneseTaigi 1.7.0": {
+    "right": {
+     "right": 25,
+     "share": 0.4166666666666667,
+     "wilson95": [
+      0.30064278475893513,
+      0.5427191907467694
+     ]
+    },
+    "also": {
+     "right": 25,
+     "share": 0.4166666666666667,
+     "wilson95": [
+      0.30064278475893513,
+      0.5427191907467694
+     ]
+    },
+    "strict": {
+     "right": 25,
+     "share": 0.4166666666666667,
+     "wilson95": [
+      0.30064278475893513,
+      0.5427191907467694
+     ]
+    },
+    "by_register_mean": 0.4166666666666667,
+    "error_rate": 0.06784260515603799,
+    "joined": 0,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 1
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 23
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 1
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 15
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 10
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 13
+     },
+     "dict": {
+      "rows": 24,
+      "right": 12
+     }
+    }
+   },
+   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+    "right": {
+     "right": 26,
+     "share": 0.43333333333333335,
+     "wilson95": [
+      0.3157239672037577,
+      0.558965613200806
+     ]
+    },
+    "also": {
+     "right": 26,
+     "share": 0.43333333333333335,
+     "wilson95": [
+      0.3157239672037577,
+      0.558965613200806
+     ]
+    },
+    "strict": {
+     "right": 25,
+     "share": 0.4166666666666667,
+     "wilson95": [
+      0.30064278475893513,
+      0.5427191907467694
+     ]
+    },
+    "by_register_mean": 0.43333333333333335,
+    "error_rate": 0.06377204884667571,
+    "joined": 0,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 1
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 24
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 1
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 15
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 11
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 14
+     },
+     "dict": {
+      "rows": 24,
+      "right": 12
+     }
+    }
+   }
+  },
+  "pairs": [
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "a_only": 0,
+    "b_only": 18,
+    "difference": -0.3,
+    "ci95": [
+     -0.4166666666666667,
+     -0.18333333333333332
+    ],
+    "p": 7.62939453125e-06,
+    "p_holm": 3.0517578125e-05
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 0,
+    "b_only": 25,
+    "difference": -0.4166666666666667,
+    "ci95": [
+     -0.5333333333333333,
+     -0.3
+    ],
+    "p": 5.960464477539063e-08,
+    "p_holm": 2.980232238769531e-07
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 26,
+    "difference": -0.43333333333333335,
+    "ci95": [
+     -0.5666666666666667,
+     -0.3
+    ],
+    "p": 2.9802322387695312e-08,
+    "p_holm": 1.7881393432617188e-07
+   },
+   {
+    "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 6,
+    "b_only": 13,
+    "difference": -0.11666666666666667,
+    "ci95": [
+     -0.25,
+     0.016666666666666666
+    ],
+    "p": 0.1670684814453125,
+    "p_holm": 0.34595489501953125
+   },
+   {
+    "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 6,
+    "b_only": 14,
+    "difference": -0.13333333333333333,
+    "ci95": [
+     -0.26666666666666666,
+     0.016666666666666666
+    ],
+    "p": 0.11531829833984375,
+    "p_holm": 0.34595489501953125
+   },
+   {
+    "a": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 1,
+    "difference": -0.016666666666666666,
+    "ci95": [
+     -0.05,
+     0.0
+    ],
+    "p": 1.0,
+    "p_holm": 1.0
    }
   ]
  },
@@ -518,6 +1402,87 @@
     "error_rate": 0.18995929443690637,
     "joined": 0,
     "script_error_rate": 0.013568521031207599,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 1
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 11
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 10
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 2
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 7
+     },
+     "dict": {
+      "rows": 24,
+      "right": 5
+     }
+    }
+   }
+  },
+  "pairs": []
+ },
+ {
+  "platform": "engine",
+  "form": "HL",
+  "toned": false,
+  "confirm_by": "word",
+  "systems": {
+   "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
+    "right": {
+     "right": 12,
+     "share": 0.2,
+     "wilson95": [
+      0.1182850527328094,
+      0.31781805908772687
+     ]
+    },
+    "also": {
+     "right": 12,
+     "share": 0.2,
+     "wilson95": [
+      0.1182850527328094,
+      0.31781805908772687
+     ]
+    },
+    "strict": {
+     "right": 12,
+     "share": 0.2,
+     "wilson95": [
+      0.1182850527328094,
+      0.31781805908772687
+     ]
+    },
+    "script": {
+     "right": 12,
+     "share": 0.2,
+     "wilson95": [
+      0.1182850527328094,
+      0.31781805908772687
+     ]
+    },
+    "by_register_mean": 0.20000000000000004,
+    "error_rate": 0.13975576662143827,
+    "joined": 0,
+    "script_error_rate": 0.010854816824966078,
     "lengths": {
      "4–8": {
       "rows": 4,
@@ -639,10 +1604,157 @@
  },
  {
   "platform": "engine",
+  "form": "HL",
+  "toned": true,
+  "confirm_by": "word",
+  "systems": {
+   "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
+    "right": {
+     "right": 23,
+     "share": 0.38333333333333336,
+     "wilson95": [
+      0.27088272295617977,
+      0.5098240427518066
+     ]
+    },
+    "also": {
+     "right": 23,
+     "share": 0.38333333333333336,
+     "wilson95": [
+      0.27088272295617977,
+      0.5098240427518066
+     ]
+    },
+    "strict": {
+     "right": 15,
+     "share": 0.25,
+     "wilson95": [
+      0.15776522471268753,
+      0.3723207018044261
+     ]
+    },
+    "script": {
+     "right": 16,
+     "share": 0.26666666666666666,
+     "wilson95": [
+      0.17132639941674732,
+      0.3900871319992253
+     ]
+    },
+    "by_register_mean": 0.38333333333333336,
+    "error_rate": 0.08005427408412483,
+    "joined": 0,
+    "script_error_rate": 0.018995929443690638,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 2
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 21
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 19
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 4
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 13
+     },
+     "dict": {
+      "rows": 24,
+      "right": 10
+     }
+    }
+   }
+  },
+  "pairs": []
+ },
+ {
+  "platform": "engine",
   "form": "TL",
   "toned": false,
   "confirm_by": "sentence",
   "systems": {
+   "信望愛 Taigi-Hakka IME 3.5.0": {
+    "right": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "also": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "strict": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "by_register_mean": 0.0,
+    "error_rate": 0.994572591587517,
+    "joined": 60,
+    "letter_error_rate": 0.9905020352781547,
+    "tone_error_rate": 0.004070556309362261,
+    "hyphenation": null,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 0
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 0
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 0
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 0
+     },
+     "dict": {
+      "rows": 24,
+      "right": 0
+     }
+    }
+   },
    "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
     "right": {
      "right": 13,
@@ -844,6 +1956,45 @@
   },
   "pairs": [
    {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "a_only": 0,
+    "b_only": 13,
+    "difference": -0.21666666666666667,
+    "ci95": [
+     -0.31666666666666665,
+     -0.11666666666666667
+    ],
+    "p": 0.000244140625,
+    "p_holm": 0.00146484375
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 0,
+    "b_only": 0,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 6,
+    "difference": -0.1,
+    "ci95": [
+     -0.18333333333333332,
+     -0.03333333333333333
+    ],
+    "p": 0.03125,
+    "p_holm": 0.125
+   },
+   {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "b": "教育部 TaiwaneseTaigi 1.7.0",
     "a_only": 13,
@@ -854,7 +2005,7 @@
      0.31666666666666665
     ],
     "p": 0.000244140625,
-    "p_holm": 0.000732421875
+    "p_holm": 0.00146484375
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
@@ -867,7 +2018,7 @@
      0.21666666666666667
     ],
     "p": 0.0654296875,
-    "p_holm": 0.0654296875
+    "p_holm": 0.130859375
    },
    {
     "a": "教育部 TaiwaneseTaigi 1.7.0",
@@ -880,7 +2031,359 @@
      -0.03333333333333333
     ],
     "p": 0.03125,
-    "p_holm": 0.0625
+    "p_holm": 0.125
+   }
+  ]
+ },
+ {
+  "platform": "engine",
+  "form": "TL",
+  "toned": false,
+  "confirm_by": "word",
+  "systems": {
+   "信望愛 Taigi-Hakka IME 3.5.0": {
+    "right": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "also": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "strict": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "by_register_mean": 0.0,
+    "error_rate": 0.44776119402985076,
+    "joined": 6,
+    "letter_error_rate": 0.06648575305291723,
+    "tone_error_rate": 0.38127544097693356,
+    "hyphenation": null,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 0
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 0
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 0
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 0
+     },
+     "dict": {
+      "rows": 24,
+      "right": 0
+     }
+    }
+   },
+   "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
+    "right": {
+     "right": 14,
+     "share": 0.23333333333333334,
+     "wilson95": [
+      0.14439561680788218,
+      0.35436270481037235
+     ]
+    },
+    "also": {
+     "right": 14,
+     "share": 0.23333333333333334,
+     "wilson95": [
+      0.14439561680788218,
+      0.35436270481037235
+     ]
+    },
+    "strict": {
+     "right": 11,
+     "share": 0.18333333333333332,
+     "wilson95": [
+      0.10557796842900966,
+      0.2991975384926676
+     ]
+    },
+    "by_register_mean": 0.23333333333333336,
+    "error_rate": 0.1112618724559023,
+    "joined": 0,
+    "letter_error_rate": 0.008141112618724558,
+    "tone_error_rate": 0.10312075983717774,
+    "hyphenation": 0.9795918367346939,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 2
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 12
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 10
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 4
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 10
+     },
+     "dict": {
+      "rows": 24,
+      "right": 4
+     }
+    }
+   },
+   "教育部 TaiwaneseTaigi 1.7.0": {
+    "right": {
+     "right": 17,
+     "share": 0.2833333333333333,
+     "wilson95": [
+      0.1850682836411917,
+      0.40767285267364
+     ]
+    },
+    "also": {
+     "right": 17,
+     "share": 0.2833333333333333,
+     "wilson95": [
+      0.1850682836411917,
+      0.40767285267364
+     ]
+    },
+    "strict": {
+     "right": 16,
+     "share": 0.26666666666666666,
+     "wilson95": [
+      0.17132639941674732,
+      0.3900871319992253
+     ]
+    },
+    "by_register_mean": 0.2833333333333333,
+    "error_rate": 0.14111261872455902,
+    "joined": 0,
+    "letter_error_rate": 0.018995929443690638,
+    "tone_error_rate": 0.12211668928086838,
+    "hyphenation": 0.9948186528497409,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 17
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 12
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 5
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 8
+     },
+     "dict": {
+      "rows": 24,
+      "right": 9
+     }
+    }
+   },
+   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+    "right": {
+     "right": 18,
+     "share": 0.3,
+     "wilson95": [
+      0.1989816607185344,
+      0.4250870804951564
+     ]
+    },
+    "also": {
+     "right": 18,
+     "share": 0.3,
+     "wilson95": [
+      0.1989816607185344,
+      0.4250870804951564
+     ]
+    },
+    "strict": {
+     "right": 17,
+     "share": 0.2833333333333333,
+     "wilson95": [
+      0.1850682836411917,
+      0.40767285267364
+     ]
+    },
+    "by_register_mean": 0.3,
+    "error_rate": 0.13704206241519673,
+    "joined": 0,
+    "letter_error_rate": 0.016282225237449117,
+    "tone_error_rate": 0.12075983717774762,
+    "hyphenation": 0.995049504950495,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 18
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 13
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 5
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 9
+     },
+     "dict": {
+      "rows": 24,
+      "right": 9
+     }
+    }
+   }
+  },
+  "pairs": [
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "a_only": 0,
+    "b_only": 14,
+    "difference": -0.23333333333333334,
+    "ci95": [
+     -0.35,
+     -0.13333333333333333
+    ],
+    "p": 0.0001220703125,
+    "p_holm": 0.00048828125
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 0,
+    "b_only": 17,
+    "difference": -0.2833333333333333,
+    "ci95": [
+     -0.4,
+     -0.18333333333333332
+    ],
+    "p": 1.52587890625e-05,
+    "p_holm": 7.62939453125e-05
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 18,
+    "difference": -0.3,
+    "ci95": [
+     -0.4166666666666667,
+     -0.18333333333333332
+    ],
+    "p": 7.62939453125e-06,
+    "p_holm": 4.57763671875e-05
+   },
+   {
+    "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 6,
+    "b_only": 9,
+    "difference": -0.05,
+    "ci95": [
+     -0.18333333333333332,
+     0.06666666666666667
+    ],
+    "p": 0.60723876953125,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 5,
+    "b_only": 9,
+    "difference": -0.06666666666666667,
+    "ci95": [
+     -0.18333333333333332,
+     0.05
+    ],
+    "p": 0.4239501953125,
+    "p_holm": 1.0
+   },
+   {
+    "a": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 1,
+    "difference": -0.016666666666666666,
+    "ci95": [
+     -0.05,
+     0.0
+    ],
+    "p": 1.0,
+    "p_holm": 1.0
    }
   ]
  },
@@ -890,6 +2393,72 @@
   "toned": true,
   "confirm_by": "sentence",
   "systems": {
+   "信望愛 Taigi-Hakka IME 3.5.0": {
+    "right": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "also": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "strict": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "by_register_mean": 0.0,
+    "error_rate": 0.9932157394843962,
+    "joined": 38,
+    "letter_error_rate": 0.989145183175034,
+    "tone_error_rate": 0.004070556309362261,
+    "hyphenation": null,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 0
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 0
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 0
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 0
+     },
+     "dict": {
+      "rows": 24,
+      "right": 0
+     }
+    }
+   },
    "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
     "right": {
      "right": 38,
@@ -1091,6 +2660,45 @@
   },
   "pairs": [
    {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "a_only": 0,
+    "b_only": 38,
+    "difference": -0.6333333333333333,
+    "ci95": [
+     -0.75,
+     -0.5166666666666667
+    ],
+    "p": 7.275957614183426e-12,
+    "p_holm": 3.637978807091713e-11
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 0,
+    "b_only": 22,
+    "difference": -0.36666666666666664,
+    "ci95": [
+     -0.5,
+     -0.25
+    ],
+    "p": 4.76837158203125e-07,
+    "p_holm": 1.9073486328125e-06
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 43,
+    "difference": -0.7166666666666667,
+    "ci95": [
+     -0.8166666666666667,
+     -0.6
+    ],
+    "p": 2.2737367544323206e-13,
+    "p_holm": 1.3642420526593924e-12
+   },
+   {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "b": "教育部 TaiwaneseTaigi 1.7.0",
     "a_only": 23,
@@ -1128,6 +2736,358 @@
     ],
     "p": 1.9431114196777344e-05,
     "p_holm": 5.829334259033203e-05
+   }
+  ]
+ },
+ {
+  "platform": "engine",
+  "form": "TL",
+  "toned": true,
+  "confirm_by": "word",
+  "systems": {
+   "信望愛 Taigi-Hakka IME 3.5.0": {
+    "right": {
+     "right": 1,
+     "share": 0.016666666666666666,
+     "wilson95": [
+      0.0029481597621904,
+      0.08855129817089587
+     ]
+    },
+    "also": {
+     "right": 1,
+     "share": 0.016666666666666666,
+     "wilson95": [
+      0.0029481597621904,
+      0.08855129817089587
+     ]
+    },
+    "strict": {
+     "right": 0,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ]
+    },
+    "by_register_mean": 0.016666666666666666,
+    "error_rate": 0.4735413839891452,
+    "joined": 56,
+    "letter_error_rate": 0.4626865671641791,
+    "tone_error_rate": 0.010854816824966085,
+    "hyphenation": 0.875,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 0
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 1
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 0
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 0
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 1
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 0
+     },
+     "dict": {
+      "rows": 24,
+      "right": 1
+     }
+    }
+   },
+   "TaigiKeyboard 2026.12.1 (main cb857d80b)": {
+    "right": {
+     "right": 35,
+     "share": 0.5833333333333334,
+     "wilson95": [
+      0.4572808092532306,
+      0.699357215241065
+     ]
+    },
+    "also": {
+     "right": 35,
+     "share": 0.5833333333333334,
+     "wilson95": [
+      0.4572808092532306,
+      0.699357215241065
+     ]
+    },
+    "strict": {
+     "right": 23,
+     "share": 0.38333333333333336,
+     "wilson95": [
+      0.27088272295617977,
+      0.5098240427518066
+     ]
+    },
+    "by_register_mean": 0.5833333333333334,
+    "error_rate": 0.04206241519674356,
+    "joined": 0,
+    "letter_error_rate": 0.0,
+    "tone_error_rate": 0.04206241519674356,
+    "hyphenation": 0.9584415584415584,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 3
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 30
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 2
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 23
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 12
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 23
+     },
+     "dict": {
+      "rows": 24,
+      "right": 12
+     }
+    }
+   },
+   "教育部 TaiwaneseTaigi 1.7.0": {
+    "right": {
+     "right": 51,
+     "share": 0.85,
+     "wilson95": [
+      0.7388541082856404,
+      0.9190255945904007
+     ]
+    },
+    "also": {
+     "right": 51,
+     "share": 0.85,
+     "wilson95": [
+      0.7388541082856404,
+      0.9190255945904007
+     ]
+    },
+    "strict": {
+     "right": 43,
+     "share": 0.7166666666666667,
+     "wilson95": [
+      0.5923271473263599,
+      0.8149317163588082
+     ]
+    },
+    "by_register_mean": 0.8500000000000001,
+    "error_rate": 0.012211668928086838,
+    "joined": 0,
+    "letter_error_rate": 0.0,
+    "tone_error_rate": 0.012211668928086838,
+    "hyphenation": 0.9821428571428571,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 4
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 44
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 3
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 33
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 18
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 29
+     },
+     "dict": {
+      "rows": 24,
+      "right": 22
+     }
+    }
+   },
+   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+    "right": {
+     "right": 52,
+     "share": 0.8666666666666667,
+     "wilson95": [
+      0.7583484022266194,
+      0.9308589055482808
+     ]
+    },
+    "also": {
+     "right": 52,
+     "share": 0.8666666666666667,
+     "wilson95": [
+      0.7583484022266194,
+      0.9308589055482808
+     ]
+    },
+    "strict": {
+     "right": 43,
+     "share": 0.7166666666666667,
+     "wilson95": [
+      0.5923271473263599,
+      0.8149317163588082
+     ]
+    },
+    "by_register_mean": 0.8666666666666667,
+    "error_rate": 0.010854816824966078,
+    "joined": 0,
+    "letter_error_rate": 0.0,
+    "tone_error_rate": 0.010854816824966078,
+    "hyphenation": 0.9808027923211169,
+    "lengths": {
+     "4–8": {
+      "rows": 4,
+      "right": 4
+     },
+     "9–16": {
+      "rows": 53,
+      "right": 45
+     },
+     "17–40": {
+      "rows": 3,
+      "right": 3
+     }
+    },
+    "words": {
+     "all in the MOE dictionary": {
+      "rows": 37,
+      "right": 33
+     },
+     "some outside it": {
+      "rows": 23,
+      "right": 19
+     }
+    },
+    "routes": {
+     "zh": {
+      "rows": 36,
+      "right": 30
+     },
+     "dict": {
+      "rows": 24,
+      "right": 22
+     }
+    }
+   }
+  },
+  "pairs": [
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "a_only": 1,
+    "b_only": 35,
+    "difference": -0.5666666666666667,
+    "ci95": [
+     -0.7,
+     -0.43333333333333335
+    ],
+    "p": 1.076841726899147e-09,
+    "p_holm": 4.307366907596588e-09
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 0,
+    "b_only": 50,
+    "difference": -0.8333333333333334,
+    "ci95": [
+     -0.9166666666666666,
+     -0.7333333333333333
+    ],
+    "p": 1.7763568394002505e-15,
+    "p_holm": 8.881784197001252e-15
+   },
+   {
+    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 51,
+    "difference": -0.85,
+    "ci95": [
+     -0.9333333333333333,
+     -0.75
+    ],
+    "p": 8.881784197001252e-16,
+    "p_holm": 5.329070518200751e-15
+   },
+   {
+    "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a_only": 4,
+    "b_only": 20,
+    "difference": -0.26666666666666666,
+    "ci95": [
+     -0.4,
+     -0.11666666666666667
+    ],
+    "p": 0.001543879508972168,
+    "p_holm": 0.003087759017944336
+   },
+   {
+    "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 3,
+    "b_only": 20,
+    "difference": -0.2833333333333333,
+    "ci95": [
+     -0.4166666666666667,
+     -0.13333333333333333
+    ],
+    "p": 0.00048828125,
+    "p_holm": 0.00146484375
+   },
+   {
+    "a": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a_only": 0,
+    "b_only": 1,
+    "difference": -0.016666666666666666,
+    "ci95": [
+     -0.05,
+     0.0
+    ],
+    "p": 1.0,
+    "p_holm": 1.0
    }
   ]
  }

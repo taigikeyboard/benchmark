@@ -1,0 +1,20 @@
+{
+ "name": "信望愛 Taigi-Hakka IME",
+ "engine": "taigihakka",
+ "source": "net.fhl.inputmethod.TaigiHakkaIME",
+ "app": "~/Library/Input Methods/TaigiHakkaIME.app",
+ "process": "TaigiHakkaIME",
+ "data": "~/Library/Application Support/TaigiHakkaIME",
+ "preferences": "net.fhl.inputmethod.TaigiHakkaIME.IMTalmage",
+ "keys": "TL",
+ "converts": "word",
+ "confirm_by": "sentence",
+ "confirm": "space",
+ "forms": {
+  "HAN": {},
+  "TL": {
+   "FullLomajiMode": "true",
+   "CandidateListHanjiFirst": "false"
+  }
+ }
+}
