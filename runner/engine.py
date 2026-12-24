@@ -1,6 +1,6 @@
 """Types a set into an input method's own engine, with no window or permission; and measures what the engine uses.
 
-  uv run python runner/engine.py systems/<name>.json --form HAN HL TL [--toned] [--by-word] [--set sets/c1] [--out results]
+  uv run python runner/engine.py systems/<name>.json --form HAN HL TL [--toned] [--by-word] [--set sets/c2] [--out results/c2]
   uv run python runner/engine.py systems/<name>.json --resources
 
 Every scored sentence gets a new process and an empty data folder. Writes the same files as run.py, in
@@ -12,7 +12,7 @@ Its core is shared by macOS, Windows and Linux: each sentence is typed as all th
 `"engine": "taiwanesetaigi"`: the framework inside the installed app.
 `"engine": "taigihakka"`: a copy of the installed app, in build/, with runner/engines/taigihakka loaded into it.
 
---by-word types and confirms one word of the standard answer at a time, with nothing before it. That gives away where
+--by-word types and confirms one word of the standard answer at a time, in an emptied text field. That gives away where
 the words end, so score.py keeps it apart from whole sentences.
 """
 
@@ -168,9 +168,9 @@ class Process:
         self.folder.cleanup()
 
 
-def lines(row: dict, *, toned: bool, by_word: bool) -> list[str]:
+def lines(row: dict, *, toned: bool, by_word: bool, separator: str = "") -> list[str]:
     """The keys between one confirming and the next."""
-    return [keys.typed([w], toned=toned) for w in row["words"]] if by_word else [keys.typed(row["words"], toned=toned)]
+    return [keys.typed(words, toned=toned, separator=separator) for words in ([[w] for w in row["words"]] if by_word else [row["words"]])]
 
 
 def joined(words: list[str]) -> str:
@@ -188,8 +188,10 @@ def measure(engine, system: dict, rows: list[dict], form: str, *, toned: bool, b
         return {"output": joined([g["output"] for g in got]) if by_word else got[0]["output"], "left": "".join(g["left"] for g in got),
                 "shown": " ".join(g["shown"] for g in got), "presses": sum(g["presses"] for g in got), "key_us": [t for g in got for t in g["key_us"]]}
 
+    separator = system.get("separators", {}).get(form + ("-toned" if toned else ""), "")
+
     def one(row: dict) -> dict:
-        typed = lines(row, toned=toned, by_word=by_word)
+        typed = lines(row, toned=toned, by_word=by_word, separator=separator)
         got = {on: sentence(typed, on) for on in engine.PLATFORMS}
         first = got[engine.PLATFORMS[0]]
         ms = round(sum(first["key_us"]) / 1000, 3)
@@ -229,24 +231,23 @@ def main() -> None:
     p.add_argument("--toned", action="store_true")
     p.add_argument("--by-word", action="store_true", help="confirm after every word instead of once per sentence")
     p.add_argument("--resources", action="store_true", help="memory, CPU and time per key instead of what is written")
-    p.add_argument("--set", type=Path, default=ROOT / "sets/c1")
-    p.add_argument("--out", type=Path, default=ROOT / "results")
+    p.add_argument("--set", type=Path, default=ROOT / "sets/c2")
+    p.add_argument("--out", type=Path, help="default: results/<name of the set>")
     a = p.parse_args()
     if not a.form and not a.resources:
         p.error("--form or --resources is needed")
     system = json.loads(a.system.read_text(encoding="utf-8"))
     if missing := set(a.form or ()) - set(system["forms"]):
         p.error(f"{system['name']} has no {', '.join(sorted(missing))} output")
-    rows = [json.loads(line) for line in (a.set / "rows.jsonl").read_text(encoding="utf-8").splitlines()]
     engine = KINDS[system["engine"]](system)
     about = {"program_sha256": hashlib.sha256(engine.program.read_bytes()).hexdigest(), "os": f"macOS {platform.mac_ver()[0]}",
              "machine": platform.machine()} | engine.about
-    home = a.out / "engine" / a.system.stem
+    home = (a.out or ROOT / "results" / a.set.name) / "engine" / a.system.stem
     if a.resources:
         path = home / "resources.json"
         if path.exists():
             raise macos.RunError(f"already there, never overwritten: {path}")
-        found = {"name": system["name"], "form": "HAN"} | resources(engine, system, rows, "HAN") | run.set_version(a.set) | about
+        found = {"name": system["name"], "form": "HAN"} | resources(engine, system, run.sentences(a.set, "HAN"), "HAN") | run.set_version(a.set) | about
         home.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(json.dumps({k: v for k, v in found.items() if isinstance(v, float)}, indent=1))
@@ -256,7 +257,7 @@ def main() -> None:
             print(f"already there, never overwritten: {folder}")
             continue
         started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-        done = measure(engine, system, rows, form, toned=a.toned, by_word=a.by_word)
+        done = measure(engine, system, run.sentences(a.set, form), form, toned=a.toned, by_word=a.by_word)
         # Whole sentences are rarely entries of a word list, so there the letters that were typed may be all there is.
         found_words = a.by_word or system.get("converts") != "word"
         if found_words and (lacks := run.wrong_scripts("".join(d["output"] for d in done), form)).startswith("no "):

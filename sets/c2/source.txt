@@ -1,0 +1,199 @@
+# The sentences of c2: form | line of that form in drawn.tsv | Hanji/TL words | another right sentence with the same keys. The published text is the standard answer;
+# corpus/drawn.py checks that the words add up to it. TL needs no words: what was published is romanized already.
+# `#-` a drawn line passed over, and why. After a correction: make set.
+
+#- HAN 1 讀音不能定：特留分（hun／hūn）
+#- HAN 4 6 11 14 31 32 33 46 65 66 72 77 78 79 82 85 89 句子沒講完
+#- HAN 15 16 25 38 67 73 人名或外國專名，讀音無依據
+#- HAN 22 23 40 80 87 91 讀音不能定：一咧、對仝、鱷梨仔、查落、撈著、強弓
+#- HAN 53 56 64 88 「和」可讀 hām、kap、hô，讀音不能定
+HAN | 2 | 猶是/iáu-sī 需要/su-iàu 評估/phîng-kóo 家庭/ka-tîng 支持/tsi-tshî 而且/jî-tshiánn 加強/ka-kiông 溝通/koo-thong
+HAN | 3 | 挑戰/thiáu-tsiàn 美國/bí-kok 支持/tsi-tshî 的/ê 過渡/kuè-tōo 政權/tsìng-khuân
+HAN | 5 | 也/iā 呼籲/hoo-io̍k 美國/bí-kok 毋通/m̄-thang 激恬恬/kik-tiām-tiām
+HAN | 7 | 新竹縣/sin-tik-kuān 尖石/tsiam-tsio̍h 的/ê 水蜜桃/tsuí-bi̍t-thô 這馬/tsit-má 嘛/mā 拄好/tú-hó 會當/ē-tàng 收成/siu-sîng
+HAN | 8 | 煞/suah 無/bô 隨/suî 送/sàng 病院/pēnn-īnn
+HAN | 9 | 嘛/mā 全面/tsuân-bīn 啟用/khé-iōng
+HAN | 10 | 強化/kiông-huà 邊境/pian-kíng 檢疫/kiám-i̍k
+HAN | 12 | 予/hōo 法院/huat-īnn 判/phuànn 背信罪/puē-sìn-tsuē
+HAN | 13 | 基隆/ke-lâng 看守所/khàn-siú-sóo 回應/huê-ìng
+HAN | 17 | 接任/tsiap-jīm 英國/ing-kok 首相/siú-siòng
+HAN | 18 | 臺北市/tâi-pak-tshī 也/iā 講/kóng 無/bô 排除/pâi-tû 評估/phîng-kóo
+HAN | 19 | 毋過/m̄-koh 調查/tiâu-tsa 的/ê 報告/pò-kò 會/ē 直接/ti̍t-tsiap 送/sàng 教評會/kàu-phîng-huē
+HAN | 20 | 保留/pó-liû 設備/siat-pī 的/ê 所有權/sóo-iú-khuân
+HAN | 21 | 伊/i 表示/piáu-sī 接受/tsiap-siū 邀請/iau-tshiánn 去/khì 國外/kok-guā 的/ê 大學/tāi-ha̍k 遴選/lîn-suán
+HAN | 24 | 是/sī 因為/in-uī 財政/tsâi-tsìng 的/ê 狀況/tsōng-hóng 會使/ē-sái 才/tsiah 推動/thui-tōng 普發/phóo-huat 現金/hiān-kim
+HAN | 26 | 警察/kíng-tshat 當場/tong-tiûnn 共/kā 姓/sènn 高/ko 的/ê 嫌犯/hiâm-huān 掠/lia̍h 起來/--khí-lâi
+HAN | 27 | 老人/lāu-lâng 福利/hok-lī 法/huat
+HAN | 28 | 超級/tshiau-kip 聖嬰/sìng-ing 現象/hiān-siōng
+HAN | 29 | 經過/king-kuè 消保官/siau-pó-kuann 協調/hia̍p-tiau
+HAN | 30 | 因為/in-uī 現場/hiān-tiûnn 囥/khǹg 真/tsin 濟/tsē 化學品/huà-ha̍k-phín
+HAN | 34 | 嘛/mā 向望/ǹg-bāng 檢方/kiám-hong 愛/ài 進一步/tsìn-tsi̍t-pōo 追查/tui-tsa 幕後/bōo-āu 的/ê 藏鏡人/tsông-kiànn-jîn
+HAN | 35 | 西班牙/se-pan-gâ 佮/kah 法國/huat-kok
+HAN | 36 | 健保費/kiān-pó-huì 由/iû 中央/tiong-iong 全額/tsuân-gia̍h 補助/póo-tsōo
+HAN | 37 | 就/tō 連/liân 嘉義/ka-gī 地區/tē-khu 的/ê 民眾/bîn-tsiòng 嘛/mā 看會著/khuànn-ē-tio̍h
+HAN | 39 | 創/tshòng 史上/sú-siōng 第三/tē-sann 大/tuā 收盤/siu-puânn 跌點/tia̍t-tiám
+HAN | 41 | 受害/siū-hāi 的/ê 律師/lu̍t-su 已經/í-king 提告/thê-kò
+HAN | 42 | 臺中/tâi-tiong 移民署/î-bîn-sú 查著/tsa-tio̍h 一/tsi̍t 件/kiānn 越南/ua̍t-lâm 人口/jîn-kháu 買賣/bé-bē 的/ê 案件/àn-kiānn
+HAN | 43 | 金額/kim-gia̍h 有/ū 上/tsiūnn 億/ik
+HAN | 44 | 警戒/kíng-kài 發佈/huat-pòo 了後/liáu-āu
+HAN | 45 | 佇/tī 遐/hia 變猴弄/pìnn-kâu-lāng
+HAN | 47 | 會/ē 閣/koh 繼續/kè-sio̍k 驗/giām
+HAN | 48 | 已經/í-king 倩/tshiànn 人/lâng 緊急/kín-kip 修復/siu-ho̍k
+HAN | 49 | 家屬/ka-sio̍k 懷疑/huâi-gî 可能/khó-lîng 已經/í-king 遭遇/tso-gū 不幸/put-hīng
+HAN | 50 | 予/hōo 經過/king-kuè 的/ê 民眾/bîn-tsiòng 看著/khuànn-tio̍h
+HAN | 51 | 敲/khà 電話/tiān-uē 講著/kóng-tio̍h 急/kip 欲/beh 用/īng 錢/tsînn
+HAN | 52 | 看著/khuànn-tio̍h 美國/bí-kok 佇/tī 中東/tiong-tong 議題/gī-tê 的/ê 表現/piáu-hiān
+HAN | 54 | 宜蘭縣/gî-lân-kuān 姓/sènn 陳/tân 的/ê 奶母/ling-bú
+HAN | 55 | 毋但/m̄-nā 無/bô 駕照/kà-tsiàu 閣/koh 食酒/tsia̍h-tsiú 騎車/khiâ-tshia
+HAN | 57 | 直直/ti̍t-ti̍t 衝/tshìng 烏煙/oo-ian
+HAN | 58 | 引起/ín-khí 資安/tsu-an 疑慮/gî-lī
+HAN | 59 | 外界/guā-kài 嘛/mā 咧/teh 質疑/tsit-gî 業務/gia̍p-bū 攏/lóng 集中/tsi̍p-tiong 佇/tī 單一/tan-it 業者/gia̍p-tsiá
+HAN | 60 | 袂/bē 因為/in-uī 中國/tiong-kok 想欲/siūnn-beh 差別/tsha-pia̍t 對待/tuì-thāi 臺灣/tâi-uân
+HAN | 61 | 有關/iú-kuan 開票/khui-phiò 的/ê 過程/kuè-tîng
+HAN | 62 | 為著/uī-tio̍h 反映/huán-ìng 成本/sîng-pún
+HAN | 63 | 移工/î-kang 公平/kong-pênn 招募/tsio-bōo
+HAN | 68 | 上緊/siōng-kín 咧/tī 過年/kuè-nî 進前/tsìn-tsîng 會當/ē-tàng 啟動/khé-tōng 發放/huat-hòng 作業/tsok-gia̍p
+HAN | 69 | 嘛/mā 就是/tō-sī 選舉/suán-kí 前/tsîng 一/tsi̍t 暗/àm
+HAN | 70 | 水/tsuí 洩/sia̍p 出來/--tshut-lâi 有/ū 變/piàn 較/khah 濟/tsē
+HAN | 71 | 今/tann 這馬/tsit-má 業者/gia̍p-tsiá 宣佈/suan-pòo 欲/beh 調整/tiâu-tsíng 系統/hē-thóng
+HAN | 74 | 因為/in-uī 大雨/tuā-hōo 落/lo̍h 無/bô 歇/hioh
+HAN | 75 | 予/hōo 風/hong 搧/siàn 甲/kah 四界/sì-kè 飛/pue
+HAN | 76 | 無/bô 直接/ti̍t-tsiap 去/khì 賣/bē 晶片/tsing-phìnn | 無/bô 直接/ti̍t-tsiap 去/khì 買/bé 晶片/tsing-phìnn
+HAN | 81 | 毋過/m̄-koh 災區/tsai-khu 也/iā 閣再/koh-tsài 傳出/thuân-tshut 好/hó 消息/siau-sit
+HAN | 83 | 提供/thê-kiong 予/hōo 中國/tiong-kok 網軍/bāng-kun 做/tsò 假/ké 帳號/tiùnn-hō
+HAN | 84 | 佇/tī 機場/ki-tiûnn 的/ê 兩/nn̄g 種/tsióng 退稅/thè-suè 方式/hong-sik
+HAN | 86 | 才/tsiah 會當/ē-tàng 正式/tsìng-sik 實施/si̍t-si
+HAN | 90 | 你/lí 頭/thâu 一/tsi̍t 个/ê 想著/siūnn-tio̍h 的/ê 是/sī 武士/bú-sū 精神/tsing-sîn
+HAN | 92 | 嘛/mā 干焦/kan-na 會當/ē-tàng 閣/koh 擋/tòng 一/tsi̍t 工/kang
+HAN | 93 | 千萬/tshian-bān 毋通/m̄-thang 提供/thê-kiong
+HAN | 94 | 毋通/m̄-thang 刣/thâi 預算/ī-suàn
+
+#- HL 2 56 57 69 句子沒講完
+#- HL 4 12 19 67 讀音不能定：母奶（bó／bú）、一方面（it／tsi̍t）、佗（tó／toh）、合做（ha̍p／kap）
+#- HL 7 無通行漢字：la-jí-ooh
+#- HL 8 只有擬聲
+#- HL 14 37 48 61 人名
+#- HL 28 42 可能是誤植：ǹg夢、傅坐
+#- HL 44 51 59 每期重複的專欄名
+HL | 1 | 就/tō 聽/thiann 看覓/khuànn-māi 咧/--leh
+HL | 3 | 等到/tán-kàu 差不多/tsha-put-to 倚/uá 五月節/gōo-gue̍h-tseh 彼時/hit-sî 就/tō 開始/khai-sí 有/ū 竹筍/tik-sún 好/hó 割/kuah 矣/--ah
+HL | 5 | 自/tsū 彼/hit 工/kang 開始/khai-sí
+HL | 6 | 炤/tshiō 光/kng 台灣/tâi-uân 烏暗/oo-àm 的/ê 社會/siā-huē
+HL | 9 | 小妹/sió-muē 看/khuànn 甲/kah 目睭/ba̍k-tsiu 金金金/kim-kim-kim
+HL | 10 | 一/tsi̍t 杯/pue 水/tsuí 的/ê 誘惑/iú-hi̍k
+HL | 11 | 伊/i 國小/kok-sió 的/ê 時/sî
+HL | 13 | 算是/sǹg-sī 比例/pí-lē 真/tsin 懸/kuân
+HL | 15 | 省/síng 水/tsuí 閣/koh 省工/síng-kang
+HL | 16 | 原來/guân-lâi 是/sī 綴/tuè 媽媽/má-mah 去/khì 浴間仔/i̍k-king-á
+HL | 17 | 用/īng 台灣/tâi-uân 家己/ka-kī 的/ê 聲調/siann-tiāu
+HL | 18 | 看會著/khuànn-ē-tio̍h 山跤/suann-kha 規/kui 簇/tshok 光焱焱/kng-iānn-iānn 的/ê 人家厝/jîn-ke-tshù
+HL | 20 | 阮/guán 阿公/a-kong 阿媽/a-má 的/ê 故事/kòo-sū
+HL | 21 | 猶毋過/iáu-m̄-koh 塔/thah 這/tsit 張/tiunn 牌/pâi 就/tō 真正/tsin-tsiànn 奇怪/kî-kuài
+HL | 22 | 事實上/sū-si̍t-siōng 台語/tâi-gí 一直/it-ti̍t 攏/lóng 有/ū 字/jī
+HL | 23 | 牛屎/gû-sái 佮/kap 蛇/tsuâ 精/tsiann
+HL | 24 | 攏/lóng 有/ū 倚/uá 百/pah 冬/tang 的/ê 歷史/li̍k-sú
+HL | 25 | 新聞/sin-bûn 抑是/iah-sī 社群/siā-kûn 媒體/muî-thé 不三時/put-sám-sî 就/tō 看著/khuànn--tio̍h
+HL | 26 | 刺探/tshì-thàm 食物/tsia̍h-mi̍h 的/ê 熟度/si̍k-tōo
+HL | 27 | 有/ū 的/ê 腹肚枵/pak-tóo-iau
+HL | 29 | 毋過/m̄-koh 閣較/koh-khah 按怎/án-tsuánn 我/guá 嘛/mā 干焦/kan-na 是/sī 劇團/kio̍k-thuân 菜鳥仔/tshài-tsiáu-á 爾/niâ
+HL | 30 | 目睭/ba̍k-tsiu 花嗄嗄/hue-sà-sà
+HL | 31 | 沓沓仔/ta̍uh-ta̍uh-á 牽引/khan-ín 出/tshut 𪜶/in 厝/tshù 規个/kui-ê 故事/kòo-sū
+HL | 32 | 講/kóng 了/liáu 閣/koh 有/ū 囡仔/gín-á 攑手/gia̍h-tshiú
+HL | 33 | 行/kiânn 佇/tī 歲月/suè-gua̍t 的/ê 軌道/kuí-tō
+HL | 34 | 一/tsi̍t 禮拜/lé-pài 排/pâi 三/sann 工/kang 的/ê 下晡/ē-poo 時/sî
+HL | 35 | 又閣/iū-koh 軁/nǹg 入/ji̍p 一/tsi̍t 條仔囝/tiâu-á-kiánn 的/ê 巷仔/hāng-á 裡/--lí
+HL | 36 | 語句/gí-kù 的/ê 部份/pōo-hūn 漢羅/hàn-lô 用字/iōng-jī 有/ū 調整/tiâu-tsíng
+HL | 38 | 欲/beh 去/khì 佗/tó 一/tsi̍t 間/king | 欲/beh 起/khí 佗/tó 一/tsi̍t 間/king
+HL | 39 | 是/sī 對/tuì 按怎/án-tsuánn 製作/tsè-tsok 塗礱/thôo-lâng 開始/khai-sí 的/--ê
+HL | 40 | 是/sī 綴/tuè 流行/liû-hîng 的/ê 標記/piau-kì
+HL | 41 | 搬/puann 啥人/siánn-lâng 的/ê 故事/kòo-sū
+HL | 43 | 寶島/pó-tó 敢/kám 有/ū 這陣/tsit-tsūn 迷人/bê-lâng 的/ê 景緻/kíng-tì
+HL | 45 | 海湧/hái-íng 的/ê 願望/guān-bōng
+HL | 46 | 第五/tē-gōo 調/tiāu 有/ū 可能/khó-lîng 會/ē 變/piàn 第七/tē-tshit 調/tiāu
+HL | 47 | 人/lâng 是/sī 你/lí 刣/thâi 的/--ê
+HL | 49 | 節氣/tseh-khuì 咧/leh 搬徙/puann-suá 光景/kong-kíng
+HL | 50 | 𬦰上/peh-tsiūnn 月台/gua̍t-tâi 等/tán 車/tshia
+HL | 52 | 寒天/kuânn-thinn 抑是/iah-sī 若/ná 後母/āu-bú 的/ê 春天/tshun-thinn
+HL | 53 | 雖然/sui-jiân 頭起先/thâu-khí-sing 阮/guán 攏/lóng 是/sī 佇/tī 線頂/suànn-tíng 上課/siōng-khò
+HL | 54 | 是按怎/sī-án-tsuánn 阿爸/a-pah 你/lí 就/tō 愛/ài 遐/hiah 堅持/kian-tshî 叫/kiò 阮/guán 講/kóng 台語/tâi-gí
+HL | 55 | 阿爸/a-pah 鳥鼠/niáu-tshí 無/bô 咧/leh 喘氣/tshuán-khuì 矣/--ah
+HL | 58 | 伊/i 的/ê 生活/sing-ua̍h 起居/khí-ki 除了/tû-liáu 做/tsò 工課/khang-khuè 以外/í-guā
+HL | 60 | 是/sī 劇場/kio̍k-tiûnn 的/ê 手法/tshiú-huat
+HL | 62 | 才/tsiah 知影/tsai-iánn 這/tsit 幾/kuí 欉/tsâng 覕/bih 佇/tī 塗底/thôo-té 的/ê 好物/hó-mi̍h
+HL | 63 | 無/bô 想著/siūnn-tio̍h 第一/tē-it 改/kái 投稿/tâu-kó
+HL | 64 | 自/tsū 少年/siàu-liân 身體/sin-thé 就/tō 荏/lám
+HL | 65 | 共/kā 往過/íng-kuè 無/bô 正義/tsìng-gī 的/ê 代誌/tāi-tsì 公開/kong-khai 研究/gián-kiù
+HL | 66 | 東海/tang-hái 花園/hue-hn̂g 硩/teh 袂/bē 扁/pínn 的/ê 玫瑰/muî-kuì
+HL | 68 | 青春/tshing-tshun 的/ê 肉體/bah-thé
+HL | 70 | 毋過/m̄-koh 我/guá 感覺/kám-kak 真正/tsin-tsiànn 有夠/ū-kàu 讚/tsán
+HL | 71 | 行/kiânn 到/kàu 無路/bô-lōo 閣/koh 倒斡/tò-uat
+HL | 72 | 是/sī 過時/kuè-sî 的/ê 民族/bîn-tso̍k 國家/kok-ka 想像/sióng-siōng
+HL | 73 | 是/sī 倚/uá 東爿/tang-pîng 的/ê 入口/ji̍p-kháu 門廊/mn̂g-lông
+HL | 74 | 阿爸/a-pah 聽/thiann 我/guá 按呢/án-ne 講/kóng
+HL | 75 | 講/kóng 台灣/tâi-uân 的/ê 話/uē | 講/kóng 台灣/tâi-uân 的/ê 畫/uē
+HL | 76 | 雨/hōo 欲/beh 來/lâi 的/ê 時陣/sî-tsūn
+HL | 77 | 咱/lán 做伙/tsò-hué 相伨/sio-thīn
+HL | 78 | 毋過/m̄-koh 阿母/a-bú 的/ê 暗頓/àm-tǹg 早/tsá 就/tō 攢/tshuân 好/hó 矣/--ah
+HL | 79 | 音樂家/im-ga̍k-ka 愛/ài 那/ná 歕/pûn 樂器/ga̍k-khì 那/ná 行/kiânn
+
+#- TL 38 句子沒講完
+TL | 1 |
+TL | 2 |
+TL | 3 |
+TL | 4 | | 排/pâi 佇/tī 墓前/bōng-tsîng 拜/pài 祖公/tsóo-kong
+TL | 5 | | 到今/kàu-tann 猶/iáu 修/siu 袂/bē 轉來/tńg--lâi
+TL | 6 |
+TL | 7 |
+TL | 8 |
+TL | 9 |
+TL | 10 |
+TL | 11 |
+TL | 12 |
+TL | 13 |
+TL | 14 |
+TL | 15 |
+TL | 16 |
+TL | 17 |
+TL | 18 |
+TL | 19 |
+TL | 20 |
+TL | 21 |
+TL | 22 |
+TL | 23 |
+TL | 24 |
+TL | 25 |
+TL | 26 |
+TL | 27 |
+TL | 28 |
+TL | 29 |
+TL | 30 |
+TL | 31 |
+TL | 32 |
+TL | 33 |
+TL | 34 |
+TL | 35 |
+TL | 36 |
+TL | 37 |
+TL | 39 |
+TL | 40 |
+TL | 41 |
+TL | 42 |
+TL | 43 |
+TL | 44 |
+TL | 45 |
+TL | 46 |
+TL | 47 |
+TL | 48 |
+TL | 49 |
+TL | 50 |
+TL | 51 |
+TL | 52 |
+TL | 53 |
+TL | 54 |
+TL | 55 |
+TL | 56 |
+TL | 57 |
+TL | 58 |
+TL | 59 |
+TL | 60 |
+TL | 61 |

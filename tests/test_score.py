@@ -106,6 +106,11 @@ class HanLo(Case):
         self.assertTrue(score.score(ALL_COME, "伊lóngē來", "HL", toned=False)["joined"])
         self.assertFalse(score.score(ALL_COME, "伊lóng ē來", "HL", toned=False)["joined"])
 
+    def test_a_word_in_both_scripts(self):
+        row = sentence("鳥鼠/niáu-tshí")
+        row["words"][0]["mixed"] = ["niau2", "鼠"]
+        self.judge(row, "HL", ["niáu鼠", "鳥鼠", "niáu-tshí"], ["鳥tshí"])
+
     def test_wrong_words_and_wrong_scripts_are_counted_apart(self):
         s = score.score(COMING, "風颱欲走--ah", "HL", toned=False)
         self.assertEqual((s["errors"], s["script_errors"]), (1, 1))
@@ -133,11 +138,12 @@ class Set(unittest.TestCase):
     def test_every_reference_scores_as_right_in_its_own_form(self):
         import json
 
-        for line in (ROOT / "sets/c1/rows.jsonl").read_text(encoding="utf-8").splitlines():
+        for line in [line for name in ("c1", "c2") for line in (ROOT / "sets" / name / "rows.jsonl").read_text(encoding="utf-8").splitlines()]:
             row = json.loads(line)
-            for form in ("TL", "HAN", "HL"):
-                s = score.score(row, row["forms"][form], form, toned=False)
-                self.assertTrue(s["right"] and s["strict"] and s.get("script", True), (row["id"], form, row["forms"][form]))
+            for form, reference in row["forms"].items():
+                for toned in (False, True):
+                    s = score.score(row, reference, form, toned=toned)
+                    self.assertTrue(s["right"] and s["strict"] and s.get("script", True), (row["id"], form, reference))
 
 
 if __name__ == "__main__":

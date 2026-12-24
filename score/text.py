@@ -82,6 +82,8 @@ def options(words: list[dict], form: str, *, toned: bool, scripts: bool = False)
             for key in w["keys"][:1] if toned else w["keys"]:
                 parts = re.findall(r"(?:--)?[a-z]+\d", key)
                 ways.append(parts if form == "TL" else [p.lstrip("-") for p in parts])
+        if form == "HL" and "mixed" in w:  # one word in both scripts, as its author wrote it
+            ways.append(w["mixed"])
         out.append(ways)
     return out
 

@@ -13,6 +13,7 @@ ODS = ROOT.parent / "taigi-corpus/sources/moe_kautian/raw/kautian.ods"
 CACHE = ROOT / "build/kautian.json"
 
 
+@cache
 def sheets() -> dict[str, list[list]]:
     """Every sheet's rows without the header, cached as JSON."""
     if not CACHE.exists() or CACHE.stat().st_mtime < ODS.stat().st_mtime:

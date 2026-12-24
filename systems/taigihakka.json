@@ -10,6 +10,7 @@
  "converts": "word",
  "confirm_by": "sentence",
  "confirm": "space",
+ "separators": {"TL-toned": "-"},
  "forms": {
   "HAN": {},
   "TL": {

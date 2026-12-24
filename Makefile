@@ -1,5 +1,6 @@
 # make            lists the targets
 # make run SYSTEM=taigihakka FORMS="HAN TL" ARGS=--by-word
+SET ?= c2
 SYSTEM ?= taigikeyboard
 FORMS ?= HAN TL
 ARGS ?=
@@ -14,18 +15,18 @@ help: ## List the targets
 
 all: score page ## Score the raw outputs and build the page
 
-set: ## Rebuild rows.jsonl and its checksums from source.txt (needs ../taigi-corpus)
-	$(UV) corpus/rows.py sets/c1/source.txt sets/c1/rows.jsonl
-	cd sets/c1 && shasum -a 256 source.txt rows.jsonl > SHA256SUMS
+set: ## Rebuild c2's rows.jsonl and checksums from source.txt (needs ../taigi-corpus)
+	$(UV) corpus/drawn.py sets/c2
+	cd sets/c2 && shasum -a 256 drawn.tsv source.txt rows.jsonl > SHA256SUMS
 
 run: ## Type the set into SYSTEM's engine; FORMS="HAN HL TL", ARGS="--toned --by-word"
-	$(UV) runner/engine.py systems/$(SYSTEM).json --form $(FORMS) $(ARGS)
+	$(UV) runner/engine.py systems/$(SYSTEM).json --set sets/$(SET) --form $(FORMS) $(ARGS)
 
 resources: ## Measure SYSTEM's memory, CPU and time per key; run nothing else meanwhile
-	$(UV) runner/engine.py systems/$(SYSTEM).json --resources
+	$(UV) runner/engine.py systems/$(SYSTEM).json --set sets/$(SET) --resources
 
-score: ## Raw outputs -> results/scores.json and scores.md
-	$(UV) score/score.py results > /dev/null
+score: ## Raw outputs -> scores.json and scores.md of SET=c2
+	$(UV) score/score.py results/$(SET) > /dev/null
 
 page: ## results/ -> dist/
 	$(UV) page/build.py dist
@@ -33,9 +34,11 @@ page: ## results/ -> dist/
 serve: page ## Build the page and serve it on localhost, PORT=8000
 	$(UV) -m http.server $(PORT) --bind 127.0.0.1 --directory dist
 
-check: ## What CI checks: the set is the frozen one, the scores follow from the outputs
+check: ## What CI checks: the sets are the frozen ones, the scores follow from the outputs
 	cd sets/c1 && shasum -a 256 -c SHA256SUMS
-	$(MAKE) score
+	cd sets/c2 && shasum -a 256 -c SHA256SUMS
+	$(MAKE) score SET=c1
+	$(MAKE) score SET=c2
 	git diff --exit-code results
 
 test: ## The tests (the input methods and ../taigi-corpus are needed for all of them)

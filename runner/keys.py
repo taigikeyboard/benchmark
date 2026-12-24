@@ -13,5 +13,9 @@ def syllable_keys(key: str, *, toned: bool) -> str:
     return ("--" if neutral else "") + letters + (tone if toned and not neutral and tone not in "14" else "")
 
 
-def typed(words: list[dict], *, toned: bool) -> str:
-    return "".join(syllable_keys(s, toned=toned) for w in words for s in tl.syllables(w["tl"]))
+def typed(words: list[dict], *, toned: bool, separator: str = "") -> str:
+    """`separator`: for an input method that needs a key between syllables; `--` is one already."""
+    out = ""
+    for syllable in (syllable_keys(s, toned=toned) for w in words for s in tl.syllables(w["tl"])):
+        out += (separator if out and not syllable.startswith("--") else "") + syllable
+    return out

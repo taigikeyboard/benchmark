@@ -4,9 +4,11 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from types import MappingProxyType
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "corpus"))
+import drawn
 import rows
 import script_table
 import tl
@@ -30,6 +32,22 @@ class Forms(unittest.TestCase):
         words = [{"han": h, "tl": t, "prefer": p} for h, t, p in
                  (("伊", "i", "han"), ("攏", "lóng", "lo"), ("會", "ē", "lo"), ("來", "lâi", "han"), ("矣", "--ah", "lo"))]
         self.assertEqual(rows.forms(words), {"HAN": "伊攏會來矣", "TL": "i lóng ē lâi--ah", "HL": "伊lóng ē來--ah"})
+
+
+class Published(unittest.TestCase):
+    """The words of a drawn sentence must be the published ones."""
+
+    TEXT = MappingProxyType({"text": "阿爸 niáu鼠無leh喘khuì--ah"})
+    WORDS = (("阿爸", "a-pah"), ("鳥鼠", "niáu-tshí"), ("無", "bô"), ("咧", "leh"), ("喘氣", "tshuán-khuì"), ("矣", "--ah"))
+
+    def test_words_are_cut_from_the_text(self):
+        self.assertEqual(drawn.written(self.TEXT, self.WORDS), [["阿", "爸"], ["niau2", "鼠"], ["無"], ["leh4"], ["喘", "khui3"], ["ah4"]])
+
+    def test_another_character_or_reading_or_a_missing_word_is_refused(self):
+        for i, other in ((0, ("阿伯", "a-pah")), (1, ("鳥鼠", "niau-tshí")), (5, None)):
+            words = [w for w in [*self.WORDS[:i], other, *self.WORDS[i + 1:]] if w]
+            with self.assertRaises(SystemExit):
+                drawn.written(self.TEXT, words)
 
 
 class RuleTable(unittest.TestCase):

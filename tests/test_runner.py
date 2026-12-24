@@ -32,6 +32,15 @@ class Keys(unittest.TestCase):
         self.assertEqual(keys.typed(words, toned=False), "takkangguansiautng--khi--ah")
         self.assertEqual(keys.typed(words, toned=True), "tak8kangguan5siautng2--khi--ah")
 
+    def test_a_separator_goes_between_syllables_but_not_before_a_neutral_one(self):
+        words = [{"tl": t} for t in ("ta̍k-kang", "tńg--khì")]
+        self.assertEqual(keys.typed(words, toned=True, separator="-"), "tak8-kang-tng2--khi")
+
+    def test_each_form_types_its_own_sentences(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "rows.jsonl").write_text('{"id": "a", "form": "HAN"}\n{"id": "b", "form": "TL"}\n{"id": "c"}\n', encoding="utf-8")
+            self.assertEqual([r["id"] for r in run.sentences(Path(d), "TL")], ["b", "c"])
+
 
 class Killed(BaseException):
     pass

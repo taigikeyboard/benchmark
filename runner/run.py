@@ -1,6 +1,6 @@
 """Types a set through one installed input method and keeps what it wrote.
 
-  uv run python runner/run.py systems/<name>.json --form HAN HL TL [--toned] [--set sets/c1] [--out results]
+  uv run python runner/run.py systems/<name>.json --form HAN HL TL [--toned] [--set sets/c2] [--out results/c2]
   uv run python runner/run.py --restore       after an interrupted run: the person's own data back
 
 The computer cannot be used meanwhile: the window takes the keyboard, and the run stops when it loses it.
@@ -220,6 +220,12 @@ def set_version(folder: Path) -> dict:
     return {"set": folder.name, "set_sha256": hashlib.sha256((folder / "rows.jsonl").read_bytes()).hexdigest()}
 
 
+def sentences(folder: Path, form: str) -> list[dict]:
+    """The sentences to type for a form: in c1 every one, from c2 on each form has its own."""
+    rows = [json.loads(line) for line in (folder / "rows.jsonl").read_text(encoding="utf-8").splitlines()]
+    return [r for r in rows if r.get("form", form) == form]
+
+
 def save(folder: Path, done: list[dict], meta: dict) -> None:
     folder.mkdir(parents=True)
     columns = ["id", "keys", "shown", "output", "left", "presses"]
@@ -280,8 +286,8 @@ def main() -> None:
     p.add_argument("system", type=Path, nargs="?")
     p.add_argument("--form", choices=("TL", "HAN", "HL"), nargs="+")
     p.add_argument("--toned", action="store_true")
-    p.add_argument("--set", type=Path, default=ROOT / "sets/c1")
-    p.add_argument("--out", type=Path, default=ROOT / "results")
+    p.add_argument("--set", type=Path, default=ROOT / "sets/c2")
+    p.add_argument("--out", type=Path, help="default: results/<name of the set>")
     p.add_argument("--away", default="com.apple.keylayout.ABC", help="an input source to leave to between sentences")
     p.add_argument("--restore", action="store_true")
     a = p.parse_args()
@@ -296,14 +302,13 @@ def main() -> None:
         p.error("where does it keep what it learns? (`data`, `process`, `preferences`)")
     if missing := set(a.form) - set(system["forms"]):
         p.error(f"{system['name']} has no {', '.join(missing)} output")
-    folders = {form: a.out / "macos" / a.system.stem / (form + ("-toned" if a.toned else "")) for form in a.form}
+    out = a.out or ROOT / "results" / a.set.name
+    folders = {form: out / "macos" / a.system.stem / (form + ("-toned" if a.toned else "")) for form in a.form}
     if done := [form for form, folder in folders.items() if folder.exists()]:
         print(f"already there, never overwritten: {', '.join(done)}")
         folders = {form: folder for form, folder in folders.items() if form not in done}
     if not folders:
         return
-    source = a.set / "rows.jsonl"
-    rows = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
     before = macos.describe(system)
 
     isolation = macos.Isolation(system) if "data" in system else None
@@ -325,7 +330,7 @@ def main() -> None:
                 isolation.begin()
                 host.open()
             for form, folder in folders.items():
-                measure(host, system, rows, a, form, folder, isolation, before)
+                measure(host, system, sentences(a.set, form), a, form, folder, isolation, before)
         finally:
             interrupts.armed = False
     finally:  # apart, so that a signal in the line above still ends here

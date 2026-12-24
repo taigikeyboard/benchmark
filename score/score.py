@@ -1,8 +1,8 @@
 """Raw outputs -> scores. Every number comes from the published files alone.
 
-  uv run python score/score.py <results dir> [--set sets/c1] [--judged judged.jsonl] [--sheet sheet.jsonl]
+  uv run python score/score.py results/<set> [--set sets/<set>] [--judged judged.jsonl] [--sheet sheet.jsonl]
 
-<results dir> is searched for run folders (runner/run.py): meta.json, out.tsv, manifest.sha256. Runs are compared
+results/<set> is searched for run folders (runner/run.py): meta.json, out.tsv, manifest.sha256. Runs are compared
 only within one platform, form, tone condition and way of confirming. Writes scores.json and scores.md there.
 
 --sheet writes the distinct wrong outputs, shuffled and without system names, for grading A (same words, other
@@ -86,6 +86,11 @@ def score(row: dict, output: str, form: str, *, toned: bool, judged: dict | None
     return out
 
 
+def of_form(rows: list[dict], form: str) -> list[dict]:
+    """In c1 every sentence is typed in every form; from c2 on each form has its own."""
+    return [r for r in rows if r.get("form", form) == form]
+
+
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -106,7 +111,7 @@ def load(folder: Path, rows: list[dict], set_digest: str) -> dict:
         raise SystemExit(f"{folder}: ran on another version of the set")
     with (folder / "out.tsv").open(encoding="utf-8", newline="") as f:
         outputs = {r["id"]: unescape(r["output"]) for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)}
-    if list(outputs) != [r["id"] for r in rows]:
+    if list(outputs) != [r["id"] for r in of_form(rows, meta["form"])]:
         raise SystemExit(f"{folder}: sentences missing or out of order")
     return meta | {"outputs": outputs}
 
@@ -143,7 +148,7 @@ def summary(rows: list[dict], scores: list[dict], form: str) -> dict:
 
     out["lengths"] = {f"{lo}–{hi}": share([s for s in scores if lo <= s["units"] <= hi]) for lo, hi in LENGTHS}
     out["words"] = {name: share([s for s in scores if s["outside"] == outside]) for name, outside in (("all in the MOE dictionary", False), ("some outside it", True))}
-    out["routes"] = {g: share([s for r, s in zip(rows, scores, strict=True) if r["route"] == g]) for g in ("zh", "dict")}
+    out["routes"] = {g: share([s for r, s in zip(rows, scores, strict=True) if r["route"] == g]) for g in dict.fromkeys(r["route"] for r in rows)}
     return out
 
 
@@ -174,10 +179,11 @@ def table(group: dict, form: str) -> list[str]:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("results", type=Path)
-    p.add_argument("--set", type=Path, default=ROOT / "sets/c1")
+    p.add_argument("--set", type=Path, help="default: the one the folder is named after")
     p.add_argument("--judged", type=Path)
     p.add_argument("--sheet", type=Path)
     a = p.parse_args()
+    a.set = a.set or ROOT / "sets" / a.results.resolve().name
     source = a.set / "rows.jsonl"
     rows = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
     judged = {(d["form"], d["id"], plain(d["output"])): d["grade"]
@@ -189,21 +195,23 @@ def main() -> None:
     groups: dict[tuple, dict] = {}
     wrong = set()
     for run in runs:
-        scores = [score(r, run["outputs"][r["id"]], run["form"], toned=run["toned"], judged=judged) for r in rows]
+        typed = of_form(rows, run["form"])
+        scores = [score(r, run["outputs"][r["id"]], run["form"], toned=run["toned"], judged=judged) for r in typed]
         group = groups.setdefault((run["platform"], run["form"], run["toned"], run["confirm_by"]), {"systems": {}, "right": {}})
         name = f"{run['name']} {run['version']}"
         if name in group["systems"]:
             raise SystemExit(f"two runs of {name} for the same table")
-        group["systems"][name] = summary(rows, scores, run["form"])
+        group["systems"][name] = summary(typed, scores, run["form"])
         group["right"][name] = [s["right"] for s in scores]
         wrong |= {(run["form"], r["id"], r["forms"][run["form"]], run["outputs"][r["id"]])
-                  for r, s in zip(rows, scores, strict=True) if not s["also"]}
+                  for r, s in zip(typed, scores, strict=True) if not s["also"]}
     if a.sheet:
         listed = sorted(wrong)
         random.Random(SEED).shuffle(listed)
         a.sheet.write_text("".join(json.dumps(dict(zip(("form", "id", "reference", "output"), w, strict=True)) | {"grade": ""},
                                               ensure_ascii=False) + "\n" for w in listed), encoding="utf-8")
-    lines = [f"# 成績\n\n題庫 `{a.set.name}`，{len(rows)} 句，`rows.jsonl` SHA-256 `{digest(source)}`。括號為 95% 區間。\n"]
+    per_form = "每種形式 " if "form" in rows[0] else ""
+    lines = [f"# 成績\n\n題庫 `{a.set.name}`，{per_form}{len(of_form(rows, 'HAN'))} 句，`rows.jsonl` SHA-256 `{digest(source)}`。括號為 95% 區間。\n"]
     result = []
     for (platform, form, toned, confirm_by), group in sorted(groups.items()):
         right = group.pop("right")
@@ -211,7 +219,7 @@ def main() -> None:
         for x, y in combinations(right, 2):
             differences = [i - j for i, j in zip(right[x], right[y], strict=True)]
             b, c = differences.count(1), differences.count(-1)
-            group["pairs"].append({"a": x, "b": y, "a_only": b, "b_only": c, "difference": (b - c) / len(rows),
+            group["pairs"].append({"a": x, "b": y, "a_only": b, "b_only": c, "difference": (b - c) / len(differences),
                                    "ci95": bootstrap(differences), "p": mcnemar(b, c)})
         for pair, adjusted in zip(group["pairs"], holm([q["p"] for q in group["pairs"]]), strict=True):
             pair["p_holm"] = adjusted

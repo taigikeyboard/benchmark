@@ -3,7 +3,7 @@
  "platform": "engine",
  "form": "TL",
  "toned": true,
- "confirm_by": "word",
+ "confirm_by": "sentence",
  "control": false,
  "settings": {
   "FullLomajiMode": "true",
@@ -11,7 +11,7 @@
  },
  "confirm": "space",
  "learned_data": "a new process and an empty folder for every sentence",
- "started": "2026-12-24T16:15:02+0800",
+ "started": "2026-12-24T16:21:24+0800",
  "set": "c1",
  "set_sha256": "69fd8a857dd50517b6036e14c6c7e3c33047002dc6573c486fe1d3e96cd0d843",
  "program_sha256": "7f3529ce3bc95ba3c238e02ef5265d5bdc01998126a6fdfbb20572cf7793159a",

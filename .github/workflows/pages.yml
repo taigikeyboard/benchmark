@@ -23,10 +23,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-      - name: The set is the frozen one, and the raw outputs still give the published scores
+      - name: The sets are the frozen ones, and the raw outputs still give the published scores
         run: |
-          (cd sets/c1 && sha256sum -c SHA256SUMS)
-          python score/score.py results
+          for set in c1 c2; do
+            (cd sets/$set && sha256sum -c SHA256SUMS)
+            python score/score.py results/$set
+          done
           git diff --exit-code results
       - run: python page/build.py dist
       - if: github.event_name != 'pull_request'
