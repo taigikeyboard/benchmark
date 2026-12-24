@@ -421,13 +421,15 @@ stays as a record, and the page no longer uses it.
 
 - **Time per key**: from sending a key until the composed text is there. All keys of the 3 rounds together give the median, the
   95th and 99th percentiles and the slowest key.
-- **Length of the sentence**: the median time of the nth key, for as long as a third of the sentences go on. FHL does not convert
+- **Length of the sentence**: the median time of the nth key, for as long as a third of the sentences go on. The page shows the nth key as the
+  time it takes to type n keys at 200 a minute, as for memory below. FHL does not convert
   whole sentences and is left out.
 - **Start**: from starting the process until the first word is converted; the median of 15 starts, after one that fills the disk
   cache. All start through `sandbox-exec`. FHL's engine cannot be separated, so its whole app starts, while the others are engines
   only; its number is too high for that reason.
 - **Memory**: macOS's physical footprint, which is what Activity Monitor calls Memory, taken after every sentence. Dictionaries
-  mapped straight from a file are not in it.
+  mapped straight from a file are not in it. The page shows it over time: the keys up to that sentence, at 200 keys a minute (40
+  words of five letters). Nobody typed for that long; the keys were sent at full speed, and the time is computed.
 - **CPU time**: the process's user and system time while typing, divided by the number of keys.
 - **Installed size**: all files inside the installed app. TaigiKeyboard's contains four fonts of about 41 MB.
   Recorded, but not on the page, because it says nothing about typing (decided by the maintainer on 2026-12-24).
