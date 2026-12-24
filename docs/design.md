@@ -306,7 +306,7 @@ TaigiKeyboard 與本 benchmark 是同一位維護者，所以：
 
 - `page/build.py` 由 `results/` 產生靜態頁面，沒有 JavaScript。`.github/workflows/pages.yml` 發布前會核對題庫雜湊，並由原始輸出重算成績，不同就不發布。
 - 頁面與題庫在 `c1` 第一次正式執行之後一起公開（2026-12-24）。從此 `c1` 只能當開發集（§5.5）；之後的盲測要另建 `c2`。
-- 頁面開頭寫明：TaigiKeyboard 也在受測之列，與本 benchmark 是同一位維護者（§8）。
+- 頁面是英文的單頁圖表，不放說明文字（維護者 2026-12-24 決定）。同一位維護者、題目由語言模型撰寫等聲明寫在 README 與本文件（§8、§5.4），頁尾連到這裡。
 
 ```
 PROTOCOL.md  ANNOTATION.md  MANIFEST
