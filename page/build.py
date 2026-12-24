@@ -19,6 +19,7 @@ SYSTEMS = {"taigikeyboard": "TaigiKeyboard", "taiwanesetaigi-no-word-mode": "教
 KEYS = {False: "無拍聲調", True: "有拍聲調"}
 WAYS = {False: "規句拍", True: "一詞一詞拍"}
 SOURCES = {"taigitv_news": "公視台語台新聞", "tsbp": "台文通訊BONG報", "ungian_guliau_supin": "楊允言台語文語料庫"}
+HYPHENS = "全羅有拍聲調 ê 時，Taigi-Hakka IME 加拍連字符"
 # What, unit, and its scale: where it ends, a line every, a number every.
 USES = (("memory_peak_mb", "記憶體上懸用量", "MB", (35, 5, 5)), ("cpu_ms_per_key", "拍一鍵 ê CPU 時間", "毫秒", (50, 5, 10)),
         ("key_ms_median", "拍一鍵愛等偌久，中位數", "毫秒", (50, 5, 10)), ("key_ms_p95", "拍一鍵愛等偌久，第 95 百分位", "毫秒", (120, 10, 20)))
@@ -202,8 +203,8 @@ def page() -> str:
     charts = "".join((
         panel("規句攏拍正確", f"{KEYS[False]}，%", rights(runs, [(f, False) for f in FORMS], (60, 5, 10), by_word=False)),
         panel("拍毋著 ê 字", f"{KEYS[False]}，%", errors(runs)),
-        panel("一詞一詞拍，規句攏拍正確", "逐詞拍煞就確認，%", rights(runs, [(f, t) for f in FORMS for t in KEYS], (100, 10, 10), by_word=True), wide=True),
-        panel("拍聲調差偌濟", "規句攏拍正確，%", slopes(runs), wide=True),
+        panel("一詞一詞拍，規句攏拍正確", f"逐詞拍煞就確認，%；{HYPHENS}", rights(runs, [(f, t) for f in FORMS for t in KEYS], (100, 10, 10), by_word=True), wide=True),
+        panel("拍聲調差偌濟", f"規句攏拍正確，%；{HYPHENS}", slopes(runs), wide=True),
         panel("一格一句", KEYS[False], matrix(runs), wide=True),
         panel("一對一基準試驗", "干焦一爿拍正確 ê 句數", duels(runs), wide=True),
         panel("記憶體佮速度", "干焦算轉換引擎；Taigi-Hakka IME 是一詞一詞拍，閣有算候選字窗", usage(uses), wide=True),

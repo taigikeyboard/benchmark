@@ -152,6 +152,17 @@ def summary(rows: list[dict], scores: list[dict], form: str) -> dict:
     return out
 
 
+def separated(form: str, toned: bool, names: set[str]) -> list[str]:
+    """Who had something typed between the syllables, which the others had not."""
+    out = []
+    for path in sorted((ROOT / "systems").glob("*.json")):
+        system = json.loads(path.read_text(encoding="utf-8"))
+        typed = system.get("separators", {}).get(form + ("-toned" if toned else ""))
+        if typed and system["name"] in names:
+            out.append(f"{system['name']} 的音節之間多打了 `{typed}`，其他輸入法沒有；按鍵幾乎就是答案，不代表轉換能力。\n")
+    return out
+
+
 def table(group: dict, form: str) -> list[str]:
     def cell(x: dict) -> str:
         return f"{percent(x['share'])}（{percent(x['wilson95'][0])}–{percent(x['wilson95'][1])}）"
@@ -224,7 +235,7 @@ def main() -> None:
         for pair, adjusted in zip(group["pairs"], holm([q["p"] for q in group["pairs"]]), strict=True):
             pair["p_holm"] = adjusted
         lines += [f"## {platform}・{form}・{'打' if toned else '不打'}聲調・{'整句' if confirm_by == 'sentence' else '逐詞'}\n",
-                  *table(group, form), ""]
+                  *separated(form, toned, {run["name"] for run in runs}), *table(group, form), ""]
         result.append({"platform": platform, "form": form, "toned": toned, "confirm_by": confirm_by} | group)
     (a.results / "scores.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (a.results / "scores.md").write_text("\n".join(lines), encoding="utf-8")
