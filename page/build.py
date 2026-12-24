@@ -17,7 +17,7 @@ FORMS = {"HAN": "全漢", "HL": "漢羅濫", "TL": "全羅"}
 SYSTEMS = {"taigikeyboard": "台語齒盤", "taiwanesetaigi-no-word-mode": "教育部臺灣台語輸入法（單詞模式關）",
            "taiwanesetaigi": "教育部臺灣台語輸入法（單詞模式開）", "taigihakka": "信望愛台語客語輸入法"}
 KEYS = {False: "無拍聲調", True: "有拍聲調"}
-WAYS = {False: "規句拍", True: "一詞一詞拍"}
+WAYS = {False: "規句拍", True: "字一个一个拍"}
 SOURCES = {"taigitv_news": "公視台語台新聞", "tsbp": "台文通訊BONG報", "ungian_guliau_supin": "楊允言台語文語料庫"}
 RIGHT = "規句 ê 字攏拍正確"
 HYPHENS = "全羅有拍聲調 ê 時，信望愛加拍連字符"
@@ -207,11 +207,11 @@ def page() -> str:
         panel(KEYS[False], "", '<div class="parts halves">'
               f'<section class="part"><h3>{RIGHT}</h3>{rights(runs, [(f, False) for f in FORMS], (60, 5, 10), by_word=False)}</section>'
               f'<section class="part"><h3>拍毋著 ê 字</h3>{errors(runs)}</section></div>', wide=True),
-        panel(f"一詞一詞拍，{RIGHT}", "", rights(runs, [(f, t) for f in FORMS for t in KEYS], (100, 10, 10), by_word=True), wide=True),
+        panel(WAYS[True], "", f'<section class="part"><h3>{RIGHT}</h3>{rights(runs, [(f, t) for f in FORMS for t in KEYS], (100, 10, 10), by_word=True)}</section>', wide=True),
         panel("拍聲調差偌濟", f"{RIGHT}，%；{HYPHENS}", slopes(runs), wide=True),
         panel("一格一句", KEYS[False], matrix(runs), wide=True),
         panel("一對一基準試驗", "干焦一爿拍正確 ê 句數", duels(runs), wide=True),
-        panel("記憶體佮速度", "干焦算轉換引擎；信望愛是一詞一詞拍，閣有算候選字窗", usage(uses), wide=True),
+        panel("記憶體佮速度", "干焦算轉換引擎；信望愛是字一个一个拍，閣有算候選字窗", usage(uses), wide=True),
         panel("試驗資料", "", sentences(rows, runs), wide=True, folded=True)))
     versions = "".join(f"<li>{escape(v)}</li>" for v in (f"台語齒盤 {uses['taigikeyboard']['version']}", f"教育部臺灣台語輸入法 {uses['taiwanesetaigi']['version']}",
                                                          f"信望愛台語客語輸入法 {uses['taigihakka']['version']}",
