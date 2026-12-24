@@ -1,99 +1,112 @@
-/* After The Economist's visual styleguide 1.2 (web charts p. 7, palette p. 12, bars p. 13, lines p. 15, tables p. 19).
-   Every colour is in its web palette. It has no dark version: the ground is its black, and text and lines are its greys. */
+/* After Bloomberg's dark infographics: a black page, orange rules and titles, one fluorescent colour for each input method.
+   The four colours stay apart for colour-blind readers, and the numbers behind them always come with a name. */
 :root {
   color-scheme: only dark;
-  --ground: #0c0c0c;
-  --red: #e3120b;
-  --zero: #db444b;
-  --text: #e9edf0;
-  --soft: #b7c6cf;
-  --grid: #3f5661;
+  --ground: #000;
+  --raised: #161616;
+  --text: #fff;
+  --soft: #a8a8a8;
+  --accent: #ff9500;
+  --grid: #333;
+  --empty: #2b2b2b;
   font-family: "Avenir Next", Avenir, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   line-height: 1.4;
   background: var(--ground);
   color: var(--text);
 }
-/* The guide's first three colours for bars and lines: blue, cyan, yellow. */
-.taigikeyboard { --own: #006ba2; }
-.taiwanesetaigi-no-word-mode { --own: #3ebcd2; }
-.taiwanesetaigi { --own: #ebb434; }
+.taigikeyboard { --own: #c6ff00; }
+.taiwanesetaigi-no-word-mode { --own: #00d5ff; }
+.taiwanesetaigi { --own: #ff2bd6; }
+.taigihakka { --own: #ff5a1f; }
 
-body { max-width: 77rem; margin: 0 auto; padding: 1.5rem 1rem; }
-h1 { font-size: 1.75rem; font-weight: 700; margin: 0 0 1.5rem; }
-h2 { font-size: 1.0625rem; font-weight: 700; margin: 0; }
-h3 { font-size: 0.875rem; font-weight: 600; margin: 0 0 0.5rem; }
+body { max-width: 84rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { font-size: 1.75rem; font-weight: 300; margin: 0 0 1.5rem; }
+h2 { font-size: 1.125rem; font-weight: 600; margin: 0; color: var(--accent); }
+h3 { font-size: 0.9375rem; font-weight: 600; margin: 0 0 0.75rem; }
 h3 small { display: block; font-weight: 400; }
 small { font-size: inherit; color: var(--soft); }
-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2.75rem; }
+main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; }
 .wide { grid-column: 1 / -1; }
 
-figure { margin: 0; position: relative; border-top: 1px solid var(--red); padding-top: 1.125rem; }
-figure::before { content: ""; position: absolute; top: 0; left: 0; width: 27px; height: 9px; background: var(--red); }
-figcaption p { margin: 0.125rem 0 0; font-size: 0.9375rem; }
-.key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.125rem 1rem; margin: 0.625rem 0 1rem; padding: 0; font-size: 0.8125rem; }
-.key li::before { content: ""; display: inline-block; width: 1rem; height: 0.5rem; background: var(--own); margin-right: 0.375rem; }
+figure { margin: 0; border-top: 2px solid var(--accent); padding-top: 0.5rem; }
+figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+figcaption p { margin: 0; font-size: 0.875rem; color: var(--soft); }
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.125rem 1.25rem; margin: 0.625rem 0 1.25rem; padding: 0; font-size: 0.8125rem; }
+.key li::before { content: ""; display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--own); margin-right: 0.375rem; }
 
 .axis, .group { display: grid; grid-template-columns: 5rem 1fr; }
-.axis div { position: relative; height: 1.25rem; font-size: 0.8125rem; }
+.axis div { position: relative; height: 1.5rem; font-size: 0.75rem; color: var(--soft); font-variant-numeric: tabular-nums; }
 .axis i { position: absolute; font-style: normal; transform: translateX(-50%); }
 .group { position: relative; align-items: center; }
-.name { font-size: 0.8125rem; }
-.name small { display: block; }
-.plot { position: relative; padding: 0.5rem 0; border-left: 1px solid var(--text);
+.name { font-size: 0.875rem; }
+.name small { display: block; font-size: 0.8125rem; }
+.plot { position: relative; padding: 1rem 0; border-left: 1px solid var(--soft);
   background: repeating-linear-gradient(to right, transparent 0 calc(var(--step) - 1px), var(--grid) calc(var(--step) - 1px) var(--step)); }
-.plot > div { position: relative; height: 0.75rem; }
-.bar { position: absolute; inset: 0 auto 0 0; background: var(--own); }
-.interval { position: absolute; top: calc(50% - 0.5px); height: 1px; background: var(--soft); }
+.plot > div { position: relative; height: 1.375rem; }
+.plot > div + div { margin-top: 2px; }
+.bar { position: absolute; inset: 0 auto 0 0; min-width: 2px; background: var(--own); border-radius: 0 4px 4px 0; }
+.interval { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--text); box-shadow: 0 1px var(--ground), 0 -1px var(--ground); }
 .four .axis, .four .group { grid-template-columns: 0 1fr; }
-.two { height: 1.75rem; padding: 0; border: 0;
-  background: linear-gradient(var(--grid), var(--grid)) 10% 0 / 1px 100% no-repeat, linear-gradient(var(--grid), var(--grid)) 30% 0 / 1px 100% no-repeat,
-    linear-gradient(var(--grid), var(--grid)) 70% 0 / 1px 100% no-repeat, linear-gradient(var(--grid), var(--grid)) 90% 0 / 1px 100% no-repeat; }
-.two::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--zero); }
-.two .bar { inset-block: 0.5rem; }
-.two .left { left: auto; right: 50%; }
+.four .plot > div { height: 2rem; }
+/* Its lines start from the middle, where neither side has won. */
+.two { height: 3.25rem; padding: 0; border: 0;
+  background: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px calc(2 * var(--step))) 100% 0 / 50% 100% no-repeat,
+    repeating-linear-gradient(to left, var(--grid) 0 1px, transparent 1px calc(2 * var(--step))) 0 0 / 50% 100% no-repeat; }
+.two::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--text); }
+.two .bar { inset-block: 0.75rem; min-width: 0; }
+.two .left { left: auto; right: 50%; border-radius: 4px 0 0 4px; }
 .two .right { left: 50%; }
 
-.parts { display: grid; gap: 1.5rem 2.75rem; }
+.parts { display: grid; gap: 2rem 2.5rem; }
 .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .part { position: relative; }
-.part::before { content: ""; display: block; width: 18px; height: 2px; background: var(--red); margin-bottom: 0.375rem; }
 svg { display: block; width: 100%; }
-svg text { fill: var(--text); font-size: 12px; }
+svg text { fill: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
+svg .tick { fill: var(--soft); font-size: 11px; }
 svg path { stroke: var(--grid); fill: none; }
-svg .base { stroke: var(--text); }
-svg .line { stroke: var(--own); stroke-width: 3; }
-svg circle { fill: var(--own); }
+svg .base { stroke: var(--soft); }
+svg .line { stroke: var(--own); stroke-width: 2.5; }
+svg circle { fill: var(--own); stroke: var(--ground); stroke-width: 2; }
 
-.matrix { position: relative; display: grid; grid-template-columns: 9.5rem repeat(12, minmax(0, 1fr)); }
-.names, .column { display: grid; grid-template-rows: repeat(3, 5.25rem) auto; justify-items: center; }
+.matrix { position: relative; display: grid; grid-template-columns: 11rem repeat(12, minmax(0, 1fr)); }
+.names, .column { display: grid; grid-template-rows: repeat(4, 8.5rem) auto; justify-items: center; }
 .names { justify-items: start; }
-.names b { display: block; font-size: 1.25rem; }
-.five { display: grid; gap: 0.25rem; align-content: start; }
-.five i { width: 0.6875rem; height: 0.6875rem; border-radius: 50%; background: var(--grid); }
+.names b { display: block; font-size: 1.5rem; }
+.five { display: grid; gap: 0.3125rem; align-content: start; }
+.five i { width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--empty); }
 .five .on { background: var(--own); }
-.kind { writing-mode: vertical-rl; font-size: 0.8125rem; line-height: 1; }
+.kind { font-size: 0.8125rem; }
 
 [tabindex]:hover, [tabindex]:focus-visible { outline: 0; }
-.group:hover .name, .group:focus-visible .name, .column:hover .kind, .column:focus-visible .kind { font-weight: 700; }
-.column:hover, .column:focus-visible { background: linear-gradient(#3f566166, #3f566166); }
-.tip { position: absolute; z-index: 2; top: 100%; right: 0; width: max-content; visibility: hidden; pointer-events: none; background: var(--text); color: var(--ground); padding: 0.5rem 0.75rem; }
+.group:hover .name, .group:focus-visible .name, .column:hover .kind, .column:focus-visible .kind { color: var(--accent); }
+.column:hover, .column:focus-visible { background: var(--raised); }
+.tip { position: absolute; z-index: 2; top: 100%; right: 0; width: max-content; visibility: hidden; pointer-events: none;
+  background: var(--raised); color: var(--text); border: 1px solid #444; border-top: 2px solid var(--accent); box-shadow: 0 0.5rem 1.5rem #000; padding: 0.625rem 0.875rem; }
 .parts.three .tip, .four .tip { top: auto; bottom: 100%; }
 .three .part:first-child .tip, .four .part:nth-child(-n+2) .tip { left: 0; right: auto; }
+.column:nth-child(-n+6) .tip { left: 0; right: auto; }
+.column { position: relative; }
+.matrix .tip { top: 4rem; }
 [tabindex]:hover > .tip, [tabindex]:focus > .tip { visibility: visible; }
 .tip table { border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
-.tip caption { text-align: left; font-weight: 700; padding-bottom: 0.25rem; }
-.tip th, .tip td { text-align: right; padding: 0.1875rem 0 0.1875rem 0.875rem; border-top: 1px solid var(--soft); white-space: nowrap; font-weight: 400; }
+.tip caption { text-align: left; font-weight: 600; color: var(--accent); padding-bottom: 0.375rem; }
+.tip thead th { color: var(--soft); }
+.tip th, .tip td { text-align: right; padding: 0.25rem 0 0.25rem 1rem; border-top: 1px solid var(--grid); white-space: nowrap; font-weight: 400; }
+.tip thead th, .tip thead td { border-top: 0; }
 .tip tbody th { text-align: left; padding-left: 0; }
-.tip tbody th::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; background: var(--own); margin-right: 0.375rem; }
+.tip tbody th::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--own); margin-right: 0.375rem; }
 
-footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 2rem 0 0; padding: 0; font-size: 0.75rem; color: var(--soft); }
+footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 2.5rem 0 0; padding: 0; font-size: 0.75rem; color: var(--soft); }
 a { color: inherit; text-underline-offset: 0.2em; }
 
 @media (max-width: 60rem) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 48rem) {
   main, .three, .four { grid-template-columns: minmax(0, 1fr); }
   .matrix { grid-template-columns: 6.5rem repeat(12, minmax(0, 1fr)); }
+  .names, .column { grid-template-rows: repeat(4, 6.5rem) auto; }
+  .five i { width: 0.8125rem; height: 0.8125rem; }
+  .kind { writing-mode: vertical-rl; line-height: 1; }
   .axis, .group { grid-template-columns: 4.5rem 1fr; }
   .tip { padding: 0.375rem 0.5rem; }
   .tip table { font-size: 0.6875rem; }
