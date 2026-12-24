@@ -69,25 +69,48 @@ svg .base { stroke: var(--soft); }
 svg .line { stroke: var(--own); stroke-width: 2.5; }
 svg circle { fill: var(--own); stroke: var(--ground); stroke-width: 2; }
 
-.matrix { position: relative; display: grid; grid-template-columns: 11rem repeat(12, minmax(0, 1fr)); }
-.names, .column { display: grid; grid-template-rows: repeat(4, 8.5rem) auto; justify-items: center; }
-.names { justify-items: start; }
-.names b { display: block; font-size: 1.5rem; }
-.five { display: grid; gap: 0.3125rem; align-content: start; }
-.five i { width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--empty); }
-.five .on { background: var(--own); }
-.kind { font-size: 0.8125rem; }
+.matrix .line { display: grid; grid-template-columns: 2.5rem 1fr; align-items: center; margin-bottom: 1rem; }
+.matrix b { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dots { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 0.25rem; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: var(--empty); }
+.dots .on { background: var(--own); }
+
+/* The set: the radio buttons choose which lists and which sentences are there. */
+.controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-bottom: 1rem; font-size: 0.875rem; }
+fieldset { display: flex; border: 1px solid #444; margin: 0; padding: 0; }
+.controls label { padding: 0.375rem 0.75rem; cursor: pointer; }
+.controls label + label { border-left: 1px solid #444; }
+.controls input { position: absolute; opacity: 0; }
+.controls label:hover { background: var(--raised); }
+.controls label:has(:checked) { background: var(--accent); color: var(--ground); font-weight: 600; }
+.controls label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.set ol { list-style: none; margin: 0; padding: 0; }
+.set:not(:has([value="HAN"]:checked)) .HAN, .set:not(:has([value="HL"]:checked)) .HL, .set:not(:has([value="TL"]:checked)) .TL,
+.set:not(:has([value="plain"]:checked)) .plain, .set:not(:has([value="toned"]:checked)) .toned,
+.set:not(:has([value="whole"]:checked)) .whole, .set:not(:has([value="word"]:checked)) .word,
+.set:has([value="differ"]:checked) .sentence:not(.differ), .set:has([value="wrong"]:checked) .sentence:not(.wrong) { display: none; }
+/* Only one input method writes it, so there are no differences to list. */
+.set:has([value="differ"]:checked) .HL::before { content: "干焦 TaigiKeyboard 有漢羅濫，無通比。"; color: var(--soft); font-size: 0.875rem; }
+/* Avenir has no mark for the eighth tone. */
+.sentence h3, .output p { font-family: "Helvetica Neue", "Segoe UI", "Noto Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+.sentence { display: grid; grid-template-columns: 4rem 1fr; border-top: 1px solid var(--grid); padding: 0.875rem 0; }
+.sentence h3 { font-size: 1.0625rem; margin: 0; }
+.id, .from { font-size: 0.8125rem; color: var(--soft); }
+.id { padding-top: 0.25rem; }
+.from { margin: 0.125rem 0 0.625rem; }
+.output { display: grid; grid-template-columns: 5rem 1fr; align-items: start; margin-top: 0.375rem; }
+.output b { justify-self: start; font-size: 0.75rem; font-weight: 600; padding: 0.125rem 0.5rem; border: 1px solid; }
+.output .yes { background: var(--text); color: var(--ground); border-color: var(--text); }
+.output .no { color: var(--soft); }
+.output p { margin: 0; overflow-wrap: anywhere; }
+.output .key { margin: 0.125rem 0 0.25rem; color: var(--soft); }
 
 [tabindex]:hover, [tabindex]:focus-visible { outline: 0; }
-.group:hover .name, .group:focus-visible .name, .column:hover .kind, .column:focus-visible .kind { color: var(--accent); }
-.column:hover, .column:focus-visible { background: var(--raised); }
+.group:hover .name, .group:focus-visible .name { color: var(--accent); }
 .tip { position: absolute; z-index: 2; top: 100%; right: 0; width: max-content; visibility: hidden; pointer-events: none;
   background: var(--raised); color: var(--text); border: 1px solid #444; border-top: 2px solid var(--accent); box-shadow: 0 0.5rem 1.5rem #000; padding: 0.625rem 0.875rem; }
 .parts.three .tip, .four .tip { top: auto; bottom: 100%; }
 .three .part:first-child .tip, .four .part:nth-child(-n+2) .tip { left: 0; right: auto; }
-.column:nth-child(-n+6) .tip { left: 0; right: auto; }
-.column { position: relative; }
-.matrix .tip { top: 4rem; }
 [tabindex]:hover > .tip, [tabindex]:focus > .tip { visibility: visible; }
 .tip table { border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .tip caption { text-align: left; font-weight: 600; color: var(--accent); padding-bottom: 0.375rem; }
@@ -103,10 +126,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 @media (max-width: 60rem) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 48rem) {
   main, .three, .four { grid-template-columns: minmax(0, 1fr); }
-  .matrix { grid-template-columns: 6.5rem repeat(12, minmax(0, 1fr)); }
-  .names, .column { grid-template-rows: repeat(4, 6.5rem) auto; }
-  .five i { width: 0.8125rem; height: 0.8125rem; }
-  .kind { writing-mode: vertical-rl; line-height: 1; }
+  .sentence { grid-template-columns: 1fr; }
+  .output { grid-template-columns: 4.5rem 1fr; }
   .axis, .group { grid-template-columns: 4.5rem 1fr; }
   .tip { padding: 0.375rem 0.5rem; }
   .tip table { font-size: 0.6875rem; }

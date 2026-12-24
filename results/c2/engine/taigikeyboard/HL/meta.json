@@ -1,0 +1,28 @@
+{
+ "name": "TaigiKeyboard",
+ "platform": "engine",
+ "form": "HL",
+ "toned": false,
+ "confirm_by": "sentence",
+ "control": false,
+ "settings": {
+  "hanLoMixedEnabled": true
+ },
+ "confirm": "space",
+ "learned_data": "a new process and an empty folder for every sentence",
+ "started": "2026-12-24T17:17:00+0800",
+ "set": "c2",
+ "set_sha256": "561338af3aff77e1642ffce58a2ac552004846be4c2808fa9801e85fe7344040",
+ "program_sha256": "93433c7faa5c98d6806a1038888d73948f1680b4534a92300db8dd04c290170b",
+ "os": "macOS 27.3",
+ "machine": "arm64",
+ "version": "2026.12.1 (main cb857d80b)",
+ "commit": "cb857d80b7f3a9125f352d070f87d45562b5a358",
+ "dictionaries_sha256": "9b9e3bee3704e424388e56697000eafc0809bb49c5bce2753024cae12c3a1a9a",
+ "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+ "same_on": [
+  "macos",
+  "windows",
+  "linux"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "name": "教育部 TaiwaneseTaigi",
+ "platform": "engine",
+ "form": "HAN",
+ "toned": true,
+ "confirm_by": "sentence",
+ "control": false,
+ "settings": {
+  "tailo": false,
+  "autoSpace": true,
+  "islandDoctrine": true
+ },
+ "confirm": "enter",
+ "learned_data": "a new process and an empty folder for every sentence",
+ "started": "2026-12-24T17:18:03+0800",
+ "set": "c2",
+ "set_sha256": "561338af3aff77e1642ffce58a2ac552004846be4c2808fa9801e85fe7344040",
+ "program_sha256": "4792dca0daceab039de4ff6585706a1262c0161f680bc02fab970e91a61b80d2",
+ "os": "macOS 27.3",
+ "machine": "arm64",
+ "version": "1.7.0",
+ "build": "149",
+ "app_sha256": "5c0d31f862eec275c1be8d3038d0b5fd64c5655d025ad8a14b29055d28499535"
+}
