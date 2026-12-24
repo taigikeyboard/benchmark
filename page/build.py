@@ -14,12 +14,13 @@ import score
 REPO = "https://github.com/taigikeyboard/benchmark"
 SET = "c2"
 FORMS = {"HAN": "全漢", "HL": "漢羅濫", "TL": "全羅"}
-SYSTEMS = {"taigikeyboard": "TaigiKeyboard", "taiwanesetaigi-no-word-mode": "教育部（單詞模式關）", "taiwanesetaigi": "教育部（單詞模式開）",
-           "taigihakka": "Taigi-Hakka IME"}
+SYSTEMS = {"taigikeyboard": "台語齒盤", "taiwanesetaigi-no-word-mode": "教育部臺灣台語輸入法（單詞模式關）",
+           "taiwanesetaigi": "教育部臺灣台語輸入法（單詞模式開）", "taigihakka": "信望愛台語客語輸入法"}
 KEYS = {False: "無拍聲調", True: "有拍聲調"}
 WAYS = {False: "規句拍", True: "一詞一詞拍"}
 SOURCES = {"taigitv_news": "公視台語台新聞", "tsbp": "台文通訊BONG報", "ungian_guliau_supin": "楊允言台語文語料庫"}
-HYPHENS = "全羅有拍聲調 ê 時，Taigi-Hakka IME 加拍連字符"
+RIGHT = "規句 ê 字攏拍正確"
+HYPHENS = "全羅有拍聲調 ê 時，信望愛加拍連字符"
 # What, unit, and its scale: where it ends, a line every, a number every.
 USES = (("memory_peak_mb", "記憶體上懸用量", "MB", (35, 5, 5)), ("cpu_ms_per_key", "拍一鍵 ê CPU 時間", "毫秒", (50, 5, 10)),
         ("key_ms_median", "拍一鍵愛等偌久，中位數", "毫秒", (50, 5, 10)), ("key_ms_p95", "拍一鍵愛等偌久，第 95 百分位", "毫秒", (120, 10, 20)))
@@ -65,16 +66,16 @@ def tip(title: str, head: list[str], lines: dict[str, list[str]]) -> str:
 def panel(title: str, unit: str, content: str, wide: bool = False) -> str:
     """An orange rule and title, the unit beside it, then the key."""
     key = "".join(f'<li class="{s}">{name}</li>' for s, name in SYSTEMS.items())
-    return (f'<figure{" class=wide" if wide else ""}><figcaption><h2>{title}</h2><p>{unit}</p></figcaption>'
+    return (f'<figure{" class=wide" if wide else ""}><figcaption><h2>{title}</h2>{f"<p>{unit}</p>" if unit else ""}</figcaption>'
             f'<ul class="key">{key}</ul>{content}</figure>')
 
 
-def grouped(groups: list[tuple[str, dict, dict, str]], scale: tuple[int, int, int]) -> str:
-    """Bars side by side under an axis at the top. A group: its name, its values, their intervals, its tip."""
+def grouped(groups: list[tuple[str, dict, dict, str]], scale: tuple[int, int, int], unit: str = "") -> str:
+    """Bars side by side under an axis at the top, `unit` at its end. A group: its name, its values, their intervals, its tip."""
     top, step, numbered = scale
     if (most := max([*(v for _, values, _, _ in groups for v in values.values()), *(i[1] for _, _, found, _ in groups for i in found.values())])) > top:
         raise SystemExit(f"{most:.1f} is beyond the end of its axis, {top}")
-    axis = "".join(f'<i style="left:{100 * t / top:.2f}%">{t}</i>' for t in range(0, top + 1, numbered))
+    axis = "".join(f'<i style="left:{100 * t / top:.2f}%">{t}{unit if t == top else ""}</i>' for t in range(0, top + 1, numbered))
     out = []
     for name, values, intervals, detail in groups:
         lines = "".join(
@@ -94,7 +95,7 @@ def rights(runs: dict, conditions: list[tuple[str, bool]], scale: tuple[int, int
                      {s: [f"{r['right']}/{len(runs[s, form, toned, by_word]['scores'])}", percent(r["share"]), "–".join(percent(x) for x in r["wilson95"])] for s, r in found.items()})
         name = FORMS[form] + (f"<small>{KEYS[toned]}</small>" if by_word else "")
         groups.append((name, {s: 100 * r["share"] for s, r in found.items()}, {s: [100 * x for x in r["wilson95"]] for s, r in found.items()}, detail))
-    return grouped(groups, scale)
+    return grouped(groups, scale, "%")
 
 
 def errors(runs: dict) -> str:
@@ -102,7 +103,7 @@ def errors(runs: dict) -> str:
     for form, title in FORMS.items():
         found = {s: 100 * runs[s, form, False, False]["score"]["error_rate"] for s in SYSTEMS if (s, form, False, False) in runs}
         groups.append((title, found, {}, tip(f"{title}・{KEYS[False]}", ["拍毋著"], {s: [f"{v:.1f}%"] for s, v in found.items()})))
-    return grouped(groups, (100, 10, 10))
+    return grouped(groups, (100, 10, 10), "%")
 
 
 def slopes(runs: dict) -> str:
@@ -150,7 +151,7 @@ def duels(runs: dict) -> str:
             detail = tip(f"{FORMS[form]}・{KEYS[toned]}・p {'&lt; 0.001' if p < 0.001 else f'= {p:.2g}'}", ["干焦伊拍正確"], {ours: [str(mine)], theirs: [str(other)]})
             lines.append(f'<div class="group" tabindex="0"><span class="name">{FORMS[form]}<small>{KEYS[toned]}</small></span><div class="plot two" style="--step:{250 / top:.4f}%">'
                          f'<i class="bar left {ours}" style="width:{50 * mine / top}%"></i><i class="bar right {theirs}" style="width:{50 * other / top}%"></i></div>{detail}</div>')
-        out.append(f'<section class="part"><h3>TaigiKeyboard 對 {SYSTEMS[theirs]}</h3><div class="grouped"><div class="axis" aria-hidden="true"><span></span><div>{axis}</div></div>'
+        out.append(f'<section class="part"><h3>{SYSTEMS[ours]} 對 {SYSTEMS[theirs]}</h3><div class="grouped"><div class="axis" aria-hidden="true"><span></span><div>{axis}</div></div>'
                    f'{"".join(lines)}</div></section>')
     return f'<div class="parts three">{"".join(out)}</div>'
 
@@ -201,16 +202,17 @@ def sentences(rows: list[dict], runs: dict) -> str:
 def page() -> str:
     rows, runs, uses = load()
     charts = "".join((
-        panel("規句攏拍正確", f"{KEYS[False]}，%", rights(runs, [(f, False) for f in FORMS], (60, 5, 10), by_word=False)),
-        panel("拍毋著 ê 字", f"{KEYS[False]}，%", errors(runs)),
-        panel("一詞一詞拍，規句攏拍正確", f"逐詞拍煞就確認，%；{HYPHENS}", rights(runs, [(f, t) for f in FORMS for t in KEYS], (100, 10, 10), by_word=True), wide=True),
-        panel("拍聲調差偌濟", f"規句攏拍正確，%；{HYPHENS}", slopes(runs), wide=True),
+        panel(KEYS[False], "", '<div class="parts halves">'
+              f'<section class="part"><h3>{RIGHT}</h3>{rights(runs, [(f, False) for f in FORMS], (60, 5, 10), by_word=False)}</section>'
+              f'<section class="part"><h3>拍毋著 ê 字</h3>{errors(runs)}</section></div>', wide=True),
+        panel(f"一詞一詞拍，{RIGHT}", f"逐詞拍煞就確認，%；{HYPHENS}", rights(runs, [(f, t) for f in FORMS for t in KEYS], (100, 10, 10), by_word=True), wide=True),
+        panel("拍聲調差偌濟", f"{RIGHT}，%；{HYPHENS}", slopes(runs), wide=True),
         panel("一格一句", KEYS[False], matrix(runs), wide=True),
         panel("一對一基準試驗", "干焦一爿拍正確 ê 句數", duels(runs), wide=True),
-        panel("記憶體佮速度", "干焦算轉換引擎；Taigi-Hakka IME 是一詞一詞拍，閣有算候選字窗", usage(uses), wide=True),
+        panel("記憶體佮速度", "干焦算轉換引擎；信望愛是一詞一詞拍，閣有算候選字窗", usage(uses), wide=True),
         panel("測資", f"{len(rows)} 句，刊出來 ê 原文就是標準", sentences(rows, runs), wide=True)))
-    versions = "".join(f"<li>{escape(v)}</li>" for v in (f"TaigiKeyboard {uses['taigikeyboard']['version']}", f"教育部 TaiwaneseTaigi {uses['taiwanesetaigi']['version']}",
-                                                         f"信望愛 Taigi-Hakka IME {uses['taigihakka']['version']}",
+    versions = "".join(f"<li>{escape(v)}</li>" for v in (f"台語齒盤 {uses['taigikeyboard']['version']}", f"教育部臺灣台語輸入法 {uses['taiwanesetaigi']['version']}",
+                                                         f"信望愛台語客語輸入法 {uses['taigihakka']['version']}",
                                                          f"{uses['taigikeyboard']['os']}，Apple 晶片", f"題庫 {SET}，全漢、漢羅濫、全羅各 {len(rows) // 3} 句"))
     return f"""<!DOCTYPE html>
 <html lang="nan-Hant-TW">
@@ -220,7 +222,7 @@ def page() -> str:
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>台語輸入法基準試驗</title>
-<meta name="description" content="台語輸入法基準試驗：規句攏拍正確 ê 比例、記憶體佮速度。">
+<meta name="description" content="台語輸入法基準試驗：{RIGHT} ê 比例、記憶體佮速度。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
