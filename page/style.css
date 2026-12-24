@@ -9,7 +9,6 @@
   --soft: #adadad;
   --accent: #fff;
   --grid: #3b3b3b;
-  --empty: #3a3a3a;
   font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   line-height: 1.4;
   background: var(--ground);
@@ -34,7 +33,6 @@ main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3re
 
 figure, details { margin: 0; border-top: 1px solid #767676; padding-top: 0.75rem; }
 figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
-figcaption p { margin: 0; font-size: 1rem; color: var(--soft); }
 .key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.125rem 1.25rem; margin: 0.625rem 0 1.25rem; padding: 0; font-size: 0.8125rem; }
 .key li::before { content: ""; display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--own); margin-right: 0.375rem; }
 
@@ -73,12 +71,6 @@ polyline { fill: none; stroke: var(--own); stroke-width: 2.5; stroke-linejoin: r
 .uses .part { display: flex; flex-direction: column; justify-content: flex-end; }
 svg { display: block; width: 100%; }
 .icons { display: none; }
-
-.matrix .line { display: grid; grid-template-columns: 2.5rem 1fr; align-items: center; margin-bottom: 1rem; }
-.matrix b { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.dots { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 0.25rem; }
-.dots i { aspect-ratio: 1; border-radius: 50%; background: var(--empty); }
-.dots .on { background: var(--own); }
 
 .axis.bare { grid-template-columns: 1fr; }
 .bare i { white-space: nowrap; }

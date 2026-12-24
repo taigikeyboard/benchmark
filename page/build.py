@@ -69,12 +69,12 @@ def tip(title: str, head: list[str], lines: dict[str, list[str]]) -> str:
     return f'<div class="tip" role="tooltip"><table><caption>{title}</caption><thead><tr><td></td>{heads}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def panel(title: str, unit: str, content: str, wide: bool = False, folded: bool = False, keyed: bool = True) -> str:
-    """A rule and title, the unit beside it, then the key, unless the chart names its own lines."""
+def panel(title: str, content: str, wide: bool = False, folded: bool = False, keyed: bool = True) -> str:
+    """A rule and title, then the key, unless the chart names its own lines."""
     key = "".join(f'<li class="{s}">{name}</li>' for s, name in SYSTEMS.items())
     if folded:
         return f'<details class="wide"><summary><h2>{title}</h2></summary><ul class="key">{key}</ul>{content}</details>'
-    return (f'<figure{" class=wide" if wide else ""}><figcaption><h2>{title}</h2>{f"<p>{unit}</p>" if unit else ""}</figcaption>'
+    return (f'<figure{" class=wide" if wide else ""}><figcaption><h2>{title}</h2></figcaption>'
             f'{f"""<ul class="key">{key}</ul>""" if keyed else ""}{content}</figure>')
 
 
@@ -120,20 +120,9 @@ def characters(runs: dict, toned: bool) -> str:
 
 def whole(runs: dict, toned: bool) -> str:
     """Whole sentences typed at once: sentences right on the left, characters right on the right."""
-    return panel(KEYS[toned] + WAYS[False], "", '<div class="parts halves">'
+    return panel(KEYS[toned] + WAYS[False], '<div class="parts halves">'
                  f'<section class="part"><h3>{RIGHT} <small lang="en">Sentence accuracy</small></h3>{rights(runs, [c for c in CONDITIONS if c[1] == toned], (100, 10, 10), by_word=False)}</section>'
                  f'<section class="part"><h3>字正確率 <small lang="en">Character accuracy</small></h3>{characters(runs, toned)}</section></div>', wide=True)
-
-
-def matrix(runs: dict) -> str:
-    """One dot per sentence, filled when the whole sentence is right."""
-    out = []
-    for form, title in FORMS.items():
-        found = {s: [x["right"] for x in runs[s, form, False, False]["scores"].values()] for s in SYSTEMS if (s, form, False, False) in runs}
-        lines = "".join(f'<div class="line {s}"><b>{sum(right)}</b><span class="dots">{"".join(f"<i{' class=on' if x else ''}></i>" for x in right)}</span></div>' for s, right in found.items())
-        detail = tip(f"{title}・{KEYS[False]}", ["拍正確"], {s: [f"{sum(right)}/{len(right)}"] for s, right in found.items()})
-        out.append(f'<section class="part" tabindex="0"><h3>{title}</h3>{lines}{detail}</section>')
-    return f'<div class="parts three matrix">{"".join(out)}</div>'
 
 
 def stacked(lines: list[tuple[str, str, str, dict[str, int]]], top: int, step: int, label, mark) -> str:
@@ -259,13 +248,12 @@ def page() -> str:
     charts = "".join((
         whole(runs, False),
         whole(runs, True),
-        panel(WAYS[True], "", f'<section class="part"><h3>{RIGHT} <small lang="en">Sentence accuracy</small></h3>{rights(runs, CONDITIONS, (100, 10, 10), by_word=True)}</section>', wide=True),
-        panel("一格一句", KEYS[False], matrix(runs), wide=True),
-        panel('候選字正確率 <small lang="en">Top-K accuracy</small>', "", '<div class="parts halves">' + "".join(f'<section class="part"><h3>{KEYS[t]}</h3>{tops(ranks, t)}</section>' for t in KEYS) + "</div>", wide=True),
-        panel("詞庫量", "", dictionaries(about), wide=True, keyed=False),
-        panel("拍字速度", "", speed(uses), wide=True),
-        panel("記憶體佮資源", "", f'<section class="part"><h3>拍愈濟句，記憶體用偌濟<small>MB</small></h3>{memory(uses)}</section>{usage(uses)}', wide=True),
-        panel("試驗資料", "", sentences(rows, runs), wide=True, folded=True)))
+        panel(WAYS[True], f'<section class="part"><h3>{RIGHT} <small lang="en">Sentence accuracy</small></h3>{rights(runs, CONDITIONS, (100, 10, 10), by_word=True)}</section>', wide=True),
+        panel('候選字正確率 <small lang="en">Top-K accuracy</small>', '<div class="parts halves">' + "".join(f'<section class="part"><h3>{KEYS[t]}</h3>{tops(ranks, t)}</section>' for t in KEYS) + "</div>", wide=True),
+        panel("詞庫量", dictionaries(about), wide=True, keyed=False),
+        panel("拍字速度", speed(uses), wide=True),
+        panel("記憶體佮資源", f'<section class="part"><h3>拍愈濟句，記憶體用偌濟<small>MB</small></h3>{memory(uses)}</section>{usage(uses)}', wide=True),
+        panel("試驗資料", sentences(rows, runs), wide=True, folded=True)))
     versions = "".join(f"<li>{escape(v)}</li>" for v in (f"台語齒盤 {uses['taigikeyboard']['version']}", f"教育部臺灣台語輸入法 {uses['taiwanesetaigi']['version']}",
                                                          f"信望愛台語客語輸入法 {uses['taigihakka']['version']}"))
     return f"""<!DOCTYPE html>
