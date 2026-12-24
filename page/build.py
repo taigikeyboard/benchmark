@@ -64,7 +64,7 @@ def tip(title: str, head: list[str], lines: dict[str, list[str]]) -> str:
 
 
 def panel(title: str, unit: str, content: str, wide: bool = False) -> str:
-    """An orange rule and title, the unit beside it, then the key."""
+    """A rule and title, the unit beside it, then the key."""
     key = "".join(f'<li class="{s}">{name}</li>' for s, name in SYSTEMS.items())
     return (f'<figure{" class=wide" if wide else ""}><figcaption><h2>{title}</h2>{f"<p>{unit}</p>" if unit else ""}</figcaption>'
             f'<ul class="key">{key}</ul>{content}</figure>')
@@ -221,12 +221,12 @@ def page() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>台語輸入法基準試驗</title>
+<title>台語輸入法基準試驗 Taigi IME Benchmark</title>
 <meta name="description" content="台語輸入法基準試驗：{RIGHT} ê 比例、記憶體佮速度。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>台語輸入法基準試驗</h1></header>
+<header><h1><span>台語輸入法基準試驗</span> <span lang="en">Taigi IME Benchmark</span></h1></header>
 <main>{charts}</main>
 <footer><ul>{versions}<li><a href="{REPO}/blob/main/docs/design.md">方法</a></li><li><a href="{REPO}/tree/main/results">資料</a></li></ul></footer>
 </body>

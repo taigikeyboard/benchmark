@@ -1,34 +1,36 @@
-/* After Bloomberg's dark infographics: a black page, orange rules and titles, one fluorescent colour for each input method.
+/* After Bloomberg's story on satellite data of the Ganges: a charcoal page, a large bold white title in the middle, hairlines,
+   and red against teal, with violet and yellow for the other two.
    The four colours stay apart for colour-blind readers, and the numbers behind them always come with a name. */
 :root {
   color-scheme: only dark;
-  --ground: #000;
-  --raised: #161616;
+  --ground: #1f1f1f;
+  --raised: #2a2a2a;
   --text: #fff;
-  --soft: #a8a8a8;
-  --accent: #ff9500;
-  --grid: #333;
-  --empty: #2b2b2b;
-  font-family: "Avenir Next", Avenir, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --soft: #adadad;
+  --accent: #fff;
+  --grid: #3b3b3b;
+  --empty: #3a3a3a;
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   line-height: 1.4;
   background: var(--ground);
   color: var(--text);
 }
-.taigikeyboard { --own: #c6ff00; }
-.taiwanesetaigi-no-word-mode { --own: #00d5ff; }
-.taiwanesetaigi { --own: #ff2bd6; }
-.taigihakka { --own: #ff5a1f; }
+.taigikeyboard { --own: #f0544f; }
+.taiwanesetaigi-no-word-mode { --own: #4cc3cb; }
+.taiwanesetaigi { --own: #8a74e8; }
+.taigihakka { --own: #f5cf5a; }
 
 body { max-width: 84rem; margin: 0 auto; padding: 1.5rem 1rem; }
-h1 { font-size: 1.75rem; font-weight: 300; margin: 0 0 1.5rem; }
-h2 { font-size: 1.125rem; font-weight: 600; margin: 0; color: var(--accent); }
+h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-align: center; text-wrap: balance; margin: 2.5rem 0 3.5rem; }
+h1 span { display: inline-block; }
+h2 { font-size: 1.375rem; font-weight: 700; margin: 0; color: var(--accent); }
 h3 { font-size: 0.9375rem; font-weight: 600; margin: 0 0 0.75rem; }
 h3 small { display: block; font-weight: 400; }
 small { font-size: inherit; color: var(--soft); }
 main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; }
 .wide { grid-column: 1 / -1; }
 
-figure { margin: 0; border-top: 2px solid var(--accent); padding-top: 0.5rem; }
+figure { margin: 0; border-top: 1px solid #767676; padding-top: 0.75rem; }
 figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
 figcaption p { margin: 0; font-size: 0.875rem; color: var(--soft); }
 .key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.125rem 1.25rem; margin: 0.625rem 0 1.25rem; padding: 0; font-size: 0.8125rem; }
@@ -44,7 +46,7 @@ figcaption p { margin: 0; font-size: 0.875rem; color: var(--soft); }
   background: repeating-linear-gradient(to right, transparent 0 calc(var(--step) - 1px), var(--grid) calc(var(--step) - 1px) var(--step)); }
 .plot > div { position: relative; height: 1.375rem; }
 .plot > div + div { margin-top: 2px; }
-.bar { position: absolute; inset: 0 auto 0 0; min-width: 2px; background: var(--own); border-radius: 0 4px 4px 0; }
+.bar { position: absolute; inset: 0 auto 0 0; min-width: 2px; background: var(--own); }
 .interval { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--text); box-shadow: 0 1px var(--ground), 0 -1px var(--ground); }
 .four .axis, .four .group { grid-template-columns: 0 1fr; }
 .four .plot > div { height: 2rem; }
@@ -54,7 +56,7 @@ figcaption p { margin: 0; font-size: 0.875rem; color: var(--soft); }
     repeating-linear-gradient(to left, var(--grid) 0 1px, transparent 1px calc(2 * var(--step))) 0 0 / 50% 100% no-repeat; }
 .two::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--text); }
 .two .bar { inset-block: 0.75rem; min-width: 0; }
-.two .left { left: auto; right: 50%; border-radius: 4px 0 0 4px; }
+.two .left { left: auto; right: 50%; }
 .two .right { left: 50%; }
 
 .parts { display: grid; gap: 2rem 2.5rem; }
@@ -92,7 +94,7 @@ fieldset { display: flex; border: 1px solid #444; margin: 0; padding: 0; }
 .set:has([value="differ"]:checked) .sentence:not(.differ), .set:has([value="wrong"]:checked) .sentence:not(.wrong) { display: none; }
 /* Only one input method writes it, so there are no differences to list. */
 .set:has([value="differ"]:checked) .HL::before { content: "干焦台語齒盤有漢羅濫，無通比。"; color: var(--soft); font-size: 0.875rem; }
-/* Avenir has no mark for the eighth tone. */
+/* Arial, on Windows, sets the mark of the eighth tone badly. */
 .sentence h3, .output p { font-family: "Helvetica Neue", "Segoe UI", "Noto Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
 .sentence { display: grid; grid-template-columns: 4rem 1fr; border-top: 1px solid var(--grid); padding: 0.875rem 0; }
 .sentence h3 { font-size: 1.0625rem; margin: 0; }
@@ -107,9 +109,9 @@ fieldset { display: flex; border: 1px solid #444; margin: 0; padding: 0; }
 .output .key { margin: 0.125rem 0 0.25rem; color: var(--soft); }
 
 [tabindex]:hover, [tabindex]:focus-visible { outline: 0; }
-.group:hover .name, .group:focus-visible .name { color: var(--accent); }
+.group:hover .name, .group:focus-visible .name { text-decoration: underline; text-underline-offset: 0.25em; }
 .tip { position: absolute; z-index: 2; top: 100%; right: 0; width: max-content; visibility: hidden; pointer-events: none;
-  background: var(--raised); color: var(--text); border: 1px solid #444; border-top: 2px solid var(--accent); box-shadow: 0 0.5rem 1.5rem #000; padding: 0.625rem 0.875rem; }
+  background: var(--raised); color: var(--text); border: 1px solid #767676; box-shadow: 0 0.5rem 1.5rem #000a; padding: 0.625rem 0.875rem; }
 .parts.three .tip, .four .tip { top: auto; bottom: 100%; }
 .three .part:first-child .tip, .four .part:nth-child(-n+2) .tip { left: 0; right: auto; }
 [tabindex]:hover > .tip, [tabindex]:focus > .tip { visibility: visible; }
