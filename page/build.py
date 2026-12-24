@@ -63,9 +63,11 @@ def tip(title: str, head: list[str], lines: dict[str, list[str]]) -> str:
     return f'<div class="tip" role="tooltip"><table><caption>{title}</caption><thead><tr><td></td>{heads}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def panel(title: str, unit: str, content: str, wide: bool = False) -> str:
+def panel(title: str, unit: str, content: str, wide: bool = False, folded: bool = False) -> str:
     """A rule and title, the unit beside it, then the key."""
     key = "".join(f'<li class="{s}">{name}</li>' for s, name in SYSTEMS.items())
+    if folded:
+        return f'<details class="wide"><summary><h2>{title}</h2></summary><ul class="key">{key}</ul>{content}</details>'
     return (f'<figure{" class=wide" if wide else ""}><figcaption><h2>{title}</h2>{f"<p>{unit}</p>" if unit else ""}</figcaption>'
             f'<ul class="key">{key}</ul>{content}</figure>')
 
@@ -151,7 +153,7 @@ def duels(runs: dict) -> str:
             detail = tip(f"{FORMS[form]}・{KEYS[toned]}・p {'&lt; 0.001' if p < 0.001 else f'= {p:.2g}'}", ["干焦伊拍正確"], {ours: [str(mine)], theirs: [str(other)]})
             lines.append(f'<div class="group" tabindex="0"><span class="name">{FORMS[form]}<small>{KEYS[toned]}</small></span><div class="plot two" style="--step:{250 / top:.4f}%">'
                          f'<i class="bar left {ours}" style="width:{50 * mine / top}%"></i><i class="bar right {theirs}" style="width:{50 * other / top}%"></i></div>{detail}</div>')
-        out.append(f'<section class="part"><h3>{SYSTEMS[ours]} 對 {SYSTEMS[theirs]}</h3><div class="grouped"><div class="axis" aria-hidden="true"><span></span><div>{axis}</div></div>'
+        out.append(f'<section class="part"><h3>{SYSTEMS[ours]} 對<br>{SYSTEMS[theirs]}</h3><div class="grouped"><div class="axis" aria-hidden="true"><span></span><div>{axis}</div></div>'
                    f'{"".join(lines)}</div></section>')
     return f'<div class="parts three">{"".join(out)}</div>'
 
@@ -188,7 +190,7 @@ def sentences(rows: list[dict], runs: dict) -> str:
                         j = judged[output]
                         verdict, kind = ("寫法無仝", "other") if j["right"] and not j.get("script", True) else ("正確", "yes") if j["right"] else ("毋著", "no")
                         names = "".join(f'<li class="{s}">{SYSTEMS[s]}</li>' for s in who)
-                        lines.append(f'<div class="output"><b class="{kind}">{verdict}</b><div><p>{escape(output) or "（無輸出）"}</p><ul class="key">{names}</ul></div></div>')
+                        lines.append(f'<div class="output"><svg class="{kind}" viewBox="0 0 24 24" role="img" aria-label="{verdict}"><title>{verdict}</title><use href="#{"cross" if kind == "no" else "check"}"/></svg><div><p>{escape(output) or "（無輸出）"}</p><ul class="key">{names}</ul></div></div>')
                     beside = "".join(w["han"] for w in row["words"]) if form == "TL" else ""
                     blocks.append(f'<li class="sentence{kinds}"><span class="id">{name}</span><div><h3 lang="nan">{escape(row["forms"][form])}</h3>'
                                   f'<p class="from">{beside}{"・" if beside else ""}{SOURCES[row["register"]]}{" " + row["date"] if row["date"] else ""}</p>{"".join(lines)}</div></li>')
@@ -205,12 +207,12 @@ def page() -> str:
         panel(KEYS[False], "", '<div class="parts halves">'
               f'<section class="part"><h3>{RIGHT}</h3>{rights(runs, [(f, False) for f in FORMS], (60, 5, 10), by_word=False)}</section>'
               f'<section class="part"><h3>拍毋著 ê 字</h3>{errors(runs)}</section></div>', wide=True),
-        panel(f"一詞一詞拍，{RIGHT}", f"逐詞拍煞就確認，%；{HYPHENS}", rights(runs, [(f, t) for f in FORMS for t in KEYS], (100, 10, 10), by_word=True), wide=True),
+        panel(f"一詞一詞拍，{RIGHT}", "", rights(runs, [(f, t) for f in FORMS for t in KEYS], (100, 10, 10), by_word=True), wide=True),
         panel("拍聲調差偌濟", f"{RIGHT}，%；{HYPHENS}", slopes(runs), wide=True),
         panel("一格一句", KEYS[False], matrix(runs), wide=True),
         panel("一對一基準試驗", "干焦一爿拍正確 ê 句數", duels(runs), wide=True),
         panel("記憶體佮速度", "干焦算轉換引擎；信望愛是一詞一詞拍，閣有算候選字窗", usage(uses), wide=True),
-        panel("測資", f"{len(rows)} 句，刊出來 ê 原文就是標準", sentences(rows, runs), wide=True)))
+        panel("試驗資料", "", sentences(rows, runs), wide=True, folded=True)))
     versions = "".join(f"<li>{escape(v)}</li>" for v in (f"台語齒盤 {uses['taigikeyboard']['version']}", f"教育部臺灣台語輸入法 {uses['taiwanesetaigi']['version']}",
                                                          f"信望愛台語客語輸入法 {uses['taigihakka']['version']}",
                                                          f"{uses['taigikeyboard']['os']}，Apple 晶片", f"題庫 {SET}，全漢、漢羅濫、全羅各 {len(rows) // 3} 句"))
@@ -221,12 +223,13 @@ def page() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>台語輸入法基準試驗 Taigi IME Benchmark</title>
+<title>台語輸入法基準試驗 Taiwanese IME Benchmark</title>
 <meta name="description" content="台語輸入法基準試驗：{RIGHT} ê 比例、記憶體佮速度。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1><span>台語輸入法基準試驗</span> <span lang="en">Taigi IME Benchmark</span></h1></header>
+<svg class="icons" aria-hidden="true"><symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.5 3.5L17 8.5"/></symbol><symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M8 8l8 8M16 8l-8 8"/></symbol></svg>
+<header><h1><span>台語輸入法基準試驗</span> <span lang="en">Taiwanese IME Benchmark</span></h1></header>
 <main>{charts}</main>
 <footer><ul>{versions}<li><a href="{REPO}/blob/main/docs/design.md">方法</a></li><li><a href="{REPO}/tree/main/results">資料</a></li></ul></footer>
 </body>
