@@ -5,22 +5,20 @@ import json
 import shutil
 import sys
 from html import escape
-from itertools import pairwise
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "score"))
 import score
 
-REPO = "https://github.com/taigikeyboard/ime-benchmark"
-FORMS = {"HAN": "Hanji", "HL": "Han-Lo", "TL": "Tâi-lô"}
-SYSTEMS = {"taigikeyboard": "TaigiKeyboard", "taiwanesetaigi-no-word-mode": "MOE, word mode off", "taiwanesetaigi": "MOE, default"}
-KEYS = {False: "No tones", True: "Tones"}
-REGISTERS = {"chat": "Chat", "forum": "Forum", "service": "Service", "review": "Review", "subtitle": "Subtitle", "prose": "Prose", "verse": "Verse",
-             "education": "School", "travel": "Travel", "tech": "Tech", "news": "News", "health": "Health"}
-USES = (("memory_peak_mb", "Peak memory", "MB"), ("cpu_ms_per_key", "CPU per key", "ms"), ("key_ms_median", "Wait per key, median", "ms"),
-        ("key_ms_p95", "Wait per key, 95th percentile", "ms"))
-TICKS = (0, 25, 50, 75, 100)
+REPO = "https://github.com/taigikeyboard/benchmark"
+FORMS = {"HAN": "全漢", "HL": "漢羅濫", "TL": "全羅"}
+SYSTEMS = {"taigikeyboard": "TaigiKeyboard", "taiwanesetaigi-no-word-mode": "教育部（單詞模式關）", "taiwanesetaigi": "教育部（原底設定）"}
+KEYS = {False: "無拍聲調", True: "有拍聲調"}
+REGISTERS = {"chat": "開講", "forum": "論壇", "service": "客服", "review": "評論", "subtitle": "字幕", "prose": "散文", "verse": "詩",
+             "education": "教育", "travel": "旅遊", "tech": "科技", "news": "新聞", "health": "健康"}
+USES = (("memory_peak_mb", "記憶體上懸用量", "MB", (0, 10, 20, 30, 40)), ("cpu_ms_per_key", "拍一鍵 ê CPU 時間", "毫秒", (0, 20, 40, 60)),
+        ("key_ms_median", "拍一鍵愛等偌久，中位數", "毫秒", (0, 20, 40, 60)), ("key_ms_p95", "拍一鍵愛等偌久，第 95 百分位", "毫秒", (0, 40, 80, 120)))
 
 
 def percent(x: float) -> str:
@@ -52,139 +50,136 @@ def load() -> tuple[list[dict], dict, dict]:
     return rows, runs, uses
 
 
+def tip(title: str, head: list[str], lines: dict[str, list[str]]) -> str:
+    """The numbers behind a part of a chart, shown while the pointer or the keyboard is on it."""
+    heads = "".join(f'<th scope="col">{h}</th>' for h in head)
+    body = "".join(f'<tr class="{s}"><th scope="row">{SYSTEMS.get(s, s)}</th>{"".join(f"<td>{c}</td>" for c in cells)}</tr>' for s, cells in lines.items())
+    return f'<div class="tip" role="tooltip"><table><caption>{title}</caption><thead><tr><td></td>{heads}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
 def panel(title: str, unit: str, content: str, wide: bool = False) -> str:
-    return f'<figure{" class=wide" if wide else ""}><figcaption><h2>{title}</h2><span>{unit}</span></figcaption><div class="panel">{content}</div></figure>'
+    """The Economist's web chart: red line and tag, bold title, unit below it, then the key."""
+    key = "".join(f'<li class="{s}">{name}</li>' for s, name in SYSTEMS.items())
+    return (f'<figure{" class=wide" if wide else ""}><figcaption><h2>{title}</h2><p>{unit}</p></figcaption>'
+            f'<ul class="key">{key}</ul>{content}</figure>')
 
 
-def dots(runs: dict) -> str:
-    """A dot for the share of whole sentences right, a line for its 95% interval."""
+def grouped(groups: list[tuple[str, dict, dict, str]], ticks: tuple[int, ...]) -> str:
+    """Bars side by side under an axis at the top. A group: its name, its values, their intervals, its tip."""
+    top = ticks[-1]
+    axis = "".join(f'<i style="left:{100 * t / top:.2f}%">{t}</i>' for t in ticks)
     out = []
-    for form, title in FORMS.items():
-        lines = []
-        for system, name in SYSTEMS.items():
-            if run := runs.get((system, form, False)):
-                rate = run["score"]["right"]
-                low, high = rate["wilson95"]
-                tip = f"{name}: {rate['right']}/60, {percent(rate['share'])}, 95% CI {percent(low)}–{percent(high)}"
-                lines.append(f'<div class="row {system}" title="{tip}"><span class="name">{name}</span><span class="plot">'
-                             f'<i class="interval" style="left:{low:.2%};width:{high - low:.2%}"></i><i class="dot" style="left:{rate["share"]:.2%}"></i>'
-                             f'</span><b>{percent(rate["share"])}</b></div>')
-        out.append(f'<section class="multiple"><h3>{title}</h3>{"".join(lines)}</section>')
-    axis = "".join(f'<i style="left:{t}%">{t}{"%" if t == 100 else ""}</i>' for t in TICKS)
-    return f'<div class="dots">{"".join(out)}<div class="row axis" aria-hidden="true"><span></span><span class="plot">{axis}</span><b></b></div></div>'
-
-
-def spread(values: list[float], gap: float) -> list[float]:
-    """Label heights, moved apart where they would touch."""
-    order = sorted(range(len(values)), key=values.__getitem__)
-    placed = list(values)
-    for before, now in pairwise(order):
-        placed[now] = max(placed[now], placed[before] + gap)
-    return placed
-
-
-def slopes(runs: dict) -> str:
-    """Without tones on the left, with tones on the right."""
-    def y(share: float) -> float:
-        return 190 - 170 * share
-
-    out = []
-    for form, title in FORMS.items():
-        found = [(s, runs[s, form, False]["score"]["right"]["share"], runs[s, form, True]["score"]["right"]["share"])
-                 for s in SYSTEMS if (s, form, True) in runs]
-        left, right = (spread([y(f[side]) for f in found], 15) for side in (1, 2))
+    for name, values, intervals, detail in groups:
         lines = "".join(
-            f'<g class="{s}"><title>{SYSTEMS[s]}: {percent(a)} → {percent(b)}</title><line x1="62" y1="{y(a):.1f}" x2="198" y2="{y(b):.1f}"/>'
-            f'<circle cx="62" cy="{y(a):.1f}" r="5"/><circle cx="198" cy="{y(b):.1f}" r="5"/>'
-            f'<text x="50" y="{at + 5:.1f}" text-anchor="end">{percent(a)}</text><text x="210" y="{to + 5:.1f}">{percent(b)}</text></g>'
-            for (s, a, b), at, to in zip(found, left, right, strict=True))
-        out.append(f'<section class="multiple"><h3>{title}</h3><svg viewBox="0 0 260 232" role="img" aria-label="{title}: sentences right without and with tones">'
-                   f'<path class="grid" d="M62 20V190M198 20V190"/>{lines}'
-                   f'<text class="tick" x="62" y="224" text-anchor="middle">{KEYS[False]}</text><text class="tick" x="198" y="224" text-anchor="middle">{KEYS[True]}</text></svg></section>')
-    return f'<div class="slopes">{"".join(out)}</div>'
+            f'<div class="{s}"><i class="bar" style="width:{100 * v / top:.2f}%"></i>'
+            + (f'<i class="interval" style="left:{100 * intervals[s][0] / top:.2f}%;width:{100 * (intervals[s][1] - intervals[s][0]) / top:.2f}%"></i>' if s in intervals else "")
+            + "</div>" for s, v in values.items())
+        out.append(f'<div class="group" tabindex="0"><span class="name">{name}</span><div class="plot" style="--step:{100 / (len(ticks) - 1):.4f}%">{lines}</div>{detail}</div>')
+    return f'<div class="grouped"><div class="axis" aria-hidden="true"><span></span><div>{axis}</div></div>{"".join(out)}</div>'
 
 
-def squares(rows: list[dict], runs: dict) -> str:
-    """One square per sentence, filled when the whole sentence is right."""
-    kinds = list(dict.fromkeys(r["register"] for r in rows))
-    out = []
-    for system, name in SYSTEMS.items():
-        right = dict(zip((r["id"] for r in rows), runs[system, "HAN", False]["right"], strict=True))
-        cells = "".join('<span class="five">' + "".join(
-            f'<i class="{"on" if right[r["id"]] else "off"}" title="{r["id"]}: {"right" if right[r["id"]] else "wrong"}"></i>'
-            for r in rows if r["register"] == k) + "</span>" for k in kinds)
-        out.append(f'<div class="squares {system}"><span class="name">{name}<b>{sum(right.values())}/{len(rows)}</b></span><div class="cells">{cells}</div></div>')
-    labels = "".join(f"<span>{REGISTERS[k]}</span>" for k in kinds)
-    return f'{"".join(out)}<div class="squares labels" aria-hidden="true"><span></span><div class="cells">{labels}</div></div>'
-
-
-def bar_rows(values: dict, unit: str, top: float) -> str:
-    return "".join(f'<div class="row {s}"><span class="name">{SYSTEMS[s]}</span><span class="plot"><i class="bar" style="width:{v / top:.2%}"></i></span>'
-                   f'<b>{number(v)}<small> {unit}</small></b></div>' for s, v in values.items())
-
-
-def bars(uses: dict) -> str:
-    out = []
-    for key, title, unit in USES:
-        values = {s: u[key] for s, u in uses.items()}
-        out.append(f'<section class="multiple"><h3>{title}</h3>{bar_rows(values, unit, max(values.values()))}</section>')
-    return f'<div class="bars">{"".join(out)}</div>'
+def rights(runs: dict) -> str:
+    groups = []
+    for form, title in FORMS.items():
+        found = {s: runs[s, form, False]["score"]["right"] for s in SYSTEMS if (s, form, False) in runs}
+        detail = tip(f"{title}・{KEYS[False]}", ["拍著", "比例", "95% 區間"],
+                     {s: [f"{r['right']}/60", percent(r["share"]), "–".join(percent(x) for x in r["wilson95"])] for s, r in found.items()})
+        groups.append((title, {s: 100 * r["share"] for s, r in found.items()}, {s: [100 * x for x in r["wilson95"]] for s, r in found.items()}, detail))
+    return grouped(groups, (0, 10, 20, 30, 40))
 
 
 def errors(runs: dict) -> str:
-    found = {form: {s: 100 * runs[s, form, False]["score"]["error_rate"] for s in SYSTEMS if (s, form, False) in runs} for form in FORMS}
-    top = max(v for values in found.values() for v in values.values())
-    return "".join(f'<section class="multiple"><h3>{FORMS[form]}</h3>{bar_rows(values, "%", top)}</section>' for form, values in found.items())
+    groups = []
+    for form, title in FORMS.items():
+        found = {s: 100 * runs[s, form, False]["score"]["error_rate"] for s in SYSTEMS if (s, form, False) in runs}
+        groups.append((title, found, {}, tip(f"{title}・{KEYS[False]}", ["拍毋著"], {s: [f"{v:.1f}%"] for s, v in found.items()})))
+    return grouped(groups, (0, 20, 40, 60))
+
+
+def slopes(runs: dict) -> str:
+    """Without tones on the left, with tones on the right; the scale at the right, over its lines."""
+    def y(share: float) -> float:
+        return 180 - 160 * share / 0.8
+
+    out = []
+    for form, title in FORMS.items():
+        found = {s: [runs[s, form, t]["score"]["right"] for t in KEYS] for s in SYSTEMS if (s, form, True) in runs}
+        grid = "".join(f'<path class="{"base" if t == 0 else "grid"}" d="M0 {y(t / 100)}H300"/><text x="300" y="{y(t / 100) - 4}" text-anchor="end">{t}</text>'
+                       for t in (0, 20, 40, 60, 80))
+        lines = "".join(f'<g class="{s}"><path class="line" d="M30 {y(a["share"]):.1f}L240 {y(b["share"]):.1f}"/>'
+                        f'<circle cx="30" cy="{y(a["share"]):.1f}" r="4"/><circle cx="240" cy="{y(b["share"]):.1f}" r="4"/></g>' for s, (a, b) in found.items())
+        detail = tip(title, list(KEYS.values()), {s: [f"{percent(r['share'])} ({r['right']}/60)" for r in both] for s, both in found.items()})
+        out.append(f'<section class="part" tabindex="0"><h3>{title}</h3><svg viewBox="0 0 300 204" role="img" aria-label="{title}">{grid}{lines}'
+                   f'<text x="30" y="199" text-anchor="middle">{KEYS[False]}</text><text x="240" y="199" text-anchor="middle">{KEYS[True]}</text></svg>{detail}</section>')
+    return f'<div class="parts three">{"".join(out)}</div>'
+
+
+def matrix(rows: list[dict], runs: dict) -> str:
+    """One dot per sentence, filled when the whole sentence is right; one column per kind of text."""
+    right = {s: dict(zip((r["id"] for r in rows), runs[s, "HAN", False]["right"], strict=True)) for s in SYSTEMS}
+    names = "".join(f'<span class="name">{name}<b>{sum(right[s].values())}/{len(rows)}</b></span>' for s, name in SYSTEMS.items())
+    columns = []
+    for kind in dict.fromkeys(r["register"] for r in rows):
+        ids = [r["id"] for r in rows if r["register"] == kind]
+        dots = "".join(f'<span class="five {s}">' + "".join(f'<i{" class=on" if right[s][i] else ""}></i>' for i in ids) + "</span>" for s in SYSTEMS)
+        detail = tip(REGISTERS[kind], ["拍著"], {s: [f"{sum(right[s][i] for i in ids)}/{len(ids)}"] for s in SYSTEMS})
+        columns.append(f'<div class="column" tabindex="0">{dots}<span class="kind">{REGISTERS[kind]}</span>{detail}</div>')
+    return f'<div class="matrix"><div class="names">{names}</div>{"".join(columns)}</div>'
 
 
 def duels(runs: dict) -> str:
-    """Sentences that only one of the two got right: TaigiKeyboard to the left, the other to the right."""
-    ours, out, found = "taigikeyboard", [], []
+    """Sentences that only one of the two got right: TaigiKeyboard left of the red line, the other right of it."""
+    ours, out, top = "taigikeyboard", [], 25
+    axis = "".join(f'<i style="left:{50 + 2 * t}%">{abs(t)}</i>' for t in (-20, -10, 0, 10, 20))
     for theirs in list(SYSTEMS)[1:]:
+        lines = []
         for form, toned in [(f, t) for f in FORMS for t in KEYS if (theirs, f, t) in runs]:
             a, b = runs[ours, form, toned], runs[theirs, form, toned]
             pair = next(p for p in a["pairs"] if {p["a"], p["b"]} == {a["title"], b["title"]})
-            wins = (pair["a_only"], pair["b_only"]) if pair["a"] == a["title"] else (pair["b_only"], pair["a_only"])
-            found.append((theirs, form, toned, wins, pair["p_holm"]))
-    most = max(max(f[3]) for f in found)
-    for theirs in list(SYSTEMS)[1:]:
-        lines = "".join(
-            f'<div class="duel"><span class="name">{FORMS[form]}<small> {KEYS[toned].lower()}</small></span><b>{ours_only}</b>'
-            f'<span class="plot left {ours}"><i class="bar" style="width:{ours_only / most:.2%}"></i></span>'
-            f'<span class="plot {theirs}"><i class="bar" style="width:{theirs_only / most:.2%}"></i></span><b>{theirs_only}</b>'
-            f'<span class="p{" sure" if p < 0.05 else ""}">p {"&lt; 0.001" if p < 0.001 else f"= {p:.2g}"}</span></div>'
-            for system, form, toned, (ours_only, theirs_only), p in found if system == theirs)
-        out.append(f'<section class="multiple"><h3>TaigiKeyboard : {SYSTEMS[theirs]}</h3>{lines}</section>')
-    return "".join(out)
+            mine, other = (pair["a_only"], pair["b_only"]) if pair["a"] == a["title"] else (pair["b_only"], pair["a_only"])
+            p = pair["p_holm"]
+            detail = tip(f"{FORMS[form]}・{KEYS[toned]}・p {'&lt; 0.001' if p < 0.001 else f'= {p:.2g}'}", ["干焦伊拍著"], {ours: [str(mine)], theirs: [str(other)]})
+            lines.append(f'<div class="group" tabindex="0"><span class="name">{FORMS[form]}<small>{KEYS[toned]}</small></span><div class="plot two">'
+                         f'<i class="bar left {ours}" style="width:{50 * mine / top}%"></i><i class="bar right {theirs}" style="width:{50 * other / top}%"></i></div>{detail}</div>')
+        out.append(f'<section class="part"><h3>TaigiKeyboard 對{SYSTEMS[theirs]}</h3><div class="grouped"><div class="axis" aria-hidden="true"><span></span><div>{axis}</div></div>'
+                   f'{"".join(lines)}</div></section>')
+    return f'<div class="parts">{"".join(out)}</div>'
+
+
+def usage(uses: dict) -> str:
+    out = []
+    for key, title, unit, ticks in USES:
+        detail = tip(title, [unit], {s: [number(u[key])] for s, u in uses.items()})
+        out.append(f'<section class="part"><h3>{title}<small>{unit}</small></h3>{grouped([("", {s: u[key] for s, u in uses.items()}, {}, detail)], ticks)}</section>')
+    return f'<div class="parts four">{"".join(out)}</div>'
 
 
 def page() -> str:
     rows, runs, uses = load()
-    legend = "".join(f'<li class="{s}">{name}</li>' for s, name in SYSTEMS.items())
     charts = "".join((
-        panel("Whole sentences right", "no tones, % of 60, 95% CI", dots(runs)),
-        panel("Wrong characters or syllables", "no tones, %", errors(runs)),
-        panel("Typing tones", "whole sentences right, %", slopes(runs), wide=True),
-        panel("Sentence by sentence", "Hanji, no tones", squares(rows, runs)),
-        panel("Head to head", "sentences only one got right", duels(runs)),
-        panel("Memory and speed", "conversion engine only", bars(uses), wide=True)))
-    versions = "".join(f"<li>{escape(v)}</li>" for v in (f"TaigiKeyboard {uses['taigikeyboard']['version']}", f"MOE TaiwaneseTaigi {uses['taiwanesetaigi']['version']}",
-                                                         f"{uses['taigikeyboard']['os']}, Apple silicon", "Set c1, 60 sentences"))
+        panel("規句拍著", f"{KEYS[False]}，60 句 ê %，幼線是 95% 區間", rights(runs)),
+        panel("拍毋著 ê 字", f"{KEYS[False]}，%", errors(runs)),
+        panel("拍聲調差偌濟", "規句拍著，%", slopes(runs), wide=True),
+        panel("一格一句", f"全漢，{KEYS[False]}", matrix(rows, runs)),
+        panel("一對一比較", "干焦一爿拍著 ê 句數", duels(runs)),
+        panel("記憶體佮速度", "干焦算轉換引擎", usage(uses), wide=True)))
+    versions = "".join(f"<li>{escape(v)}</li>" for v in (f"TaigiKeyboard {uses['taigikeyboard']['version']}", f"教育部 TaiwaneseTaigi {uses['taiwanesetaigi']['version']}",
+                                                         f"{uses['taigikeyboard']['os']}，Apple 晶片", "題庫 c1，60 句"))
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="nan-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Taigi IME Benchmark</title>
-<meta name="description" content="Taiwanese input methods compared: whole-sentence accuracy, memory and speed.">
+<title>台語輸入法比較</title>
+<meta name="description" content="台語輸入法比較：規句拍著 ê 比例、記憶體佮速度。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>Taigi IME Benchmark</h1><ul class="legend">{legend}</ul></header>
+<header><h1>台語輸入法比較</h1></header>
 <main>{charts}</main>
-<footer><ul>{versions}<li><a href="{REPO}/blob/main/docs/design.md">Method</a></li><li><a href="{REPO}/tree/main/results">Data</a></li></ul></footer>
+<footer><ul>{versions}<li><a href="{REPO}/blob/main/docs/design.md">方法</a></li><li><a href="{REPO}/tree/main/results">資料</a></li></ul></footer>
 </body>
 </html>
 """

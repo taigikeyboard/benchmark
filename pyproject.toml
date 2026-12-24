@@ -1,5 +1,5 @@
 [project]
-name = "ime-benchmark"
+name = "benchmark"
 version = "0.0.0"
 description = "Benchmark of Taiwanese (Taigi) input methods on Windows, macOS and Linux"
 requires-python = ">=3.13"

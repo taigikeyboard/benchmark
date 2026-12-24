@@ -300,13 +300,13 @@ TaigiKeyboard 與本 benchmark 是同一位維護者，所以：
 
 ## 9. 放在哪裡
 
-獨立 repo `taigikeyboard/ime-benchmark`，不放進受測的 repo。
+獨立 repo `taigikeyboard/benchmark`，不放進受測的 repo。
 
-**公開頁面**：`https://taigikeyboard.tw/ime-benchmark/`（2026-12-24 定案），與 Pelican 一樣由 GitHub Pages 的 workflow 發布。
+**公開頁面**：`https://taigikeyboard.tw/benchmark/`（2026-12-24 定案），與 Pelican 一樣由 GitHub Pages 的 workflow 發布。
 
 - `page/build.py` 由 `results/` 產生靜態頁面，沒有 JavaScript。`.github/workflows/pages.yml` 發布前會核對題庫雜湊，並由原始輸出重算成績，不同就不發布。
 - 頁面與題庫在 `c1` 第一次正式執行之後一起公開（2026-12-24）。從此 `c1` 只能當開發集（§5.5）；之後的盲測要另建 `c2`。
-- 頁面是英文的單頁圖表，不放說明文字（維護者 2026-12-24 決定）。同一位維護者、題目由語言模型撰寫等聲明寫在 README 與本文件（§8、§5.4），頁尾連到這裡。
+- 頁面是台語的單頁圖表，版面和配色照《經濟學人》的 visual styleguide 1.2：顏色只用它的網頁色盤，它沒有深色版，所以拿它的黑色當底、灰階當文字和格線。不放說明文字，滑鼠或鍵盤移到圖上才顯示數字（維護者 2026-12-24 決定）。同一位維護者、題目由語言模型撰寫等聲明寫在 README 與本文件（§8、§5.4），頁尾連到這裡。
 
 ```
 PROTOCOL.md  ANNOTATION.md  MANIFEST

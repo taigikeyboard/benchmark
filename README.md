@@ -1,7 +1,7 @@
-# ime-benchmark
+# benchmark
 
 台語輸入法評測：Windows、macOS、Linux；全羅、全漢、漢羅濫（BONG報標準）。
-成績：<https://taigikeyboard.tw/ime-benchmark/>。TaigiKeyboard 也在受測之列，與本評測是同一位維護者。
+成績：<https://taigikeyboard.tw/benchmark/>。TaigiKeyboard 也在受測之列，與本評測是同一位維護者。
 
 設計見 [docs/design.md](docs/design.md)，校對規範見 [ANNOTATION.md](ANNOTATION.md)。
 
