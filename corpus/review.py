@@ -68,7 +68,7 @@ def main() -> None:
                 try:
                     words = rows.parse_words(data["text"], scripts)
                 except ValueError:
-                    return self.reply(json.dumps({"error": "每個詞要寫成 漢字/台羅，詞與詞用空白隔開"}).encode(), status=400)
+                    return self.reply(json.dumps({"error": "write every word as Hanji/TL, with spaces between words"}).encode(), status=400)
                 flags = rows.check({"words": words})
                 return self.reply(json.dumps({"words": words, "flags": flags}, ensure_ascii=False).encode())
             if self.path == "/decide":

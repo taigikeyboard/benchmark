@@ -1,0 +1,13 @@
+{
+ "name": "MOE TaiwaneseTaigi (word mode off)",
+ "version": "1.7.0",
+ "dictionary": {
+  "default": {
+   "1": 11988,
+   "2": 28124,
+   "3": 13584,
+   "4+": 3428
+  },
+  "stated": 57127
+ }
+}

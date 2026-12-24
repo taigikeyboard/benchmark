@@ -82,8 +82,22 @@ fn main() {
 
     for keys in std::io::stdin().lines() {
         field.text.clear();
+        let keys = keys.expect("stdin");
+        // A line that starts with `?` asks for the candidates of its keys, which are then given up.
+        if let Some(asked) = keys.strip_prefix('?') {
+            asked.chars().for_each(|key| field.press(&key.to_string()));
+            let candidates: Vec<String> = field.state.candidates.cells().into_iter().map(|cell| cell.text).collect();
+            let mut left = asked.chars().count() + 1;
+            while !field.preedit.is_empty() && left > 0 {
+                field.press("\u{7F}");
+                left -= 1;
+            }
+            assert!(field.preedit.is_empty(), "{asked}: still composing {}", field.preedit);
+            println!("{}", serde_json::json!({"candidates": candidates}));
+            continue;
+        }
         let mut times = Vec::new();
-        for key in keys.expect("stdin").chars() {
+        for key in keys.chars() {
             let start = Instant::now();
             field.press(&key.to_string());
             times.push(start.elapsed().as_nanos() as f64 / 1000.0);

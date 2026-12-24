@@ -22,7 +22,7 @@ def text(words: list[dict]) -> str:
 
 def changed(old: str, new: str) -> list[str]:
     a, b = old.split(), new.split()
-    return [f"{' '.join(a[i:j]) or '（無）'} → {' '.join(b[k:m]) or '（刪去）'}"
+    return [f"{' '.join(a[i:j]) or '(nothing)'} → {' '.join(b[k:m]) or '(deleted)'}"
             for tag, i, j, k, m in SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if tag != "equal"]
 
 

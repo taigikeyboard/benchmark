@@ -1,10 +1,10 @@
 """Types a set into an input method's own engine, with no window or permission; and measures what the engine uses.
 
   uv run python runner/engine.py systems/<name>.json --form HAN HL TL [--toned] [--by-word] [--set sets/c2] [--out results/c2]
-  uv run python runner/engine.py systems/<name>.json --resources
+  uv run python runner/engine.py systems/<name>.json --performance
 
 Every scored sentence gets a new process and an empty data folder. Writes the same files as run.py, in
-<out>/engine/<system>/<form>[-toned][-word]/, or resources.json beside them.
+<out>/engine/<system>/<form>[-toned][-word]/, or performance.json beside them.
 
 `"engine": "taigikeyboard"`: built from the checkout in build/taigikeyboard, at the system file's `commit`:
   git clone https://github.com/taigikeyboard/taigikeyboard build/taigikeyboard && git -C build/taigikeyboard checkout <commit>
@@ -40,7 +40,7 @@ import usage
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINES = Path(__file__).resolve().parent / "engines"
-RESOURCE_RUNS = 5
+RESOURCE_RUNS, START_RUNS = 3, 15
 
 
 def output_of(command: list, **options) -> str:
@@ -204,24 +204,49 @@ def measure(engine, system: dict, rows: list[dict], form: str, *, toned: bool, b
         return list(pool.map(one, rows))
 
 
-def resources(engine, system: dict, rows: list[dict], form: str) -> dict:
-    """One process types the whole set, as in a long session; the median of some runs, one after the other. An input
-    method that only converts words gets them one by one: a whole sentence would never make it convert."""
+def starting(engine, system: dict, form: str, typed: str) -> float:
+    """From starting the process to its first converted word, in ms. All of them start inside a sandbox, which takes time too."""
+    class Fenced:
+        def command(self, *given) -> tuple[list, dict]:
+            command, extra = engine.command(*given)
+            return command if command[0] == "sandbox-exec" else ["sandbox-exec", "-p", "(version 1)(allow default)", *command], extra
+
+    start = time.monotonic()
+    with contextlib.closing(Process(Fenced(), system["forms"][form], engine.PLATFORMS[0])) as process:
+        process.type(typed)
+        return (time.monotonic() - start) * 1000
+
+
+def performance(engine, system: dict, rows: list[dict], form: str) -> dict:
+    """One process types the whole set, as in a long session, some times, one after the other. An input method that only
+    converts words gets them one by one: a whole sentence would never make it convert."""
     by_word = system.get("converts") == "word"
-    typed = [line for row in rows for line in lines(row, toned=False, by_word=by_word)]
-    runs = []
+    typed = [lines(row, toned=False, by_word=by_word) for row in rows]
+    first = lines(rows[0], toned=False, by_word=True)[0]
+    starts = [starting(engine, system, form, first) for _ in range(START_RUNS + 1)][1:]  # the first one fills the disk cache
+    keys_ms, memory, cpu, peaks = [], [], [], []
     for _ in range(RESOURCE_RUNS):
-        start = time.monotonic()
         with contextlib.closing(Process(engine, system["forms"][form], engine.PLATFORMS[0])) as process:
-            ready, pid = (time.monotonic() - start) * 1000, process.process.pid
+            pid = process.process.pid
             before = usage.of(pid)
-            times = sorted(t for line in typed for t in process.type(line)["key_us"])
+            seen, held = [], [before["memory_mb"]]
+            for sentence in typed:
+                seen += [[t / 1000 for t in process.type(line)["key_us"]] for line in sentence]
+                held.append(usage.of(pid)["memory_mb"])
             after = usage.of(pid)
-        runs.append({"start_ms": ready, "start_cpu_ms": before["cpu_ms"], "memory_ready_mb": before["memory_mb"],
-                     "memory_after_mb": after["memory_mb"], "memory_peak_mb": after["peak_memory_mb"],
-                     "cpu_ms_per_key": (after["cpu_ms"] - before["cpu_ms"]) / len(times), "key_ms_median": times[len(times) // 2] / 1000,
-                     "key_ms_p95": times[int(len(times) * 0.95)] / 1000, "key_ms_worst": times[-1] / 1000})
-    return {"by_word": by_word, "runs": len(runs), "keys": len(times)} | {k: round(statistics.median(r[k] for r in runs), 3) for k in runs[0]}
+        keys_ms += seen
+        memory.append(held)
+        cpu.append((after["cpu_ms"] - before["cpu_ms"]) / sum(map(len, seen)))
+        peaks.append(after["peak_memory_mb"])
+    every = sorted(t for line in keys_ms for t in line)
+    places = [[line[n] for line in keys_ms if len(line) > n] for n in range(max(map(len, keys_ms)))]
+    return {"by_word": by_word, "runs": RESOURCE_RUNS, "keys": len(every), "start_runs": START_RUNS,
+            "start_ms": round(statistics.median(starts), 1), "cpu_ms_per_key": round(statistics.median(cpu), 3), "memory_peak_mb": round(statistics.median(peaks), 3),
+            "key_ms": {"p50": round(every[len(every) // 2], 3), "p95": round(every[int(len(every) * 0.95)], 3), "p99": round(every[int(len(every) * 0.99)], 3), "worst": round(every[-1], 3)},
+            # The nth key of a line, while a third of the lines are that long.
+            "key_ms_by_place": [round(statistics.median(p), 3) for p in places if 3 * len(p) >= len(keys_ms)],
+            "memory_mb_by_sentence": [round(statistics.median(m), 3) for m in zip(*memory, strict=True)],
+            "installed_mb": round(sum(f.stat().st_size for f in Path(system["app"]).expanduser().rglob("*") if f.is_file() and not f.is_symlink()) / 1e6, 1)}
 
 
 def main() -> None:
@@ -230,12 +255,12 @@ def main() -> None:
     p.add_argument("--form", choices=("TL", "HAN", "HL"), nargs="+")
     p.add_argument("--toned", action="store_true")
     p.add_argument("--by-word", action="store_true", help="confirm after every word instead of once per sentence")
-    p.add_argument("--resources", action="store_true", help="memory, CPU and time per key instead of what is written")
+    p.add_argument("--performance", action="store_true", help="time, memory and size instead of what is written")
     p.add_argument("--set", type=Path, default=ROOT / "sets/c2")
     p.add_argument("--out", type=Path, help="default: results/<name of the set>")
     a = p.parse_args()
-    if not a.form and not a.resources:
-        p.error("--form or --resources is needed")
+    if not a.form and not a.performance:
+        p.error("--form or --performance is needed")
     system = json.loads(a.system.read_text(encoding="utf-8"))
     if missing := set(a.form or ()) - set(system["forms"]):
         p.error(f"{system['name']} has no {', '.join(sorted(missing))} output")
@@ -243,11 +268,11 @@ def main() -> None:
     about = {"program_sha256": hashlib.sha256(engine.program.read_bytes()).hexdigest(), "os": f"macOS {platform.mac_ver()[0]}",
              "machine": platform.machine()} | engine.about
     home = (a.out or ROOT / "results" / a.set.name) / "engine" / a.system.stem
-    if a.resources:
-        path = home / "resources.json"
+    if a.performance:
+        path = home / "performance.json"
         if path.exists():
             raise macos.RunError(f"already there, never overwritten: {path}")
-        found = {"name": system["name"], "form": "HAN"} | resources(engine, system, run.sentences(a.set, "HAN"), "HAN") | run.set_version(a.set) | about
+        found = {"name": system["name"], "form": "HAN"} | performance(engine, system, run.sentences(a.set, "HAN"), "HAN") | run.set_version(a.set) | about
         home.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(json.dumps({k: v for k, v in found.items() if isinstance(v, float)}, indent=1))

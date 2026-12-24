@@ -1,100 +1,121 @@
-# 台語輸入法基準試驗設計
+# Design of the Taiwanese IME Benchmark
 
-> 狀態：現行題庫是 `c2`（真實文字，每種形式 60 句，§5.6），2026-12-24 執行；`c1`（生成的 60 句）的成績保留在 `results/c1/`。受測：TaigiKeyboard、教育部 TaiwaneseTaigi、信望愛 Taigi-Hakka IME。
-> 標「已查證」的段落，是讀過程式或算過資料才寫的；標「待驗證」的，要等 Phase 0 的試驗。
+> Status: the current set is `c2` (published text, 60 sentences per form, §5.6), run on 2026-12-24. The results of `c1` (60
+> generated sentences) stay in `results/c1/`. Tested: TaigiKeyboard, the Ministry of Education's TaiwaneseTaigi ("MOE"
+> below), and FHL's Taigi-Hakka IME ("FHL").
+> Sections marked "verified" were written after reading the code or computing the data; "to be verified" waits for the trials
+> of phase 0.
 
-## 1. 要回答的問題
+Sources that are named often: **kautian** is the MOE's dictionary of frequently used Taiwanese; **BONG Pò** is the magazine
+*Tâi-bûn Thong-sìn BONG Pò*, and **tsbp** its text in `taigi-corpus`; **Taigi TV** is the public broadcaster's Taiwanese channel.
 
-使用者照讀音打一句台語，中途不選字，輸入法送出的文字對不對？
+## 1. The question
 
-- **平台**：Windows、macOS、Linux，逐鍵輸入。能直接呼叫引擎的就呼叫引擎，否則測實際安裝的輸入法（§6.4）。
-- **資源**：記憶體、CPU 時間、每個鍵的等待時間（§7.5）。
-- **三種文字形式**，各自計分、各自排名，不加總：
+Someone types a Taiwanese sentence by its sound and picks no candidates on the way. Is the text that the input method writes
+right?
 
-| 代號 | 形式 | 例 |
+- **Platforms**: Windows, macOS, Linux, key by key. Where the engine can be called directly, it is; otherwise the installed
+  input method is tested (§6.4).
+- **Performance**: time per key, start, memory, CPU time, size (§7.5).
+- **Three ways of writing**, each scored and ranked by itself and never added up:
+
+| Code | Form | Example |
 |---|---|---|
-| `TL` | 全羅 | hong-thai beh lâi--ah |
-| `HAN` | 全漢 | 風颱欲來矣 |
-| `HL` | 漢羅濫（BONG報標準） | 風颱beh來--ah |
+| `TL` | Romanization (Tâi-lô) | hong-thai beh lâi--ah |
+| `HAN` | Hanji | 風颱欲來矣 |
+| `HL` | Han-Lo, the mix of both, as BONG Pò writes | 風颱beh來--ah |
 
-- **不測**：手機鍵盤、選字介面好不好用、學習後的表現。
+- **Not tested**: phone keyboards, how pleasant the candidate window is, how an input method does after it has learned.
 
-## 2. 參考了什麼
+## 2. What it builds on
 
-| 做法 | 來源 | 本設計 |
+| Practice | Source | Here |
 |---|---|---|
-| 同一支程式對每套輸入法送同樣的鍵，只讀文字框 | ime-benchmark-system `runner/ImeBench.cs` | 採用，擴為三平台（§6） |
-| 原始輸出、版本、設定、雜湊全部公開，分數由原始輸出重算 | 同上，README「Measuring」「Sharing results」 | 採用（§6.4） |
-| 盲測集先公布雜湊，跑完才公開內容 | 同上，`heldout/c1_commitments.txt` | 採用（§5.5） |
-| 錯誤輸出由看不到輸入法名稱的判定者分 A／B／C | 同上，`JUDGE.md` | 採用為次要指標（§7.3） |
-| 協定先登錄再執行，修訂要註明時點 | Project-Key `tools/fair-eval/PROTOCOL.md` | 採用（§8） |
-| 自動提議 → 兩位校對者各自更正 → 判定者裁決 | 同上 §3、`ANNOTATION.md` | 採用前兩步；分歧由撰寫題目的模型依教典裁決（§5.4） |
-| 整句正確率為主；Wilson 區間、配對 bootstrap、精確 McNemar、Holm 校正 | 同上 §5、`score.py` | 採用（§7） |
-| 分類等權平均；真實文字與生成文字分開報告 | 同上 §7.4 | 採用 |
-| 學習關閉、使用者資料移出 | 同上 §3a | 採用 |
-| 帶前文的次要條件 | 同上 §4 | `c1` 不做：前文也要寫也要校對，等有了資料再加 |
+| One program sends the same keys to every input method and reads only the text field | ime-benchmark-system `runner/ImeBench.cs` | Adopted, for three platforms (§6) |
+| Raw output, versions, settings and hashes are all public; scores are computed from the raw output | Same, README "Measuring", "Sharing results" | Adopted (§6.4) |
+| For a blind set, the hash is published first and the content after the run | Same, `heldout/c1_commitments.txt` | Adopted (§5.5) |
+| Judges who cannot see the input method's name grade wrong output A, B or C | Same, `JUDGE.md` | Adopted as a secondary measure (§7.3) |
+| The protocol is registered before the run, and changes state when they were made | Project-Key `tools/fair-eval/PROTOCOL.md` | Adopted (§8) |
+| Automatic proposal → two proofreaders correct it independently → an arbiter decides | Same, §3 and `ANNOTATION.md` | The first two steps; disagreements are settled from kautian by the model that wrote the sentences (§5.4) |
+| Whole-sentence accuracy first; Wilson intervals, paired bootstrap, exact McNemar, Holm correction | Same, §5 and `score.py` | Adopted (§7) |
+| Categories weigh the same; real and generated text are reported apart | Same, §7.4 | Adopted |
+| Learning off, the person's data moved away | Same, §3a | Adopted |
+| A secondary condition with text before the sentence | Same, §4 | Not in `c1`: that text would have to be written and proofread too; to be added once there is data |
 
-**刻意不採用**
+**Deliberately not adopted**
 
-- 以受測輸入法的詞庫提議讀音（Project-Key 的標註者 A 是 McBopomofo）：會偏向那一套。本設計只用教典。
+- Readings proposed by the dictionary of an input method under test (annotator A of Project-Key is McBopomofo): that favours
+  it. Only kautian is used here.
 
-## 3. 為什麼需要新語料（已查證）
+## 3. Why new sentences were needed (verified)
 
-- **既有的漢羅、對照語料都用過了。** tsbp、iCorpus、教典例句是 taigi-segmenter 的訓練或評測資料（其 `README.md` § Evaluation）。
-- **BONG報近期的公開文字太少。** 2025–2026 年網站上只有 23 篇，多為目錄，漢字約 7,500 個。
-- **辭典的華台對照能補上，但教典只涵蓋一部分。**
+- **The existing Han-Lo and parallel corpora are used up.** tsbp, iCorpus and kautian's examples are training or evaluation
+  data of taigi-segmenter (its `README.md`, § Evaluation).
+- **BONG Pò has little recent text in public.** Its site has 23 articles of 2025–2026, mostly tables of contents, with about
+  7,500 Hanji.
+- **The Mandarin–Taiwanese dictionaries fill the gap, but kautian covers only a part.**
 
-| 來源 | 內容 | 在本設計的用途 |
+| Source | Content | Use here |
 |---|---|---|
-| 教典 `kautian.ods`「詞彙比較」 | 12,271 列，但同一詞各腔重複，實際只有 982 個華語詞目 | 華→台選詞，權威 |
-| 教典「例句」 | 17,906 列，漢字、羅馬字、華語三欄對齊 | 給生成端看的寫法範例；**不可**當題目 |
-| 教典「異用字」 | 3,126 列 | 計分時折疊異體 |
-| 教典「又唸作」「語音差異」 | 1,777 列、407 列 | 合法的其他讀音、腔口 |
-| 台華線頂對照典、iTaigi | 91,331 筆、19,775 筆有華文欄 | 教典沒有的現代詞，只當**佐證** |
+| kautian (`kautian.ods`), sheet of words by place | 12,271 rows, but repeated for each accent: only 982 Mandarin entries | Choosing the Taiwanese word for a Mandarin one; authoritative |
+| kautian, examples | 17,906 rows of Hanji, romanization and Mandarin side by side | Models of style for the writer; **never** test items |
+| kautian, variant characters | 3,126 rows | Folding variants when scoring |
+| kautian, other readings and accents | 1,777 and 407 rows | Other correct readings, accents |
+| Tâi-Hôa online dictionary, iTaigi | 91,331 and 19,775 entries with Mandarin | Modern words that kautian lacks; only as **supporting evidence** |
 
-抽查 20 個日常華語詞（外送、健保卡、退貨、運費……），每一個都至少在後兩部辭典之一查得到。`c1` 的 501 個詞裡，教典收了 475 個，其他辭典 17 個，9 個都查不到。
+Of 20 everyday Mandarin words picked at random (food delivery, health card, returning goods, freight and so on), every one is in
+at least one of the last two dictionaries. Of the 501 words of `c1`, kautian has 475, the others 17, and 9 are in none.
 
-## 4. BONG報標準怎麼變成可計分的規則
+## 4. Turning BONG Pò's usage into rules that can be scored
 
-沒有找到BONG報公開的用字規範，所以「標準」由刊出的文章歸納。
+No published style guide of BONG Pò was found, so the standard is derived from the articles it printed.
 
-**歸納得到的（已查證，見 taigikeyboard `docs/reports/2026-12-07-hanlo-usage-tsbp.md`）**
+**What could be derived** (verified, see taigikeyboard `docs/reports/2026-12-07-hanlo-usage-tsbp.md`)
 
-- 文章宣告的用字以「教育部推薦漢字＋台羅」為主：兩種寫法合計 1,146 篇，用白話字的 245 篇。→ 漢字依教典，羅馬字以 TL 為準，POJ 先轉成 TL 再比。
-- 寫成羅馬字的主要是功能詞；最常見的 300 個詞占全部羅馬字詞次的 80%。
-- 有些詞兩種都常見，看意思決定：「愛」作「必須」時多寫 `ài`，作「喜愛」時寫「愛」。
+- Most articles declare "the MOE's recommended Hanji and Tâi-lô": 1,146 in its two wordings, against 245 with Pe̍h-ōe-jī (POJ).
+  → Hanji follow kautian; romanization is TL, and POJ is turned into TL before comparing.
+- What is written in romanization is mostly function words; the 300 commonest words make up 80% of all romanized ones.
+- Some words are common both ways and the meaning decides: 愛 is mostly `ài` for "must", and 愛 for "love".
 
-**規則**：每個詞依它在 tsbp 寫成羅馬字的比例分三類。
+**The rule**: each word falls into one of three classes, by how often tsbp romanizes it.
 
-| 類別 | 羅馬字比例 | 標準答案 |
+| Class | Romanized | Standard answer |
 |---|---|---|
-| 固定羅馬字 | ≥ 90% | 只收羅馬字：`tī` `beh` `kā` `hōo` `lóng` |
-| 固定漢字 | ≤ 10% | 只收漢字：來、好、有、是 |
-| 兩可 | 其間 | 兩種都收，並記錄作者較常用的寫法 |
+| Always romanized | ≥ 90% | Romanization only: `tī` `beh` `kā` `hōo` `lóng` |
+| Always Hanji | ≤ 10% | Hanji only: 來, 好, 有, 是 |
+| Either | Between | Both, and the authors' usual one is recorded |
 
-**門檻由作者自己的文章決定**（已查證，`corpus/script_table.py`，2026-12-24）。用 1,735 篇統計，再看另外 417 篇的作者有多少句完全符合規則：
+**The authors' own articles set the threshold** (verified, `corpus/script_table.py`, 2026-12-24). Counted on 1,735 articles, then
+checked on 417 others: how many of their sentences keep the rule throughout?
 
-| 門檻 | 兩可的詞占詞次 | 作者的句子完全符合 | 9–16 詞的句子 |
+| Threshold | Share of words that are "either" | Authors' sentences that keep the rule | Sentences of 9–16 words |
 |---|---|---|---|
-| 80／20 | 2.4% | 90.9% | 83.8% |
-| **90／10** | 16.1% | **96.5%** | 96.0% |
+| 80/20 | 2.4% | 90.9% | 83.8% |
+| **90/10** | 16.1% | **96.5%** | 96.0% |
 
-80／20 會把「的」「會」「著」「阮」這些作者本來就兩種都寫的詞判錯，所以採 90／10。只算每個詞都認得出來的句子，實際通過率會略低。
+80/20 would fail 的, 會, 著 and 阮, which authors do write both ways, so 90/10 it is. Only sentences in which every word could be
+identified count, so the true rate is a little lower.
 
-- `HL` 並列兩個分數：「詞對」（寫漢字或羅馬字都算）與「詞和寫法都對」（§7.2），並附上作者通過率。
-- 斷詞只用教典詞目，不用任何受測輸入法的詞庫：正反向最長匹配一致才計數。
-- 多音節詞的各種讀音合併計算；讀音會與別的詞相混時不計數。有歧義的高頻詞由人判斷，列在 `corpus/rules/frequent.txt`。
-- 少於 20 次的詞不看比例，預設漢字；教典沒有推薦漢字的詞用羅馬字；更正題目時可改。
-- 詞義會決定寫法的詞（如 `ài`／愛），由撰寫者依句意指定一種。
-- 外來語、人名：照句子原本的寫法，兩種都合理就標兩可。
+- `HL` has two scores side by side: "words right", in Hanji or romanization, and "words and script right" (§7.2), next to the
+  authors' own rate.
+- Word boundaries come from kautian's entries alone, never from the dictionary of an input method under test; a word counts only
+  where longest matching gives the same result from both ends.
+- The readings of a word of several syllables are counted together, and not at all where a reading could be another word. Common
+  words that are ambiguous were decided by a person, in `corpus/rules/frequent.txt`.
+- Words seen fewer than 20 times are Hanji by default, whatever their share; words for which kautian recommends no Hanji are
+  romanized. Corrections to the set can change this.
+- Where the meaning decides the script (`ài`/愛), the writer picks one to fit the sentence.
+- Loanwords and names stay as the sentence has them; where both ways are reasonable, they are "either".
 
-**已知限制**：taigi-segmenter 的轉換器和其他輸入法也可能學過 tsbp。標準本來就來自它，避不開，報告要寫明。
+**Known limit**: taigi-segmenter's converter, and other input methods, may have learned from tsbp. The standard comes from it, so
+this cannot be avoided, and reports have to say so.
 
-## 5. 語料：辭典輔助生成，兩位模型校對
+## 5. The sentences: written with dictionaries, proofread by two models
 
-### 5.1 一份對齊資料，產生三種形式
+### 5.1 One aligned source, three forms
 
-每句只維護一份逐詞對齊的資料；三種標準答案和所有按鍵都由程式產生，不會互相矛盾。
+Each sentence is kept once, aligned word by word. The three standard answers and all keys are generated from it, so they cannot
+contradict each other.
 
 ```json
 {"id": "c1-chat-0001", "register": "chat", "route": "zh", "zh": "颱風要來了",
@@ -105,268 +126,404 @@
   {"han": "矣",   "tl": "--ah",      "script": "lo",  "src": "kautian"}]}
 ```
 
-`script` 為 `han`、`lo` 或 `either`。`alts` 欄（選填）記錄同樣按鍵下其他合理的整句答案。`src` 記錄依據：`kautian`、`taihoa`、`itaigi`、`human`。
+`script` is `han`, `lo` or `either`. `alts`, optional, holds other sentences that make sense and have the same keys. `src` is the
+authority: `kautian`, `taihoa`, `itaigi`, `human`.
 
-### 5.2 題目從哪裡來
+### 5.2 Where the items come from
 
-| 路線 | 做法 | 防什麼問題 |
+| Route | How | What it guards against |
 |---|---|---|
-| `zh` 華台對照 | 取 Project-Key 第三批的華語原文，連同辭典查到的對應詞，改寫成台語 | 題材廣，分類可與 Project-Key 對照 |
-| `dict` 辭典種子 | 抽一個教典詞目與義項，直接用台語寫新句，再補華語翻譯 | 避免整份都是華語腔 |
-| `real` 真人文字 | 邀人新寫，或用測試集凍結日之後才刊出的文章 | 檢查生成的句子像不像真的 |
+| `zh`, from Mandarin | The Mandarin of Project-Key's third batch, with the equivalents that the dictionaries give, rewritten in Taiwanese | Narrow subjects; the categories compare with Project-Key's |
+| `dict`, from a dictionary | One entry and sense of kautian is drawn, a new sentence is written straight in Taiwanese, and Mandarin is added after | A set that is all Mandarin in Taiwanese dress |
+| `real`, by people | Newly written by invitation, or from articles published after the set was frozen | Generated sentences that are unlike real ones |
 
-- Project-Key 的華語原文是公開的，但台語版是新寫的，沒有輸入法看過。
-- 要求模型「說這件事」，不要「逐字翻譯」。
-- 教典例句只當寫法範例。
+- Project-Key's Mandarin is public, but the Taiwanese is new, and no input method has seen it.
+- The model was asked to "say this", not to "translate this word for word".
+- kautian's examples serve only as models of style.
 
-**分類與數量**
+**Categories and numbers**
 
-- 12 類：chat、forum、service、review、subtitle、prose、verse、education、travel、tech、news、health。Project-Key 其餘七類不收：legal、academic、finance、gazette、prompt、speech、wiki，因為較少有人用台語寫。
-- `c1` 每類 5 句，`zh` 3 句、`dict` 2 句，**共 60 句**（2026-12-24 定案）。
-- `real` 不在 `c1` 內；日後要做就獨立成一份，分數分開列。
-- 公開的開發集另寫，每類 20 句，供除錯，不可用 `c1` 除錯。
-- 每句 4–40 音節，只含一個子句，不含標點、數字與英文。
-- 每個詞都要有漢字寫法。教典有 189 個詞目含羅馬字（如 `mi-sín`），這種詞無法考全漢，`c1` 在生成時就排除並記錄數量。
+- 12 categories: chat, forum, service, review, subtitle, prose, verse, education, travel, tech, news, health. Project-Key's other
+  seven (legal, academic, finance, gazette, prompt, speech, wiki) are left out, because fewer people write them in Taiwanese.
+- `c1` has 5 sentences per category, 3 `zh` and 2 `dict`, **60 in all** (settled 2026-12-24).
+- `real` is not in `c1`; if it is made, it becomes a set of its own with scores of its own.
+- A public development set, 20 per category, is to be written separately for debugging; `c1` must not be used for that.
+- Every sentence has 4–40 syllables, one clause, and no punctuation, digits or English.
+- Every word needs a way to be written in Hanji. kautian has 189 entries with romanization in them (such as `mi-sín`), which
+  cannot be tested in Hanji; `c1` excluded them when it was written and recorded how many.
 
-60 句時，單一正確率的 95% 區間最寬約 ±12 個百分點。兩套輸入法若有 20% 的句子一對一錯，差距約 16 個百分點以上才測得出來（檢定力 80%）。每類只有 5 句，不單獨報告各類排名。擴充到 1,200 句時，兩個數字分別是 ±2.8 與 3.6。
+With 60 sentences, the 95% interval of one accuracy is at most about ±12 points. If two input methods disagree on 20% of the
+sentences, a difference of about 16 points or more can be detected (power 80%). With 5 sentences each, categories are not ranked
+by themselves. With 1,200 sentences the two numbers would be ±2.8 and 3.6.
 
-### 5.3 程式檢查
+### 5.3 Automatic checks
 
-不合格的句子退回重寫或標記，不會默默刪除。
+Sentences that fail go back or are flagged; none is dropped in silence.
 
-1. 每個 TL 音節合法，漢字數與音節數相符。
-2. 每個「漢字＋讀音」查教典。查不到的標記並附上其他辭典的結果。例：「會記得 ē-kì-tit」不是教典詞目，會標記。
-3. 抓華語殘留：`的`、`不`、`沒`、`他們`、`在` 等字，若不屬於教典收錄的台語詞就標記。
-4. 去重：轉成 TL 音節後，與 `taigi-corpus` 全部來源比對，連續 8 個音節相同即退件；不足 8 音節的句子比對整句。轉成音節才比得出漢字、漢羅、POJ 之間的重複。
+1. Every TL syllable is legal, and there are as many Hanji as syllables.
+2. Every pair of Hanji and reading is looked up in kautian. What is not there is flagged, with what the other dictionaries say.
+   Example: 會記得 `ē-kì-tit` is no entry of kautian, so it is flagged.
+3. Traces of Mandarin: 的, 不, 沒, 他們, 在 and the like are flagged unless they belong to a Taiwanese word in kautian.
+4. Duplicates: compared as TL syllables with every source in `taigi-corpus`; 8 syllables in a row that match mean rejection, and
+   shorter sentences are compared whole. Only as syllables can repeats across Hanji, Han-Lo and POJ be found.
 
-### 5.4 校對
+### 5.4 Proofreading
 
 ```
-模型撰寫 → 程式檢查 → 校對者 A ┐
-                     校對者 B ┴→ 依教典套用意見 → 凍結
+model writes → automatic checks → proofreader A ┐
+                                  proofreader B ┴→ remarks applied after kautian → frozen
 ```
 
-- **校對者 A、B**：兩個不同的 Claude 模型（Opus、Sonnet），各自在獨立工作階段檢查漢字、讀音、用詞與斷詞，看不到對方，也看不到任何輸入法的輸出。漢羅寫法由規則表決定。
-- 60 句中至少一位有意見的有 11 句，意見都查過教典後套用；兩人說法不同時採較貼近教典的一方。
-- 混入的 4 句刻意改錯，兩位都全部抓到；已移除。
-- **其他正解**：不打聲調又沒有前文時，同樣的按鍵可能有另一句也通順的話，記入 `alts`。
+- **Proofreaders A and B**: two different Claude models (Opus and Sonnet), each in a session of its own, check Hanji, readings,
+  choice of words and word boundaries. They see neither each other nor the output of any input method. The rule table decides the
+  script of Han-Lo.
+- At least one of them had a remark on 11 of the 60 sentences. Remarks were applied after a look in kautian; where the two
+  differed, the one closer to kautian was taken.
+- Four sentences with deliberate mistakes were mixed in. Both found all four, and they were removed.
+- **Other right answers**: without tones or context, the same keys can stand for another sentence that makes sense. Those are
+  recorded in `alts`.
 
-### 5.5 盲測與凍結
+### 5.5 Blind sets and freezing
 
-1. 協定、程式、計分規則先提交。
-2. 凍結測試集，只公布 SHA-256，內容放私有處。
-3. 受測版本、模型與詞庫都必須**早於 `c1` 開始生成的那一天**，當天記錄雜湊。只早於公開日不夠，因為維護者已看得到題目。
-4. 跑完後公開題目、輸出與校對紀錄；那一期從此只能當開發集，下一期（`c2`）另建。
+1. The protocol, the programs and the scoring rules are committed first.
+2. The set is frozen: only its SHA-256 is published, and the content is kept in private.
+3. The versions, models and dictionaries tested must all be **older than the day on which writing `c1` began**, when their hashes
+   were recorded. Older than the publication is not enough, because the maintainer has seen the items by then.
+4. After the run, the items, outputs and proofreading are published. From then on that set can only serve development, and the
+   next (`c2`) is made anew.
 
-測試集不得用於訓練、調校或選模型，包括 taigi-segmenter 與 TaigiKeyboard。
+A test set must not be used for training, tuning or choosing models, taigi-segmenter's and TaigiKeyboard's included.
 
-### 5.6 `c2`：刊出的原文就是標準答案
+### 5.6 `c2`: the published text is the standard answer
 
-維護者在看過 `c1` 的成績之後決定（2026-12-24）改用真實文字，每種形式各出自己的題目：
+After seeing the results of `c1`, the maintainer decided (2026-12-24) to use real text, with separate items for each form:
 
-| 形式 | 來源（`taigi-corpus`） | 抽樣範圍 |
+| Form | Source (`taigi-corpus`) | Drawn from |
 |---|---|---|
-| `HAN` | 公視台語台新聞 | 2026-07 以後的 1,539 篇 |
-| `HL` | 台文通訊BONG報 | 2015 年以後、有全文的 1,816 篇 |
-| `TL` | 楊允言台語文語料庫（2005）的白話字文章 | 2000 年以後、有合格子句的 417 篇 |
+| `HAN` | News of Taigi TV | 1,539 reports since July 2026 |
+| `HL` | BONG Pò | 1,816 articles with full text since 2015 |
+| `TL` | POJ articles of Iûnn Ún-giân's corpus of written Taiwanese (2005) | 417 articles since 2000 with a suitable clause |
 
-- **抽句**（`corpus/draw.py`）：固定亂數種子，每篇抽一個子句，5–20 音節，不含標點、數字、英文。每種形式抽 110 句，由上往下取到 60 句。
-- **跳過**：沒講完、人名或外國專名、讀音定不下來、只有擬聲、疑似誤植、每期重複的專欄名。跳過的每一句和理由都寫在 `sets/c2/source.txt`，在執行任何輸入法之前決定。`corpus/drawn.py` 會檢查抽出的句子不是用了就是寫了理由。
-- **`TL` 換過一次題目**：原本取自新北市900例句與國校台語課本，四套輸入法都跑完之後才查到，TaigiKeyboard 的詞頻正是由這兩份（和其他幾份）統計的，等於拿它學過的句子考它。那一組成績作廢，沒有公開。新的 `TL` 改用它沒統計過的來源，而且與它統計過的羅馬字文本連續 5 個音節相同的句子都不抽（`corpus/draw.py` 的 `COUNTED`、`OVERLAP`）。`HAN`、`HL` 的來源不在它的統計清單裡，題目沒有改；不過它決定漢羅濫哪些詞寫羅馬字時，用了 BONG報網站上的 LKK 用字表，這對它的 `HL` 有利。
-- **`TL` 的轉寫**：原文是白話字，由程式轉成台羅，斷詞與連字符照原文。
-- **原文的聲調為準**：原文印的聲調教典沒有收時（`siau-kik`、`m̄-kú`、`sīm-tsí`、漢羅的 `niâ`），輸出教典的聲調算錯，不打聲調時也一樣。放寬的話只有 `tl-14` 會改變：TaigiKeyboard 整句與逐詞各多 1 句，教育部逐詞多 1 句。同樣是跑完之後才發現，不改成績。
-- **與統計過的文本重疊**：5 個音節的檢查只用在 `TL`。用同一個標準看，`HAN` 有 9 句、`HL` 有 13 句含有它統計過的片段，多半是常用說法；TaigiKeyboard 在這些句子上沒有比較好（不打聲調、整句：`HAN` 4／9 對 21／51，`HL` 5／13 對 14／47）。它另外統計的 taigi-typing 文章不在抽樣時的檢查內，事後核對沒有重疊。
-- **標準答案是原文，一字不改**。讀音與斷詞由模型依教典標註，程式核對標註的詞接起來與原文完全相同；`TL` 的讀音就是原文，漢字由模型標註，只供對照。
-- **全漢可接受的寫法**：原文的字、教典同一詞目的推薦用字與異用字，以及公視台語台自己兩種都寫的 个／個、佇／咧（讀 `tī`）。
-- **漢羅濫可接受的寫法**：作者原本的寫法，加上 §4 的規則。一個詞裡混寫（`niáu鼠`）也算對，但只收作者自己的切法：作者寫 `看著`，輸出 `看--tio̍h` 就算錯詞。這比 §7.2 的「詞對」嚴格，是跑完之後審查時才發現的；放寬的話 TaigiKeyboard 四個條件各多 0–2 句；漢羅濫只有它一套，沒有比較會受影響，所以維持原樣，不改成績。
-- **校對**：Opus 與 Sonnet 各自檢查，看不到對方，也看不到任何輸入法的輸出。校對者退回 5 句，另有 2 句兩人都通過、由標註的模型換掉（一句沒講完，一句讀音不能定），都由名單的下一句遞補並重新校對。意見在 `sets/c2/proof-a.jsonl`、`proof-b.jsonl`。
-- **`c2` 不是盲測**：沒有先登錄協定。文字早已公開，受測的輸入法可能學過；BONG報（tsbp）尤其如此，它是 taigi-segmenter 的訓練資料（§3），對 TaigiKeyboard 的漢羅濫可能有利。
-- 三種形式的句子不同，所以形式之間的分數不可互比。
+- **Drawing** (`corpus/draw.py`): a fixed random seed, one clause per article, 5–20 syllables, no punctuation, digits or English.
+  110 sentences are drawn per form and used from the top until there are 60.
+- **Skipped**: unfinished sentences, personal and foreign names, readings that cannot be settled, mere onomatopoeia, apparent
+  misprints, column titles that recur in every issue. Every skipped sentence and its reason is in `sets/c2/source.txt`, decided
+  before any input method was run. `corpus/drawn.py` checks that each drawn sentence is either used or has a reason.
+- **`TL` was replaced once.** Its items first came from New Taipei City's 900 example sentences and from primary school textbooks.
+  Only after all four systems had run did it turn out that TaigiKeyboard's word counts were made from these two, among others:
+  it was being tested on sentences it had learned from. Those results were discarded and never published. The new `TL` uses a
+  source that it did not count, and no sentence that shares 5 syllables in a row with the romanized texts that it did (`COUNTED`
+  and `OVERLAP` in `corpus/draw.py`). The sources of `HAN` and `HL` are not among those it counted, so their items stayed; but it
+  used the LKK word list on BONG Pò's site to decide which words Han-Lo romanizes, which helps it in `HL`.
+- **Transcribing `TL`**: the text is in POJ and is turned into TL by a program; its word boundaries and hyphens are kept.
+- **The printed tones count.** Where the text prints a tone that kautian does not have (`siau-kik`, `m̄-kú`, `sīm-tsí`, `niâ` in
+  Han-Lo), kautian's tone in the output is wrong, even when no tones are typed. Accepting it would change only `tl-14`:
+  TaigiKeyboard would gain one sentence both whole and word by word, MOE one word by word. This too was found after the run, and
+  the results stand.
+- **Overlap with the counted texts**: the check of 5 syllables was made for `TL` only. By the same measure 9 sentences of `HAN`
+  and 13 of `HL` contain a passage that it counted, mostly set phrases. TaigiKeyboard does no better on them (no tones, whole
+  sentences: `HAN` 4/9 against 21/51, `HL` 5/13 against 14/47). The taigi-typing articles, which it also counted, were not part
+  of the check when drawing; a check afterwards found no overlap.
+- **The standard answer is the text, to the letter.** A model annotated readings and word boundaries after kautian, and a program
+  checks that the words add up to exactly the text. For `TL` the reading is the text; its Hanji come from a model and are only
+  shown beside it.
+- **Spellings accepted in Hanji**: the characters of the text, those that kautian recommends or lists as variants for the same
+  entry, and what Taigi TV itself writes both ways: 个/個, and 佇/咧 (read `tī`).
+- **Spellings accepted in Han-Lo**: the author's own, and the rule of §4. A mix within one word (`niáu鼠`) is right too, but only
+  with the author's own boundaries: where the author has 看著, the output 看--tio̍h is a wrong word. This is stricter than "words
+  right" in §7.2, which was noticed only in a review after the run. Accepting it would give TaigiKeyboard 0–2 more sentences in
+  each of its four conditions. As only TaigiKeyboard writes Han-Lo, no comparison is affected, so the results stand.
+- **Proofreading**: Opus and Sonnet checked independently, without seeing each other or any output. They rejected 5 sentences; the
+  annotating model replaced another 2 that both had passed (one unfinished, one with a reading that cannot be settled). Each was
+  replaced by the next on the list, which was proofread again. The remarks are in `sets/c2/proof-a.jsonl` and `proof-b.jsonl`.
+- **`c2` is not blind**: no protocol was registered first. The text has long been public, and the input methods may have learned
+  from it. That holds most of all for BONG Pò (tsbp), which is training data of taigi-segmenter (§3) and may help TaigiKeyboard in
+  Han-Lo.
+- The three forms have different sentences, so scores cannot be compared between forms.
 
-## 6. 執行
+## 6. Running
 
-### 6.1 三平台驅動程式（已查證：taigikeyboard 已有大部分）
+### 6.1 Drivers for three platforms (verified: taigikeyboard has most of them)
 
-| 平台 | 送鍵 | 文字框 | 現有程式（`taigikeyboard/e2e/drivers/`） |
+| Platform | Sending keys | Text field | Existing program (`taigikeyboard/e2e/drivers/`) |
 |---|---|---|---|
-| macOS | CGEvent | AppKit `NSTextView` | `macos/soak_host.swift`，已可依 id 切換輸入來源 |
-| Windows | `SendInput` | WPF `TextBox`（TSF） | `windows/soak.py`、`soak_host.ps1` |
-| Linux | uinput 虛擬鍵盤 | GTK 3 | `linux/uinput.py`、`host.py`、`soak.py`；GNOME＋IBus、KDE＋Fcitx5 |
+| macOS | CGEvent | AppKit `NSTextView` | `macos/soak_host.swift`, which can already switch input sources by id |
+| Windows | `SendInput` | WPF `TextBox` (TSF) | `windows/soak.py`, `soak_host.ps1` |
+| Linux | uinput virtual keyboard | GTK 3 | `linux/uinput.py`, `host.py`, `soak.py`; GNOME with IBus, KDE with Fcitx5 |
 
-要改的是：這些程式現在只服務 TaigiKeyboard，需抽出「列出、切換、清空、送鍵、讀回」五個動作，讓任何輸入法都能用。上層的執行與計分程式三平台共用。
+They serve only TaigiKeyboard now. Five actions have to be separated out so that any input method can use them: list, switch,
+clear, send keys, read back. The programs above that, for running and scoring, are shared by the three platforms.
 
-每個鍵送出前都確認文字框在最前面。執行期間那台電腦不能用。
+Before every key it is confirmed that the text field is in front. The computer cannot be used meanwhile.
 
-### 6.2 按鍵由讀音產生
+### 6.2 Keys follow from the reading
 
-- 正規讀音為 TL 加數字調，再由每套輸入法的設定檔轉成它的鍵：TL、POJ、Telex 或方音符號。一套輸入法支援多種時，用它的預設。
-- 音節之間不打空白，輕聲打 `--`。輸入法若一定要分隔才能打，記在設定檔的 `separators`，頁面與 `scores.md` 都註明；目前只有信望愛的全羅打聲調時用 `-`。
-- 第 1、4 調不打調號，與一般習慣相同。
+- The canonical reading is TL with tone digits; each input method's system file turns it into its own keys: TL, POJ, Telex or
+  Taiwanese phonetic symbols. Where there are several, its default is used.
+- Nothing is typed between syllables, and `--` before a neutral tone. If an input method cannot do without a separator, it goes
+  into `separators` in the system file, and `scores.md` says so. At present that is only FHL with toned romanization, with `-`.
+- Tones 1 and 4 are not typed, as people do.
 
-| 條件 | `TL` | `HAN` | `HL` |
+| Condition | `TL` | `HAN` | `HL` |
 |---|---|---|---|
-| 不打聲調 | **主要** | **主要** | **主要** |
-| 打聲調 | 對照 | 次要 | 次要 |
+| Without tones | **Main** | **Main** | **Main** |
+| With tones | Not counted | Secondary | Secondary |
 
-全羅若打了聲調，答案幾乎就在按鍵裡，只能檢查調號位置與連字符，所以不當主要條件。
+With tones, the keys of romanized text are nearly the answer. That tests only where tone marks and hyphens go, not conversion, and
+FHL even needs the hyphens typed. So the condition is not a valid measure, and the page leaves it out (decided by the maintainer on
+2026-12-24, after its results had been seen). The runs and their scores stay in `results/`.
 
-### 6.3 整句與逐詞分開
+### 6.3 Whole sentences and word by word are kept apart
 
-- **整句組**：打完整句才確認一次。
-- **逐詞組**（`--by-word`）：照標準答案的斷詞，一次打一個詞就確認，每詞取第一候選，文字框裡沒有前面的詞。輸入法在同一句裡仍可能記得前面確認過的詞。它等於先拿到正確斷詞，**不可與整句組比較**，所以每套輸入法都各跑一次，自成一張表。兩個羅馬字的詞之間由程式補一個空白，與人打字相同。
-- 逐詞組是 2026-12-24 看過整句組的成績之後才加的，因為信望愛的輸入法只會查詞。
+- **Whole sentences**: confirmed once, after the whole sentence is typed.
+- **Word by word** (`--by-word`): one word of the standard answer at a time, each confirmed with its first candidate, with none
+  of the earlier words in the text field. An input method may still remember what was confirmed earlier in the sentence. This
+  gives the right word boundaries away, so it **must not be compared with whole sentences**: every input method runs both, and
+  each has a table of its own. The program puts a space between two romanized words, as a person would.
+- Word by word was added on 2026-12-24, after the results of whole sentences had been seen, because FHL only looks words up.
 
-### 6.4 執行規則
+### 6.4 Rules for a run
 
-**兩種執行方法，成績表分開列**（2026-12-24 起）
+**Two ways to run, in separate tables** (since 2026-12-24)
 
-- **直接呼叫引擎**（`runner/engine.py`）：能從外部呼叫引擎的輸入法用這個，不需要原始碼。每句用新的行程和空白的資料夾。TaigiKeyboard 每句用新的行程和空白詞庫，依序當成 macOS、Windows、Linux 各打一次，三者有任何一句不同就不收成績。不碰安裝好的輸入法。教育部的則呼叫安裝好的 app 裡的 `TailoEngine.framework`，並禁止這個行程讀寫使用者自己的學習資料。信望愛的引擎在主程式裡，所以複製一份 app 到 `build/`、重新簽章，載入 `runner/engines/taigihakka` 後直接把按鍵交給它的輸入控制器；它的檔案寫在每句一個的空白家目錄，並禁止它寫入使用者的 `~/Library`、使用系統偏好服務和連網。
-- **實際打字**（`runner/run.py`）：只給沒有引擎可呼叫的輸入法用。以下關於視窗、學習與等待時間的規則都是這一種的。
-- 兩種方法的核對：先前從安裝版實際打字讀回的 5 句漢羅，引擎版的輸出、按鍵與確認次數全部相同（`tests/test_runner.py` 的 `Engine`）。全漢與全羅沒有做過實際打字的核對，教育部的三種設定也沒有。
+- **Calling the engine** (`runner/engine.py`), for every input method whose engine can be called from outside; no source code is
+  needed. Every sentence gets a new process and an empty folder. TaigiKeyboard types each sentence as macOS, as Windows and as
+  Linux, and the results are refused if any sentence differs. The installed input methods are not touched. For MOE, the
+  `TailoEngine.framework` inside the installed app is called, and the process may neither read nor write the person's own
+  learning data. FHL's engine is part of its main program, so the app is copied to `build/` and signed again;
+  `runner/engines/taigihakka` is loaded into it and hands keys straight to its input controller. Its files go to a home folder
+  that is empty for each sentence, and it may not write to the person's `~/Library`, use the system's preferences service or
+  connect to the network.
+- **Real typing** (`runner/run.py`), only for input methods whose engine cannot be called. The rules below about windows, learning
+  and waiting apply to this one.
+- How the two were compared: five Han-Lo sentences that had been read back from real typing in the installed version were
+  identical with the engine in output, keys and number of confirmations (`Engine` in `tests/test_runner.py`). No such comparison
+  was made for Hanji or romanization, nor for MOE's three settings.
 
-- 只改輸出形式，其餘用預設，全部寫進紀錄。不影響轉換的設定（如檢查更新的時間）可以改，也要記錄。
-- **學習**：能關就關。TaigiKeyboard 沒有開關，所以在空白的詞庫上執行，每一句之前先切離再切回，並清空它學到的全部紀錄。整次評測只在開始和結束時停止輸入法。macOS 把每次停止當成當機，整個登入期間累計；2026-12-24 停到第 10 次時，所有開著的 app 同時停用了它，所以執行程式開機後最多停 6 次，超過就要求重新開機。
-- 執行前把使用者的詞庫移到原資料夾旁邊、設定另存一份，結束後放回並核對。中斷後以 `--restore` 還原；中斷期間新增的資料改名保留，不刪除。
-- 打完整句後才按確認鍵，按到沒有組字為止，一律取第一候選；按了幾次記在 `presses`。
-- 文字連續 500 ms 不變才按確認鍵；之後連續 200 ms 不變才讀取，每十句抽一句等到 500 ms 核對；只要有一句不同，該輸入法就全部改用 500 ms 重跑。
-- 正式開始前先打兩句不在題庫裡的句子，沒有轉換就停止；看不到該形式應有的文字就警告，並記錄輸出。
-- 每次執行輸出 `out.tsv`、`meta.json`（系統、輸入法版本、設定、題庫雜湊）、`times.tsv`、`manifest.sha256`。
+- Only the output form is changed; everything else stays at its default, and all of it is recorded. Settings that do not affect
+  conversion, such as when to check for updates, may be changed and are recorded too.
+- **Learning** is switched off where possible. TaigiKeyboard has no switch for it, so it runs on an empty dictionary; before each
+  sentence the input source is switched away and back and all it has learned is erased. The input method is stopped only at the
+  beginning and the end of a run. macOS counts every stop as a crash for as long as the person is logged in: on 2026-12-24, at the
+  tenth, all open apps disabled it at once. So the runner stops it at most 6 times after a start of the computer, and then asks
+  for a restart.
+- Before a run the person's dictionary is moved beside its folder and the settings are copied; both are put back and checked at
+  the end. After an interruption, `--restore` puts them back; data added meanwhile is renamed and kept, not deleted.
+- The confirm key is pressed only after the whole sentence, until nothing composes any more, always with the first candidate.
+  `presses` records how often.
+- The confirm key waits until the text has not changed for 500 ms; the text is read after another 200 ms without change, and for
+  one sentence in ten after 500 ms as a check. If even one differs, everything of that input method is run again with 500 ms.
+- Two sentences that are not in the set are typed first. If nothing is converted, the run stops; if the expected script is
+  missing, there is a warning and the output is recorded.
+- Every run writes `out.tsv`, `meta.json` (system, version, settings, hash of the set), `times.tsv` and `manifest.sha256`.
 
-**兩個對照，用來分辨工具出錯還是輸入法出錯**
+**Two controls tell faults of the tools from faults of an input method**
 
-- 用一般英文鍵盤打同一份題目，讀回的字必須與按鍵完全相同。
-- TaigiKeyboard 在三平台共用同一個引擎，同版本、同設定的輸出必須一致，由 `runner/engine.py` 逐句檢查。
+- The same items typed with a plain English keyboard must read back exactly as the keys.
+- TaigiKeyboard shares one engine across the three platforms, so with the same version and settings the output must be the same.
+  `runner/engine.py` checks every sentence.
 
-平台之間不排名。每個平台各有一張表。
+Platforms are not ranked against each other; each has a table of its own.
 
-### 6.5 受測對象
+### 6.5 The input methods
 
-| 輸入法 | Win | mac | Linux | 形式 | 狀態 |
+| Input method | Win | mac | Linux | Forms | Status |
 |---|:-:|:-:|:-:|---|---|
-| TaigiKeyboard 台語齒盤 | ✓ | ✓ | ✓ | TL、HAN、HL | 漢羅濫需開啟設定 |
-| 寫台文（rime-phah-taibun） | ✓ | ✓ | ✓ | TL、HL | 其說明列出漢羅／全羅輸出與整句輸入；macOS 為 best-effort |
-| rime-hokkien | ✓ | ✓ | ✓ | 待驗證 | 其說明稱可用於全平台，beta |
-| 教育部臺灣台語輸入法（TaiwaneseTaigi） | ✓ | ✓ | ? | TL、HAN | 已測 1.7.0（簽章時間 2026-09-05）；整句輸入，沒有漢羅濫 |
-| 信望愛台語客語輸入法（Taigi-Hakka IME） | ? | ✓ | ? | TL、HAN | 已測 3.5.0（簽章時間 2021-11-29）；查詞式，主要看逐詞組 |
-| fcitx5-tamsui | | | ✓ | TL、HAN | 其說明為候選字式，多半屬逐詞組 |
-| Tâi-gí Telex | | ✓ | | TL | 需打聲調，只進「打聲調」條件 |
-| Khíín | ? | ? | | 待驗證 | 說明的安裝章節仍是 TODO，未必有可安裝版本 |
-| Pelican（taigi-segmenter） | | | | HAN、HL | 不是輸入法，列在引擎表 |
+| TaigiKeyboard | ✓ | ✓ | ✓ | TL, HAN, HL | Han-Lo has to be switched on |
+| rime-phah-taibun | ✓ | ✓ | ✓ | TL, HL | Its description lists Han-Lo and romanized output and whole sentences; macOS is best effort |
+| rime-hokkien | ✓ | ✓ | ✓ | To be verified | Its description says all platforms, beta |
+| MOE TaiwaneseTaigi | ✓ | ✓ | ? | TL, HAN | Tested 1.7.0 (signed 2026-09-05); whole sentences, no Han-Lo |
+| FHL Taigi-Hakka IME | ? | ✓ | ? | TL, HAN | Tested 3.5.0 (signed 2021-11-29); looks words up, so word by word is what matters |
+| fcitx5-tamsui | | | ✓ | TL, HAN | Candidates, by its description; probably word by word |
+| Tâi-gí Telex | | ✓ | | TL | Needs tones, so only in the condition with tones |
+| Khíín | ? | ? | | To be verified | The installation chapter is still a TODO; there may be nothing to install |
+| Pelican (taigi-segmenter) | | | | HAN, HL | Not an input method; in the table of engines |
 
-**教育部 TaiwaneseTaigi 的設定**（已查證，讀自 1.7.0 的程式檔）：自動補空白與「單詞模式」預設都是開。單詞模式把每個音節盡量當成單獨的詞，整句輸入因此吃虧，所以另跑一組「關閉單詞模式」，兩組並列；這是看過 5 句試跑句（不在 `c1` 內）之後、跑 `c1` 之前決定的。
+**MOE's settings** (verified in the program files of 1.7.0): automatic spaces and "word mode" are both on by default. Word mode
+takes each syllable as a word of its own where it can, which hurts whole sentences. So a second run has word mode off, and both
+are shown. This was decided after five trial sentences (not in `c1`) and before running `c1`.
 
-**信望愛 Taigi-Hakka IME 的設定與行為**（已查證，讀自 3.5.0 的詞庫並實際呼叫）
+**FHL's settings and behaviour** (verified in the dictionary of 3.5.0 and by calling it)
 
-- 它拿整串按鍵去查一個詞條，不斷句。整句剛好是詞條才會轉（`guabehkhi` → 我欲去），否則原樣留下字母，所以全漢與不打聲調的整句組幾乎都是 0。
-- 單音節詞沒打聲調時，只查得到第 1、4 調的字：`bo` 查不到「無」。多音節詞則要整個詞都不打聲調，打了調號會當場逐音節查詢。因此同一種打法無法兼顧兩者，全漢的逐詞組兩種聲調條件它都吃虧。
-- 全羅打聲調時，音節之間要打 `-` 它才會轉成調號。這個分隔是第一次跑完 `c1`、看到它的成績不合理之後才加的，`c1` 的這兩組已重跑。按鍵裡既有聲調又有連字符，幾乎就是答案，所以這一項的高分不代表轉換能力。
-- 全羅開啟「全羅馬字」，並改為羅馬字候選優先，否則仍會夾雜漢字。這是看過試跑句（不在 `c1` 內）之後、跑 `c1` 之前決定的。其餘用預設。它沒有漢羅濫輸出。設定沒有請作者確認過；歡迎指正。
+- It looks the whole string of keys up as one entry and finds no word boundaries. A sentence is converted only if it happens to be
+  an entry (`guabehkhi` → 我欲去); otherwise the letters stay as they are. That is why it scores nearly 0 on whole sentences in
+  Hanji and without tones.
+- A single syllable without a tone finds only characters of tones 1 and 4: `bo` does not find 無. Words of several syllables have
+  to be typed entirely without tones, because a tone digit makes it convert syllable by syllable on the spot. No single way of
+  typing suits both, so word by word in Hanji it is at a disadvantage in either condition.
+- In romanization with tones, it needs `-` between syllables to write tone marks. This separator was added after the first run of
+  `c1`, whose results for it made no sense; these two groups of `c1` were run again. With tones and hyphens the keys are nearly the
+  answer, so a high score there says nothing about conversion.
+- For romanization, "all romanized" is on and romanized candidates come first; otherwise Hanji are mixed in. Decided after trial
+  sentences (not in `c1`) and before running `c1`. Everything else is at its default. It has no Han-Lo output. Its authors were
+  not asked to confirm the settings; corrections are welcome.
 
-## 7. 計分
+## 7. Scoring
 
-### 7.1 比對前的整理
+### 7.1 Before comparing
 
-- 統一為 NFC；POJ 轉 TL；大小寫不計。
-- 漢字異體依教典「異用字」折疊，**只限同一詞目、同一讀音**；另加臺／台。
-- **其他讀音**：不打聲調時，`TL` 與 `HL` 的羅馬字，教典同一詞目的「又唸作」「俗唸作」若按鍵相同、只差聲調，都算對。粗略掃描約有 200 組，如「檔案」`tóng-àn`／`tòng-àn`。
-- `HL` 依 §4：兩可的詞收兩種寫法。
+- Everything becomes NFC, POJ becomes TL, and capitals do not count.
+- Variant characters are folded after kautian, **only within the same entry and reading**, and 臺/台 besides.
+- **Other readings**: without tones, romanization in `TL` and `HL` may be any reading that kautian lists for the same entry, if the
+  keys are the same and only the tones differ. A rough scan finds about 200 such groups, for example 檔案 `tóng-àn`/`tòng-àn`.
+- `HL` follows §4: words that are "either" are accepted in both scripts.
 
-**空白、連字符、輕聲**
+**Spaces, hyphens, neutral tones**
 
-| 情況 | 處理 | 例 |
+| Case | Treatment | Example |
 |---|---|---|
-| 漢字與羅馬字之間的空白或單一 `-` | 不計 | `風颱 beh 來` ＝ `風颱beh來` |
-| 羅馬字音節之間的空白或 `-` | 只看有沒有音節界線，用哪一種另計於「連寫」 | `hong thai` ＝ `hong-thai` |
-| 羅馬字音節之間完全沒有分隔 | 用聲調符號與合法音節表切；切法不只一種就算錯，並另列這種句數 | `tsian` ≠ `tsi-an` |
-| `TL` 的輕聲 `--` | 必須有 | `lâi ah` ≠ `lâi--ah` |
-| `HL`、`HAN` 的輕聲 `--` | 主要指標不計，嚴格正確率才計 | `來ah` ＝ `來--ah`；`來--矣` ＝ `來矣` |
+| A space or single `-` between Hanji and romanization | Ignored | `風颱 beh 來` = `風颱beh來` |
+| A space or `-` between romanized syllables | Only whether there is a boundary; which of the two is counted under "hyphenation" | `hong thai` = `hong-thai` |
+| Nothing between romanized syllables | Split by tone marks and the table of legal syllables; wrong if there is more than one way, and such sentences are counted | `tsian` ≠ `tsi-an` |
+| The `--` of a neutral tone in `TL` | Required | `lâi ah` ≠ `lâi--ah` |
+| The `--` of a neutral tone in `HL` and `HAN` | Ignored in the main measure, required in the strict one | `來ah` = `來--ah`; `來--矣` = `來矣` |
 
-### 7.2 主要指標：整句正確率
+### 7.2 Main measure: whole sentences right
 
-一句全對才算對。`c1` 另列 12 類的平均，`c2` 另列各來源的平均。每種形式都並列兩欄：
+A sentence is right only if all of it is. `c1` also has the mean over its 12 categories, `c2` over its sources. Every form has two
+columns:
 
-- **標準**：符合標準答案（含上面的折疊）。排名用這一欄。
-- **標準＋其他正解**：再加上凍結前記錄的 `alts`，以及 §7.3 盲評為 A、B 的輸出。
+- **Standard**: matches the standard answer, folded as above. This is what ranks.
+- **Standard and other right answers**: also the `alts` recorded before freezing, and output graded A or B in §7.3.
 
-| 形式 | 「對」的意思 |
+| Form | What "right" means |
 |---|---|
-| `TL` | 每個音節的字母、聲調與輕聲都對 |
-| `HAN` | 折疊異體後每個漢字都對 |
-| `HL` 詞對 | 每個詞都對，寫漢字或羅馬字都算 |
-| `HL` 詞和寫法都對 | 同上，而且寫法屬於 §4 可接受的那種；旁邊附作者自己的通過率 |
+| `TL` | Letters, tone and neutral tone of every syllable |
+| `HAN` | Every Hanji, after folding variants |
+| `HL`, words right | Every word, in Hanji or romanization |
+| `HL`, words and script right | The same, in a script that §4 accepts; shown beside the authors' own rate |
 
-### 7.3 次要指標
+### 7.3 Secondary measures
 
-- **嚴格正確率**：不折疊；`HL` 只收作者較常用的寫法。
-- **錯誤率**：`HAN` 以漢字計，`TL` 以音節計（字母錯、聲調或輕聲錯分開列），`HL` 以「一個漢字或一個羅馬字音節」為單位。
-- **`HL` 錯誤拆解**：選錯詞、選對詞但寫法錯。兩者的改進方向不同，一定要分開。
-- **`TL` 連寫**：連字符與空白的位置是否正確。
-- **盲評**：判定者只看標準答案與輸出，把每一筆錯誤標為 A（同詞異寫）、B（別的詞但通順）、C（錯）。先抽 200 筆由人標註；語言模型與人的 Cohen's κ 達 0.8 才由它標其餘的，否則全部由人標。`HL` 的寫法錯不能靠盲評改判。
-- 分組：分類、句長、路線、是否含教典未收的詞。
+- **Strict accuracy**: nothing is folded; `HL` accepts only the authors' usual script.
+- **Error rate**: in Hanji for `HAN`; in syllables for `TL`, with wrong letters apart from wrong tones; for `HL`, one Hanji or one
+  romanized syllable is a unit. The page shows it as character accuracy, 100% minus this rate.
+- **Errors in `HL`**: the wrong word, or the right word in the wrong script. They call for different improvements, so they are
+  always separated.
+- **Hyphenation in `TL`**: whether hyphens and spaces are in the right places.
+- **Blind grading**: judges see only the standard answer and the output, and grade every error A (the same words written
+  otherwise), B (other words that make sense) or C (wrong). People grade 200 first; a language model may do the rest only if its
+  Cohen's κ with them reaches 0.8. A wrong script in `HL` cannot be overruled this way.
+- Groups: category, length, route, and whether there are words that kautian lacks.
 
-### 7.4 統計
+### 7.4 Statistics
 
-- 單一比例用 Wilson 95% 區間；差值用配對 bootstrap 10,000 次，固定種子。
-- 兩兩比較用精確 McNemar，在同一平台、同一形式、同一聲調條件、同一確認方式內做 Holm 校正；受測對象增加時，校正的對數也增加（四套是 6 對），先前顯著的差異可能變成不顯著；p ≥ 0.05 寫「無顯著差異」。
+- Single proportions have Wilson 95% intervals; differences have a paired bootstrap of 10,000 rounds with a fixed seed.
+- Pairs are compared with the exact McNemar test, with Holm's correction within the same platform, form, tones and way of
+  confirming. More input methods mean more pairs to correct for (four make 6), so a difference that was significant may cease to
+  be. With p ≥ 0.05 the report says "no significant difference".
 
-### 7.5 資源
+### 7.5 Performance
 
-`runner/engine.py --resources`：一個行程以全漢、不打聲調連續打完整份題庫，不清空學到的東西；一次只跑一套，重複 5 次取中位數。
+`runner/engine.py --performance`: one process types the whole set in Hanji without tones, and keeps what it learns. One input
+method runs at a time, 3 times over. The results are in `performance.json`. The older `resources.json` (5 times, fewer measures)
+stays as a record, and the page no longer uses it.
 
-- **記憶體**：macOS 的 physical footprint，與「活動監視器」的「記憶體」同一種算法。直接從檔案對映的詞庫不算在內。
-- **CPU 時間**：打字期間行程用掉的使用者加系統時間，除以鍵數。
-- **等待時間**：從送出一個鍵到拿到組字文字為止。
-- **信望愛的不同之處**：整句打不會觸發查詢，所以改為逐詞打，並把確認鍵算進去；它的引擎和候選字視窗分不開，數字包含排版候選字視窗（不顯示）。其他字母鍵只是把字母加進去，所以等待時間的中位數接近 0。
-- **限制**：其他輸入法只算引擎，不含候選字視窗與系統的輸入法框架，所以數字比安裝好的輸入法小。不同電腦的數字不可互比。
+- **Time per key**: from sending a key until the composed text is there. All keys of the 3 rounds together give the median, the
+  95th and 99th percentiles and the slowest key.
+- **Length of the sentence**: the median time of the nth key, for as long as a third of the sentences go on. FHL does not convert
+  whole sentences and is left out.
+- **Start**: from starting the process until the first word is converted; the median of 15 starts, after one that fills the disk
+  cache. All start through `sandbox-exec`. FHL's engine cannot be separated, so its whole app starts, while the others are engines
+  only; its number is too high for that reason.
+- **Memory**: macOS's physical footprint, which is what Activity Monitor calls Memory, taken after every sentence. Dictionaries
+  mapped straight from a file are not in it.
+- **CPU time**: the process's user and system time while typing, divided by the number of keys.
+- **Installed size**: all files inside the installed app. TaigiKeyboard's contains four fonts of about 41 MB.
+  Recorded, but not on the page, because it says nothing about typing (decided by the maintainer on 2026-12-24).
+- **What is different for FHL**: a whole sentence would not make it look anything up, so it types word by word and the confirm key
+  is counted. Its engine and candidate window cannot be separated, so its numbers include laying the window out, though not
+  showing it. Its other keys only append a letter, which is why its median time is close to 0.
+- **Limits**: for the others only the engine is measured, without the candidate window and the system's input method framework,
+  so the numbers are below those of the installed input methods. Numbers of different computers cannot be compared.
 
-## 8. 公正性
+### 7.6 Candidates and dictionaries (`w1`)
 
-TaigiKeyboard 與本基準試驗是同一位維護者，所以：
+`runner/words.py` asks the same engines for single words: is the word among the candidates, and in which place? Only the Hanji
+counts, and 臺 is 台. Every word is asked for once without tones and once with them. Nothing is confirmed, so nothing is learned.
+The settings are those of the Hanji items.
 
-- 協定先登錄再執行，任何修訂寫明時點與當時已看過哪些結果。
-- `c1` 的標準答案只依教典與 tsbp 統計，`c2` 是刊出的原文、可接受的寫法依教典；都不用 TaigiKeyboard 的 `dictionary.csv`。
-- 校對期間不對這些句子執行任何輸入法，也不因「太難」或「太簡單」刪句。
-- TaigiKeyboard 測最新的 `main`，不用公開發行版（維護者 2026-12-24 決定，在看到任何結果之前）。其他輸入法測公開發行版，所以報告的名稱要寫明 `main` 與 commit。
-- 教育部的設定由本專案選定，沒有請作者確認過；歡迎指正。
-- 以發行設定從乾淨的副本建置。commit 記在 `systems/taigikeyboard.json`，每次執行寫進 `meta.json`。
-- 其他作者可以指出設定錯誤並要求重跑；標準答案有錯就公開更正，所有系統一起重算。
+| Chart | Content |
+|---|---|
+| Candidate accuracy | The 635 words of all 180 sentences of `c2`: how many are among the first 1, 5 and 10 candidates (top-K accuracy), with Wilson 95% intervals |
+| Dictionary size | Different pairs of word and reading in the dictionary that each input method ships, by the number of syllables. TaigiKeyboard's has every source on; by default 71,749 of them are, and all other charts use the default. MOE's is read from `tailo.tab`, whose header states 57,127 entries, of which 57,124 were read. FHL's is the Taiwanese `Talmage.db` only, without the Hakka `Hakka.db` |
 
-## 9. 放在哪裡
+The measures are customary for input methods. Top-1, 5 and 10 accuracy are in table 3 of [Open Vocabulary Learning for Neural
+Chinese Pinyin IME](https://arxiv.org/pdf/1811.04352), but there per run of Hanji and here per word. Whole-sentence accuracy and
+character error rate are those of [AJIMEE-Bench](https://github.com/azooKey/AJIMEE-Bench) (Acc@1, CER).
 
-獨立 repo `taigikeyboard/benchmark`，不放進受測的 repo。
+[KySS](https://aclanthology.org/I13-1170/), a score of the keys spent on choosing, is not used. It assumes that every character
+can be chosen in the end. FHL cannot convert a sentence part by part, and in a trial the others could not reach a few characters
+either, so scoring them would have needed rules of our own.
 
-**公開頁面**：`https://taigikeyboard.tw/benchmark/`（2026-12-24 定案），與 Pelican 一樣由 GitHub Pages 的 workflow 發布。
+When reading them:
 
-- `page/build.py` 由 `results/` 產生靜態頁面，沒有 JavaScript。`.github/workflows/pages.yml` 發布前會核對題庫雜湊，並由原始輸出重算成績，不同就不發布。
-- 頁面與題庫在 `c1` 第一次正式執行之後一起公開（2026-12-24）。從此 `c1` 只能當開發集（§5.5）；`c2` 是真實文字，不是盲測（§5.6）；之後的盲測要另建。
-- 頁面是台語的單頁圖表，用 Bloomberg 恆河衛星資料報導的深色風格：炭灰底、置中的白色粗體大標、細線，紅對青為主色，另兩套用紫與黃；提示框同樣是深色。不放說明文字，滑鼠或鍵盤移到圖上才顯示數字（維護者 2026-12-24 決定）。最下方的「試驗資料」預設收起，展開後列出全部句子與每套輸入法的輸出，相同的輸出歸在一起，做法參考 ime-benchmark-system 的 Outputs sentence by sentence。同一位維護者、題目來源等聲明寫在 README 與本文件（§8、§5.4），頁尾連到這裡。
+- More entries do not mean more use: FHL's dictionary is twice MOE's, yet it lacks everyday words more often.
+- Without tones, FHL does not list single syllables that have a tone mark (`lang` does not give 人, `lang5` does); with tones, it
+  gives one result and no candidates.
+
+## 8. Fairness
+
+TaigiKeyboard and this benchmark have the same maintainer. Therefore:
+
+- The protocol is registered before a run, and any change states when it was made and which results had been seen by then.
+- The standard answers of `c1` rest only on kautian and the counts from tsbp; those of `c2` are the published text, with spellings
+  accepted after kautian. Neither uses TaigiKeyboard's `dictionary.csv`.
+- No input method is run on the sentences while they are proofread, and none is removed for being too hard or too easy.
+- TaigiKeyboard is tested at the latest `main`, not a public release (decided by the maintainer on 2026-12-24, before any result
+  was seen). The others are tested as released, so reports have to name `main` and the commit.
+- MOE's settings were chosen by this project, without confirmation from its authors; corrections are welcome.
+- Builds are release builds from a clean checkout. The commit is in `systems/taigikeyboard.json` and in the `meta.json` of every
+  run.
+- Other authors can point out wrong settings and ask for another run. A mistake in a standard answer is corrected in public, and
+  all systems are scored again.
+
+## 9. Where things are
+
+A repository of its own, `taigikeyboard/benchmark`, not inside one that is tested. The repository is in English; the Taiwanese in
+it is data: the sets, examples, and the text of the page.
+
+**The public page**: `https://taigikeyboard.tw/benchmark/` (settled 2026-12-24), published by a GitHub Pages workflow like
+Pelican's.
+
+- `page/build.py` makes a static page from `results/`, without JavaScript. Before publishing, `.github/workflows/pages.yml` checks
+  the hashes of the sets and computes the scores again from the raw output; if they differ, nothing is published.
+- The page and the sets became public together after the first real run of `c1` (2026-12-24). Since then `c1` can only serve
+  development (§5.5). `c2` is real text and not blind (§5.6); a later blind set has to be made anew.
+- The page is a single one of charts, in Taiwanese, in the dark style of Bloomberg's story on satellite data of the Ganges: a
+  charcoal ground, a large bold white title in the middle, hairlines, red against teal, with violet and yellow for the other two,
+  and dark tooltips. It has no explanations; numbers appear when the pointer or the keyboard is on a chart (decided by the
+  maintainer on 2026-12-24). The test data at the bottom starts folded. It lists every sentence with what each input method wrote,
+  the same outputs together, after ime-benchmark-system's "Outputs sentence by sentence". That the maintainer is the same, and
+  where the items come from, is stated in the README and here (§8, §5.4).
 
 ```
-PROTOCOL.md  ANNOTATION.md  MANIFEST
-corpus/      規則表、程式檢查、三種形式
-sets/        c1  c2
-runner/      core  macos  windows  linux
-systems/     每套輸入法一個設定檔：來源 id、Rime 方案與部署步驟、鍵位、確認鍵、輸出形式、隔離方法
-score/       normalize  score  judge  report
-results/     c1  c2
+ANNOTATION.md  the proofreading guide
+corpus/        rule table, automatic checks, the three forms
+sets/          c1  c2  w1  tryout
+runner/        engine  words  run  and what they share
+systems/       a file per input method: source id, engine, keys, confirm key, output forms, settings
+score/         scoring and the report
+results/       c1  c2  w1
+page/          the public page
 ```
 
-程式用 Python 標準函式庫，主機視窗沿用 Swift、PowerShell、GTK。驅動程式從 taigikeyboard 複製一份後各自維護：那邊的用途是找 bug，這邊必須凍結。
+The programs use Python's standard library. The windows are in Swift, PowerShell and GTK. The drivers were copied from
+taigikeyboard and are maintained apart: there they look for bugs, here they have to stay frozen.
 
-## 10. 階段
+## 10. Phases
 
-每階段一個 PR，前一階段的出口條件通過才往下。
-
-| # | 內容 | 出口條件 |
+| # | Content | Done when |
 |---|---|---|
-| 0 | 試驗：每套輸入法在各平台手動確認可安裝、可切換、可關學習、整句或逐詞 | §6.5 沒有「待驗證」 |
-| 1 ✓ | 漢羅規則表；`c1` 60 句 | 教典支持的詞占 95%（475／501）；§4 門檻以保留的 tsbp 文章定案 |
-| 2 ✓ | 計分程式 | 手工造的對錯範例全部判對，含 §7.1 每一列 |
-| 3 | macOS 執行程式＋開發集 240 句 | 英文鍵盤對照 100% 讀回；同一輸入法重跑結果相同 |
-| 4 | Windows、Linux 執行程式 | 同上；TaigiKeyboard 三平台差異都有解釋 |
-| 5 | `PROTOCOL.md` 登錄，凍結 `c1`、公布雜湊 | 雜湊已公布 |
-| 6 | 正式執行、計分、報告、公開 | 由原始輸出可重算每個數字 |
+| 0 | Trial: every input method on every platform by hand: can it be installed, switched to, stopped from learning; whole sentences or words? | §6.5 has no "to be verified" |
+| 1 ✓ | Han-Lo rule table; the 60 sentences of `c1` | 95% of the words are in kautian (475/501); the thresholds of §4 are settled on held-out articles of tsbp |
+| 2 ✓ | Scoring | All handmade right and wrong examples are judged correctly, every row of §7.1 included |
+| 3 | The macOS runner and a development set of 240 sentences | The English keyboard reads back 100%; the same input method gives the same results twice |
+| 4 | The Windows and Linux runners | The same, and every difference of TaigiKeyboard between platforms is explained |
+| 5 | Register `PROTOCOL.md`, freeze `c1`, publish its hash | The hash is public |
+| 6 | The real run, scores, report, publication | Every number can be computed from the raw output |
 
-## 11. 待決定
+## 11. To be decided
 
-1. **讀音腔口？** 建議 `c1` 只用教典的主要讀音。教典同時列出的又音（如「關」`kuainn`／`kuinn`）留給日後的腔口測試。
+1. **Accents?** Suggestion: `c1` uses only kautian's main reading. The other readings it lists, such as `kuainn`/`kuinn` for 關,
+   are left for a later test of accents.

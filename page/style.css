@@ -26,6 +26,8 @@ h1 span { display: inline-block; }
 h2 { font-size: 1.875rem; font-weight: 700; margin: 0; color: var(--accent); }
 h3 { font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem; }
 h3 small { display: block; font-size: 1rem; font-weight: 400; }
+h3 small[lang] { display: inline-block; margin-left: 0.25rem; }
+h2 small { font-size: 1.25rem; font-weight: 400; margin-left: 0.25rem; }
 small { font-size: inherit; color: var(--soft); }
 main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; }
 .wide { grid-column: 1 / -1; }
@@ -36,7 +38,7 @@ figcaption p { margin: 0; font-size: 1rem; color: var(--soft); }
 .key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.125rem 1.25rem; margin: 0.625rem 0 1.25rem; padding: 0; font-size: 0.8125rem; }
 .key li::before { content: ""; display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--own); margin-right: 0.375rem; }
 
-.axis, .group { display: grid; grid-template-columns: 5rem 1fr; }
+.axis, .group { display: grid; grid-template-columns: 5.75rem 1fr; }
 .axis div { position: relative; height: 1.5rem; font-size: 0.75rem; color: var(--soft); font-variant-numeric: tabular-nums; }
 .axis i { position: absolute; font-style: normal; transform: translateX(-50%); }
 .group { position: relative; align-items: center; }
@@ -48,37 +50,55 @@ figcaption p { margin: 0; font-size: 1rem; color: var(--soft); }
 .plot > div + div { margin-top: 2px; }
 .bar { position: absolute; inset: 0 auto 0 0; min-width: 2px; background: var(--own); }
 .interval { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--text); box-shadow: 0 1px var(--ground), 0 -1px var(--ground); }
-.four .axis, .four .group { grid-template-columns: 0 1fr; }
-.four .plot > div { height: 2rem; }
-/* Its lines start from the middle, where neither side has won. */
-.two { height: 3.25rem; padding: 0; border: 0;
-  background: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px calc(2 * var(--step))) 100% 0 / 50% 100% no-repeat,
-    repeating-linear-gradient(to left, var(--grid) 0 1px, transparent 1px calc(2 * var(--step))) 0 0 / 50% 100% no-repeat; }
-.two::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--text); }
-.two .bar { inset-block: 0.75rem; min-width: 0; }
-.two .left { left: auto; right: 50%; }
-.two .right { left: 50%; }
+.uses .axis, .uses .group { grid-template-columns: 0 1fr; }
+.uses .plot > div { height: 2rem; }
+.curves { position: relative; display: grid; grid-template-columns: 5.75rem 1fr; padding-top: 0.5rem; }
+.curves > p { grid-column: 2; margin: 0; font-size: 0.75rem; color: var(--soft); text-align: right; }
+.side, .foot { position: relative; font-size: 0.75rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.side i, .foot i { position: absolute; font-style: normal; }
+.side i { right: 0.5rem; transform: translateY(-50%); }
+.foot { grid-column: 2; height: 1.5rem; padding-top: 0.25rem; }
+.foot i { transform: translateX(-50%); }
+.field { height: 20rem; border-left: 1px solid var(--soft); border-bottom: 1px solid var(--soft);
+  background: repeating-linear-gradient(to right, transparent 0 calc(var(--across) - 1px), var(--grid) calc(var(--across) - 1px) var(--across)),
+    repeating-linear-gradient(to top, transparent 0 calc(var(--up) - 1px), var(--grid) calc(var(--up) - 1px) var(--up)); }
+.field svg { height: 100%; overflow: visible; }
+polyline { fill: none; stroke: var(--own); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.part + .uses { margin-top: 2.5rem; }
 
 .parts { display: grid; gap: 2rem 2.5rem; }
 .halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .part { position: relative; }
-.four .part { display: flex; flex-direction: column; justify-content: flex-end; }
+.uses .part { display: flex; flex-direction: column; justify-content: flex-end; }
 svg { display: block; width: 100%; }
 .icons { display: none; }
-svg text { fill: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
-svg .tick { fill: var(--soft); font-size: 11px; }
-svg path { stroke: var(--grid); fill: none; }
-svg .base { stroke: var(--soft); }
-svg .line { stroke: var(--own); stroke-width: 2.5; }
-svg circle { fill: var(--own); stroke: var(--ground); stroke-width: 2; }
 
 .matrix .line { display: grid; grid-template-columns: 2.5rem 1fr; align-items: center; margin-bottom: 1rem; }
 .matrix b { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .dots { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 0.25rem; }
 .dots i { aspect-ratio: 1; border-radius: 50%; background: var(--empty); }
 .dots .on { background: var(--own); }
+
+.axis.bare { grid-template-columns: 1fr; }
+.bare i { white-space: nowrap; }
+.bare i:first-child { transform: none; }
+.bare i:last-child { transform: translateX(-100%); }
+.stack { position: relative; margin-bottom: 1.125rem; }
+.stack p { display: flex; justify-content: space-between; margin: 0 0 0.25rem; font-size: 0.875rem; }
+.stack b { font-variant-numeric: tabular-nums; }
+.stack:hover p, .stack:focus-visible p { text-decoration: underline; text-underline-offset: 0.25em; }
+.cuts { display: flex; height: 2.25rem; background: repeating-linear-gradient(to right, transparent 0 calc(var(--step) - 1px), var(--grid) calc(var(--step) - 1px) var(--step)); }
+.cuts i { display: grid; place-items: center; box-sizing: border-box; border-right: 2px solid var(--ground); font-size: 0.8125rem; font-style: normal; font-weight: 600; white-space: nowrap; background: var(--tint); }
+.cuts i:last-child { border-right: 0; }
+.tints { --own: #fff; }
+.tints li::before { border-radius: 0; background: var(--tint); }
+.cut0 { --tint: var(--own); color: var(--ground); }
+.cut1 { --tint: color-mix(in srgb, var(--own) 72%, var(--ground)); color: var(--ground); }
+:is(.taigikeyboard, .taiwanesetaigi) .cut1 { color: var(--text); }
+.cut2 { --tint: color-mix(in srgb, var(--own) 46%, var(--ground)); color: var(--text); }
+.cut3 { --tint: color-mix(in srgb, var(--own) 28%, var(--ground)); color: var(--text); }
+.tints li { color: var(--text); }
 
 summary { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -97,9 +117,11 @@ fieldset { display: flex; border: 1px solid #444; margin: 0; padding: 0; }
 .controls label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
 .set ol { list-style: none; margin: 0; padding: 0; }
 .set:not(:has([value="HAN"]:checked)) .HAN, .set:not(:has([value="HL"]:checked)) .HL, .set:not(:has([value="TL"]:checked)) .TL,
-.set:not(:has([value="plain"]:checked)) .plain, .set:not(:has([value="toned"]:checked)) .toned,
+.set:not(:has([value="plain"]:checked)) .plain:not(.TL), .set:not(:has([value="toned"]:checked)) .toned,
 .set:not(:has([value="whole"]:checked)) .whole, .set:not(:has([value="word"]:checked)) .word,
 .set:has([value="differ"]:checked) .sentence:not(.differ), .set:has([value="wrong"]:checked) .sentence:not(.wrong) { display: none; }
+/* Romanization is only typed without tones, so there is nothing to choose. */
+.controls:has([value="TL"]:checked) fieldset:has([name="keys"]) { display: none; }
 /* Only one input method writes it, so there are no differences to list. */
 .set:has([value="differ"]:checked) .HL::before { content: "干焦台語齒盤有漢羅濫，無通比。"; color: var(--soft); font-size: 0.875rem; }
 /* Arial, on Windows, sets the mark of the eighth tone badly. */
@@ -123,8 +145,8 @@ symbol path { fill: none; stroke: var(--mark); stroke-width: 2.25; stroke-lineca
 .group:hover .name, .group:focus-visible .name { text-decoration: underline; text-underline-offset: 0.25em; }
 .tip { position: absolute; z-index: 2; top: 100%; right: 0; width: max-content; visibility: hidden; pointer-events: none;
   background: var(--raised); color: var(--text); border: 1px solid #767676; box-shadow: 0 0.5rem 1.5rem #000a; padding: 0.625rem 0.875rem; }
-.parts.three .tip, .four .tip { top: auto; bottom: 100%; }
-.three .part:first-child .tip, .four .part:nth-child(-n+2) .tip { left: 0; right: auto; }
+.parts.three .tip { top: auto; bottom: 100%; }
+.three .part:first-child .tip { left: 0; right: auto; }
 [tabindex]:hover > .tip, [tabindex]:focus > .tip { visibility: visible; }
 .tip table { border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .tip caption { text-align: left; font-weight: 600; color: var(--accent); padding-bottom: 0.375rem; }
@@ -137,11 +159,10 @@ symbol path { fill: none; stroke: var(--mark); stroke-width: 2.25; stroke-lineca
 footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 2.5rem 0 0; padding: 0; font-size: 0.75rem; color: var(--soft); }
 a { color: inherit; text-underline-offset: 0.2em; }
 
-@media (max-width: 60rem) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 48rem) {
-  main, .halves, .three, .four { grid-template-columns: minmax(0, 1fr); }
+  main, .halves, .three { grid-template-columns: minmax(0, 1fr); }
   .sentence { grid-template-columns: 1fr; }
-  .axis, .group { grid-template-columns: 4.5rem 1fr; }
+  .axis, .group { grid-template-columns: 5.75rem 1fr; }
   .tip { padding: 0.375rem 0.5rem; max-width: calc(100vw - 2rem); box-sizing: border-box; }
   .tip tbody th { white-space: normal; }
   .tip table { font-size: 0.6875rem; }

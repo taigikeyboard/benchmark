@@ -1,36 +1,45 @@
-# 校對規範
+# Proofreading guide
 
-給兩位校對者（語言模型）。依據只有教育部《臺灣台語常用詞辭典》（教典）與台語使用者的語感；不看任何輸入法的輸出或詞庫。
+For the two proofreaders, both language models. The only authorities are the Ministry of Education's dictionary of
+Taiwanese (`kautian` below) and the feel of the language that its speakers have. Neither the output nor the dictionary of
+any input method is looked at.
 
-每句檢查四件事：
+Check four things in every sentence:
 
-1. **自然**：台灣人會不會這樣講？逐字翻自華語的說法要改。意思要與華語相符，不必逐字對應。
-2. **漢字**：用教典推薦用字。教典沒收的詞，寫通行的漢字並註明。
-3. **讀音**：台羅，標本調，不標變調。教典有兩個以上讀音時，取第一個。輕聲以 `--` 開頭，依教典詞條或例句。
-4. **斷詞**：以教典詞目為單位；一個詞裡的音節用 `-` 連接。
+1. **Naturalness**: would a Taiwanese speaker say it? Rewrite what is Mandarin put over word for word. The meaning has to
+   match the Mandarin, not every word.
+2. **Hanji**: use the characters that kautian recommends. For a word that it lacks, write the common characters and say so.
+3. **Reading**: Tâi-lô, in citation tones, without tone sandhi. Where kautian gives more than one reading, take the first.
+   A neutral tone starts with `--`, after kautian's entries and examples.
+4. **Word boundaries**: the unit is a kautian entry; the syllables of a word are joined with `-`.
 
-另外，若同樣的字母（不看聲調）還能讀成**另一句也通順的話**，寫進 `alts`。
+Besides, when the same letters, tones aside, can also be read as **another sentence that makes sense**, put it in `alts`.
 
-漢羅寫法由 `corpus/rules/script.tsv` 決定，校對者不處理。
+`corpus/rules/script.tsv` decides what Han-Lo writes in romanization; the proofreaders leave that alone.
 
-## 輸出
+## Output
 
-JSON Lines，每句一列，不論有沒有意見：
+JSON Lines, one line per sentence, with or without a remark:
 
 ```json
-{"n": 1, "verdict": "ok|fix|reject", "words": "修正後的整句，格式與輸入相同", "alts": [], "note": "理由，30 字內"}
+{"n": 1, "verdict": "ok|fix|reject", "words": "the whole corrected sentence, in the format of the input", "alts": [], "note": "the reason, briefly"}
 ```
 
-`fix` 才填 `words`。`reject` 表示這句該整句重寫。沒有把握時寫 `fix` 並在 `note` 說明，不要默默放過。
+Fill in `words` only for `fix`. `reject` means that the whole sentence has to be written anew. When in doubt, write `fix` and
+say why in `note`; let nothing pass in silence.
 
-## c2：刊出的原文
+## c2: the published text
 
-`c2` 的句子取自已刊出的文字，**原文就是標準答案，用字一律不改**，規則 1、2 不適用。校對者只檢查：
+The sentences of `c2` come from published text. **The text is the standard answer and is never changed**, so rules 1 and 2 do
+not apply. Check only:
 
-1. **讀音**：全漢與漢羅的漢字怎麼讀（規則 3）。讀音定不下來，而且不看聲調時字母也不同，寫 `reject`。
-2. **斷詞**：規則 4。全羅照原文的連寫，不改。
-3. **漢羅裡的羅馬字**：對應的漢字對不對。
-4. **`alts`**：同樣的字母（不看聲調，也不看斷詞）還能讀成的另一句通順的話，用同一種形式的寫法。
-5. **原文本身**：沒講完、誤植、讀不通的寫 `reject`。
+1. **Reading**: how the Hanji of the Hanji and Han-Lo sentences are read (rule 3). When the reading cannot be settled, and the
+   letters differ even without tones, write `reject`.
+2. **Word boundaries**: rule 4. Romanized sentences keep the hyphens of the text.
+3. **Romanization inside Han-Lo**: is the Hanji given for it the right one?
+4. **`alts`**: another sentence that makes sense and has the same letters, tones and word boundaries aside, written in the
+   same form.
+5. **The text itself**: `reject` what is unfinished, misprinted or makes no sense.
 
-跳過的句子和理由在 `sets/c2/source.txt` 的 `#-` 行。跳過與否在看到任何輸入法的輸出之前決定。
+The sentences that were skipped, and why, are in the `#-` lines of `sets/c2/source.txt`. That was decided before the output of
+any input method was seen.

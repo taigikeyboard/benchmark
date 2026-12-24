@@ -1,5 +1,5 @@
 {
- "name": "信望愛 Taigi-Hakka IME",
+ "name": "FHL Taigi-Hakka IME",
  "engine": "taigihakka",
  "source": "net.fhl.inputmethod.TaigiHakkaIME",
  "app": "~/Library/Input Methods/TaigiHakkaIME.app",

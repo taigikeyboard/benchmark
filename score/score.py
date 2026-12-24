@@ -27,7 +27,7 @@ import text
 ROOT = Path(__file__).resolve().parents[1]
 SEED, RESAMPLES = 20261224, 10000
 LENGTHS = ((4, 8), (9, 16), (17, 40))
-AUTHORS = "96.5%"  # script_table.py: held-out clauses of BONG報 authors that keep the rule themselves
+AUTHORS = "96.5%"  # script_table.py: held-out clauses of BONG Pò authors that keep the rule themselves
 
 
 def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
@@ -100,6 +100,12 @@ def unescape(cell: str) -> str:
     return re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t", "r": "\r"}.get(m[1], m[1]), cell)
 
 
+def name_of(system: str, recorded: str) -> str:
+    """The name in the system file as it is today; a run keeps the one it was recorded with."""
+    path = ROOT / "systems" / f"{system}.json"
+    return json.loads(path.read_text(encoding="utf-8"))["name"] if path.exists() else recorded
+
+
 def load(folder: Path, rows: list[dict], set_digest: str) -> dict:
     """One run, refused unless its files are as the runner left them and it typed this very set."""
     for line in (folder / "manifest.sha256").read_text(encoding="utf-8").splitlines():
@@ -113,7 +119,7 @@ def load(folder: Path, rows: list[dict], set_digest: str) -> dict:
         outputs = {r["id"]: unescape(r["output"]) for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)}
     if list(outputs) != [r["id"] for r in of_form(rows, meta["form"])]:
         raise SystemExit(f"{folder}: sentences missing or out of order")
-    return meta | {"outputs": outputs}
+    return meta | {"name": name_of(folder.parent.name, meta["name"]), "outputs": outputs}
 
 
 def percent(x: float) -> str:
@@ -159,17 +165,17 @@ def separated(form: str, toned: bool, names: set[str]) -> list[str]:
         system = json.loads(path.read_text(encoding="utf-8"))
         typed = system.get("separators", {}).get(form + ("-toned" if toned else ""))
         if typed and system["name"] in names:
-            out.append(f"{system['name']} 的音節之間多打了 `{typed}`，其他輸入法沒有；按鍵幾乎就是答案，不代表轉換能力。\n")
+            out.append(f"{system['name']} had `{typed}` typed between syllables, unlike the others; the keys are nearly the answer, so this says nothing about conversion.\n")
     return out
 
 
 def table(group: dict, form: str) -> list[str]:
     def cell(x: dict) -> str:
-        return f"{percent(x['share'])}（{percent(x['wilson95'][0])}–{percent(x['wilson95'][1])}）"
+        return f"{percent(x['share'])} ({percent(x['wilson95'][0])}–{percent(x['wilson95'][1])})"
 
-    head = ["輸入法", *(["詞對", f"詞和寫法都對（作者自己 {AUTHORS}）"] if form == "HL" else ["標準"]), "標準＋其他正解", "嚴格", "用錯詞" if form == "HL" else "錯誤率"]
-    head += {"TL": ["字母錯", "聲調或輕聲錯", "連寫"], "HL": ["詞對但寫法錯"]}.get(form, [])
-    head += ["羅馬字黏在一起的句數"] if form != "HAN" else []
+    head = ["Input method", *(["Words right", f"Words and script right (authors: {AUTHORS})"] if form == "HL" else ["Standard"]), "Standard and other right answers", "Strict", "Wrong words" if form == "HL" else "Error rate"]
+    head += {"TL": ["Wrong letters", "Wrong tones", "Hyphenation"], "HL": ["Right word, wrong script"]}.get(form, [])
+    head += ["Sentences with syllables run together"] if form != "HAN" else []
     lines = ["| " + " | ".join(head) + " |", "|---" * len(head) + "|"]
     for name, s in sorted(group["systems"].items(), key=lambda x: -x[1]["right"]["right"]):
         cells = [name, cell(s["right"]), *([cell(s["script"])] if form == "HL" else []), percent(s["also"]["share"]),
@@ -181,9 +187,9 @@ def table(group: dict, form: str) -> list[str]:
         cells += [str(s["joined"])] if form != "HAN" else []
         lines.append("| " + " | ".join(cells) + " |")
     for p in group["pairs"]:
-        verdict = f"p = {p['p_holm']:.3g}" if p["p_holm"] < 0.05 else "無顯著差異"
-        lines.append(f"\n{p['a']} 對 {p['b']}：只有前者對 {p['a_only']} 句，只有後者對 {p['b_only']} 句，"
-                     f"差 {p['difference']:+.1%}（{p['ci95'][0]:+.1%} 到 {p['ci95'][1]:+.1%}），{verdict}")
+        verdict = f"p = {p['p_holm']:.3g}" if p["p_holm"] < 0.05 else "no significant difference"
+        lines.append(f"\n{p['a']} against {p['b']}: {p['a_only']} sentences right only in the former, {p['b_only']} only in the latter, "
+                     f"difference {p['difference']:+.1%} ({p['ci95'][0]:+.1%} to {p['ci95'][1]:+.1%}), {verdict}")
     return lines
 
 
@@ -221,8 +227,8 @@ def main() -> None:
         random.Random(SEED).shuffle(listed)
         a.sheet.write_text("".join(json.dumps(dict(zip(("form", "id", "reference", "output"), w, strict=True)) | {"grade": ""},
                                               ensure_ascii=False) + "\n" for w in listed), encoding="utf-8")
-    per_form = "每種形式 " if "form" in rows[0] else ""
-    lines = [f"# 成績\n\n題庫 `{a.set.name}`，{per_form}{len(of_form(rows, 'HAN'))} 句，`rows.jsonl` SHA-256 `{digest(source)}`。括號為 95% 區間。\n"]
+    per_form = " per form" if "form" in rows[0] else ""
+    lines = [f"# Results\n\nSet `{a.set.name}`, {len(of_form(rows, 'HAN'))} sentences{per_form}, SHA-256 of `rows.jsonl` `{digest(source)}`. In brackets: 95% intervals.\n"]
     result = []
     for (platform, form, toned, confirm_by), group in sorted(groups.items()):
         right = group.pop("right")
@@ -234,7 +240,7 @@ def main() -> None:
                                    "ci95": bootstrap(differences), "p": mcnemar(b, c)})
         for pair, adjusted in zip(group["pairs"], holm([q["p"] for q in group["pairs"]]), strict=True):
             pair["p_holm"] = adjusted
-        lines += [f"## {platform}・{form}・{'打' if toned else '不打'}聲調・{'整句' if confirm_by == 'sentence' else '逐詞'}\n",
+        lines += [f"## {platform}, {form}, {'with' if toned else 'without'} tones, {'whole sentences' if confirm_by == 'sentence' else 'word by word'}\n",
                   *separated(form, toned, {run["name"] for run in runs}), *table(group, form), ""]
         result.append({"platform": platform, "form": form, "toned": toned, "confirm_by": confirm_by} | group)
     (a.results / "scores.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

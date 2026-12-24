@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "score"))
 import text
 
 EACH = 60
-# What 公視台語台 itself writes in two ways, by reading: 个 3,665 and 個 836 times; 佇 4,901, and 咧 in many of its 2,630.
+# What Taigi TV itself writes in two ways, by reading: 个 3,665 and 個 836 times; 佇 4,901, and 咧 in many of its 2,630.
 BOTH = {"e5": {"个", "個"}, "ti7": {"佇", "咧"}}
 
 

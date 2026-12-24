@@ -21,5 +21,7 @@ public final class TaigiEngineService {
     public func setEnableAutoSpace(_ on: Bool) { fatalError() }
     public func setEnableIslandDoctrine(_ on: Bool) { fatalError() }
     public func doneNailing() -> Bool { fatalError() }
+    public func getCandidateCountAtNailPos() -> Int { fatalError() }
+    public func getCandidatesAtNailPos(startIndex: Int, count: Int, completion: @escaping ([TaigiCandidateModel]?) -> ()) { fatalError() }
     public func getConfirmedCandidates(completion: @escaping ([TaigiCandidateModel]?) -> ()) { fatalError() }
 }

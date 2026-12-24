@@ -25,9 +25,19 @@ func composed() -> String {
     return text
 }
 
+struct Candidates: Encodable { let candidates: [String] }
+
 say(Ready(engine: engine.getEngineVersion()))
 while let keys = readLine() {
     engine.clearLine()
+    // A line that starts with `?` asks for the candidates of its keys, what Return would write first; nothing is confirmed.
+    if keys.hasPrefix("?") {
+        for key in keys.dropFirst() { engine.insertText(String(key)) }
+        var texts = [composed()]
+        engine.getCandidatesAtNailPos(startIndex: 0, count: engine.getCandidateCountAtNailPos()) { texts += ($0 ?? []).map(\.text) }
+        say(Candidates(candidates: texts))
+        continue
+    }
     var times: [Double] = [], shown = ""
     for key in keys {
         let start = DispatchTime.now().uptimeNanoseconds

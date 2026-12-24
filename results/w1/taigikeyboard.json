@@ -1,0 +1,27 @@
+{
+ "name": "TaigiKeyboard",
+ "version": "2026.12.1 (main cb857d80b)",
+ "dictionary": {
+  "default": {
+   "1": 22243,
+   "2": 30467,
+   "3": 13415,
+   "4+": 5624
+  },
+  "all": {
+   "1": 25579,
+   "2": 87966,
+   "3": 42920,
+   "4+": 13304
+  },
+  "default_sources": [
+   "taigitv",
+   "kungge",
+   "stti",
+   "khpoo",
+   "lkk",
+   "dev",
+   "kautian"
+  ]
+ }
+}

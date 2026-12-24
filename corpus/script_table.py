@@ -1,4 +1,4 @@
-"""The Han-Lo rule table: how often 台文通訊BONG報 writes each word in romanization.
+"""The Han-Lo rule table: how often BONG Pò writes each word in romanization.
 
   uv run python corpus/script_table.py [--low 0.1] [--high 0.9]
 

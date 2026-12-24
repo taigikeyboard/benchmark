@@ -25,6 +25,7 @@ jobs:
           python-version: "3.13"
       - name: The sets are the frozen ones, and the raw outputs still give the published scores
         run: |
+          (cd sets/w1 && sha256sum -c SHA256SUMS)
           for set in c1 c2; do
             (cd sets/$set && sha256sum -c SHA256SUMS)
             python score/score.py results/$set

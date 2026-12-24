@@ -1,0 +1,12 @@
+{
+ "name": "FHL Taigi-Hakka IME",
+ "version": "3.5.0",
+ "dictionary": {
+  "default": {
+   "1": 11749,
+   "2": 77525,
+   "3": 34815,
+   "4+": 4439
+  }
+ }
+}

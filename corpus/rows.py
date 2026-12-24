@@ -95,6 +95,7 @@ def forms(words: list[dict]) -> dict[str, str]:
 
 
 def check(row: dict) -> list[str]:
+    """What a proofreader should look at. The wording is part of the frozen sets and their checksums, so it stays."""
     flags, words = [], row["words"]
     for w in words:
         han, key = w["han"], tl.key(w["tl"])
@@ -187,7 +188,7 @@ def main() -> None:
             row["flags"].append(f"語料已有相同片段：{', '.join(known[row['id']][:3])}")
         row["forms"] = forms(row["words"])
     a.out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-    sources = Counter("教典" if w["src"] == "kautian" else "其他辭典" if w["src"] != "none" else "無" for r in rows for w in r["words"])
+    sources = Counter("kautian" if w["src"] == "kautian" else "other dictionaries" if w["src"] != "none" else "none" for r in rows for w in r["words"])
     print(f"{len(rows)} sentences, {sum(sources.values())} words {dict(sources)}, {sum(bool(r['flags']) for r in rows)} flagged")
     for r in rows:
         for f in r["flags"]:

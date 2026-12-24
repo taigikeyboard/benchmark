@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>台語題庫校對</title>
+<title>Proofreading the set</title>
 <style>
 /* system-ui on macOS draws tone 8 (U+030D) as a broken glyph: Helvetica Neue first */
 :root { color-scheme: light dark; --ink: light-dark(#1c2321, #e8ece9); --dim: light-dark(#5d6965, #9aa8a2);
@@ -33,22 +33,22 @@ footer div { max-width: 860px; margin: auto; padding: 10px 16px; display: flex; 
   <header><span id="count"></span><progress id="bar"></progress></header>
   <h1 id="zh"></h1>
   <div id="words"></div>
-  <dl><dt>漢羅</dt><dd id="HL"></dd><dt>全漢</dt><dd id="HAN"></dd><dt>全羅</dt><dd id="TL"></dd></dl>
+  <dl><dt>Han-Lo</dt><dd id="HL"></dd><dt>Hanji</dt><dd id="HAN"></dd><dt>Romanization</dt><dd id="TL"></dd></dl>
   <div id="flags"></div>
   <div id="proposals"></div>
-  <label><span>修改（漢字/台羅，詞與詞用空白隔開）</span><textarea id="text" rows="3"></textarea></label>
-  <label><span>同樣字母、不看聲調，還能打出的另一句通順的話（選填，格式同上，一行一句）</span><textarea id="alts" rows="1"></textarea></label>
-  <label><span>備註（選填）</span><input id="note"></label>
+  <label><span>Correct (Hanji/TL, with spaces between words)</span><textarea id="text" rows="3"></textarea></label>
+  <label><span>Another sentence that makes sense with the same letters, tones aside (optional, same format, one per line)</span><textarea id="alts" rows="1"></textarea></label>
+  <label><span>Note (optional)</span><input id="note"></label>
 </main>
 <footer><div>
-  <button id="prev">← 上一句</button><button id="next">下一句 →</button>
-  <button id="no">退件（R）</button><button id="ok">接受（Enter）</button><span id="state" role="status"></span>
+  <button id="prev">← Previous</button><button id="next">Next →</button>
+  <button id="no">Reject (R)</button><button id="ok">Accept (Enter)</button><span id="state" role="status"></span>
 </div></footer>
 <script type="module">
 const $ = (id) => document.getElementById(id);
 const post = (path, body) => fetch(path, { method: "POST", body: JSON.stringify(body) });
 const { items, decisions } = await (await fetch("/items")).json();
-const LABEL = { han: "漢字", lo: "羅馬字", either: "兩可" };
+const LABEL = { han: "Hanji", lo: "romanized", either: "either" };
 let at = 0, words = [], original = "", spent = 0, since = performance.now();
 
 const asText = (ws) => ws.map((w) => `${w.han}/${w.tl}`).join(" ");
@@ -69,9 +69,9 @@ function draw() {
   $("words").replaceChildren(...words.map((w, i) => {
     const b = document.createElement("button");
     b.className = w.script;
-    b.title = "按一下換寫法：漢字 → 羅馬字 → 兩可";
+    b.title = "Click to change the script: Hanji → romanized → either";
     b.append(Object.assign(document.createElement("small"), { textContent: w.tl }), Object.assign(document.createElement("b"), { textContent: w.han }),
-      Object.assign(document.createElement("small"), { textContent: LABEL[w.script] + (w.script === "either" ? `（${LABEL[w.prefer]}較多）` : "") }));
+      Object.assign(document.createElement("small"), { textContent: LABEL[w.script] + (w.script === "either" ? ` (mostly ${LABEL[w.prefer]})` : "") }));
     b.onclick = () => { cycle(w); draw(); $("words").children[i].focus(); };
     return b;
   }));
@@ -103,17 +103,17 @@ function show(i) {
   flags(item.flags);
   $("proposals").replaceChildren(...item.proposals.map((p) => {
     const box = Object.assign(document.createElement("div"), { className: "note" });
-    box.append(Object.assign(document.createElement("p"), { textContent: `校對者 ${p.by}：${p.note}` }));
+    box.append(Object.assign(document.createElement("p"), { textContent: `Proofreader ${p.by}: ${p.note}` }));
     if (p.words) {
-      const use = Object.assign(document.createElement("button"), { textContent: "套用" });
+      const use = Object.assign(document.createElement("button"), { textContent: "Apply" });
       use.onclick = () => parse(p.words);
-      box.append(Object.assign(document.createElement("p"), { textContent: p.changed.join("；") }), use);
+      box.append(Object.assign(document.createElement("p"), { textContent: p.changed.join("; ") }), use);
     }
     return box;
   }));
   const n = Object.keys(decisions).length;
-  $("count").textContent = `第 ${at + 1} 句，已完成 ${n}／${items.length}`; $("bar").max = items.length; $("bar").value = n;
-  $("state").textContent = done ? `已${{ ok: "接受", fix: "修改後接受", reject: "退件" }[done.verdict]}` : n === items.length ? "全部完成" : "";
+  $("count").textContent = `Sentence ${at + 1}, ${n} of ${items.length} done`; $("bar").max = items.length; $("bar").value = n;
+  $("state").textContent = done ? { ok: "Accepted", fix: "Accepted with corrections", reject: "Rejected" }[done.verdict] : n === items.length ? "All done" : "";
   spent = 0; since = performance.now(); draw(); scrollTo(0, 0); document.activeElement.blur();
 }
 async function decide(verdict) {
@@ -122,7 +122,7 @@ async function decide(verdict) {
   const item = items[at];
   const d = { n: item.n, words, alts: $("alts").value.split("\n").map((s) => s.trim()).filter(Boolean), note: $("note").value.trim(),
     verdict: verdict === "ok" && JSON.stringify(words) !== original ? "fix" : verdict, ms: Math.round(spent) + (decisions[item.n]?.ms ?? 0) };
-  if (!(await post("/decide", d)).ok) { $("state").textContent = "沒有存成功，請確認程式還在執行"; return; }
+  if (!(await post("/decide", d)).ok) { $("state").textContent = "Not saved; is the program still running?"; return; }
   decisions[item.n] = d;
   const left = [...items.keys()].map((k) => (at + 1 + k) % items.length).find((k) => !decisions[items[k].n]);
   show(left ?? at);

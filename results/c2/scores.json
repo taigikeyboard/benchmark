@@ -5,7 +5,7 @@
   "toned": false,
   "confirm_by": "sentence",
   "systems": {
-   "信望愛 Taigi-Hakka IME 3.5.0": {
+   "FHL Taigi-Hakka IME 3.5.0": {
     "right": {
      "right": 0,
      "share": 0.0,
@@ -123,7 +123,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi 1.7.0": {
+   "MOE TaiwaneseTaigi 1.7.0": {
     "right": {
      "right": 3,
      "share": 0.05,
@@ -182,7 +182,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+   "MOE TaiwaneseTaigi (word mode off) 1.7.0": {
     "right": {
      "right": 2,
      "share": 0.03333333333333333,
@@ -244,7 +244,7 @@
   },
   "pairs": [
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
     "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "a_only": 0,
     "b_only": 25,
@@ -257,8 +257,8 @@
     "p_holm": 3.5762786865234375e-07
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 0,
     "b_only": 3,
     "difference": -0.05,
@@ -270,8 +270,8 @@
     "p_holm": 0.75
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 2,
     "difference": -0.03333333333333333,
@@ -284,7 +284,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 23,
     "b_only": 1,
     "difference": 0.36666666666666664,
@@ -297,7 +297,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 23,
     "b_only": 0,
     "difference": 0.38333333333333336,
@@ -309,8 +309,8 @@
     "p_holm": 1.1920928955078125e-06
    },
    {
-    "a": "教育部 TaiwaneseTaigi 1.7.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "MOE TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 3,
     "b_only": 2,
     "difference": 0.016666666666666666,
@@ -329,7 +329,7 @@
   "toned": false,
   "confirm_by": "word",
   "systems": {
-   "信望愛 Taigi-Hakka IME 3.5.0": {
+   "FHL Taigi-Hakka IME 3.5.0": {
     "right": {
      "right": 1,
      "share": 0.016666666666666666,
@@ -447,7 +447,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi 1.7.0": {
+   "MOE TaiwaneseTaigi 1.7.0": {
     "right": {
      "right": 20,
      "share": 0.3333333333333333,
@@ -506,7 +506,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+   "MOE TaiwaneseTaigi (word mode off) 1.7.0": {
     "right": {
      "right": 20,
      "share": 0.3333333333333333,
@@ -568,7 +568,7 @@
   },
   "pairs": [
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
     "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "a_only": 0,
     "b_only": 26,
@@ -581,8 +581,8 @@
     "p_holm": 1.7881393432617188e-07
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 0,
     "b_only": 19,
     "difference": -0.31666666666666665,
@@ -594,8 +594,8 @@
     "p_holm": 1.9073486328125e-05
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 19,
     "difference": -0.31666666666666665,
@@ -608,7 +608,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 9,
     "b_only": 2,
     "difference": 0.11666666666666667,
@@ -621,7 +621,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 9,
     "b_only": 2,
     "difference": 0.11666666666666667,
@@ -633,8 +633,8 @@
     "p_holm": 0.1962890625
    },
    {
-    "a": "教育部 TaiwaneseTaigi 1.7.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "MOE TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 0,
     "difference": 0.0,
@@ -653,7 +653,7 @@
   "toned": true,
   "confirm_by": "sentence",
   "systems": {
-   "信望愛 Taigi-Hakka IME 3.5.0": {
+   "FHL Taigi-Hakka IME 3.5.0": {
     "right": {
      "right": 0,
      "share": 0.0,
@@ -771,7 +771,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi 1.7.0": {
+   "MOE TaiwaneseTaigi 1.7.0": {
     "right": {
      "right": 6,
      "share": 0.1,
@@ -830,7 +830,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+   "MOE TaiwaneseTaigi (word mode off) 1.7.0": {
     "right": {
      "right": 26,
      "share": 0.43333333333333335,
@@ -892,7 +892,7 @@
   },
   "pairs": [
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
     "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "a_only": 0,
     "b_only": 38,
@@ -905,8 +905,8 @@
     "p_holm": 4.3655745685100555e-11
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 0,
     "b_only": 6,
     "difference": -0.1,
@@ -918,8 +918,8 @@
     "p_holm": 0.03380107879638672
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 26,
     "difference": -0.43333333333333335,
@@ -932,7 +932,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 34,
     "b_only": 2,
     "difference": 0.5333333333333333,
@@ -945,7 +945,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 17,
     "b_only": 5,
     "difference": 0.2,
@@ -957,8 +957,8 @@
     "p_holm": 0.03380107879638672
    },
    {
-    "a": "教育部 TaiwaneseTaigi 1.7.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "MOE TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 20,
     "difference": -0.3333333333333333,
@@ -977,7 +977,7 @@
   "toned": true,
   "confirm_by": "word",
   "systems": {
-   "信望愛 Taigi-Hakka IME 3.5.0": {
+   "FHL Taigi-Hakka IME 3.5.0": {
     "right": {
      "right": 0,
      "share": 0.0,
@@ -1095,7 +1095,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi 1.7.0": {
+   "MOE TaiwaneseTaigi 1.7.0": {
     "right": {
      "right": 36,
      "share": 0.6,
@@ -1154,7 +1154,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+   "MOE TaiwaneseTaigi (word mode off) 1.7.0": {
     "right": {
      "right": 36,
      "share": 0.6,
@@ -1216,7 +1216,7 @@
   },
   "pairs": [
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
     "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "a_only": 0,
     "b_only": 38,
@@ -1229,8 +1229,8 @@
     "p_holm": 4.3655745685100555e-11
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 0,
     "b_only": 36,
     "difference": -0.6,
@@ -1242,8 +1242,8 @@
     "p_holm": 1.4551915228366852e-10
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 36,
     "difference": -0.6,
@@ -1256,7 +1256,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 6,
     "b_only": 4,
     "difference": 0.03333333333333333,
@@ -1269,7 +1269,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 6,
     "b_only": 4,
     "difference": 0.03333333333333333,
@@ -1281,8 +1281,8 @@
     "p_holm": 1.0
    },
    {
-    "a": "教育部 TaiwaneseTaigi 1.7.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "MOE TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 0,
     "difference": 0.0,
@@ -1609,7 +1609,7 @@
   "toned": false,
   "confirm_by": "sentence",
   "systems": {
-   "信望愛 Taigi-Hakka IME 3.5.0": {
+   "FHL Taigi-Hakka IME 3.5.0": {
     "right": {
      "right": 0,
      "share": 0.0,
@@ -1733,7 +1733,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi 1.7.0": {
+   "MOE TaiwaneseTaigi 1.7.0": {
     "right": {
      "right": 5,
      "share": 0.08333333333333333,
@@ -1795,7 +1795,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+   "MOE TaiwaneseTaigi (word mode off) 1.7.0": {
     "right": {
      "right": 13,
      "share": 0.21666666666666667,
@@ -1860,7 +1860,7 @@
   },
   "pairs": [
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
     "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "a_only": 0,
     "b_only": 25,
@@ -1873,8 +1873,8 @@
     "p_holm": 3.5762786865234375e-07
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 0,
     "b_only": 5,
     "difference": -0.08333333333333333,
@@ -1886,8 +1886,8 @@
     "p_holm": 0.0771484375
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 13,
     "difference": -0.21666666666666667,
@@ -1900,7 +1900,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 21,
     "b_only": 1,
     "difference": 0.3333333333333333,
@@ -1913,7 +1913,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 14,
     "b_only": 2,
     "difference": 0.2,
@@ -1925,8 +1925,8 @@
     "p_holm": 0.012542724609375
    },
    {
-    "a": "教育部 TaiwaneseTaigi 1.7.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "MOE TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 2,
     "b_only": 10,
     "difference": -0.13333333333333333,
@@ -1945,7 +1945,7 @@
   "toned": false,
   "confirm_by": "word",
   "systems": {
-   "信望愛 Taigi-Hakka IME 3.5.0": {
+   "FHL Taigi-Hakka IME 3.5.0": {
     "right": {
      "right": 2,
      "share": 0.03333333333333333,
@@ -2069,7 +2069,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi 1.7.0": {
+   "MOE TaiwaneseTaigi 1.7.0": {
     "right": {
      "right": 22,
      "share": 0.36666666666666664,
@@ -2131,7 +2131,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+   "MOE TaiwaneseTaigi (word mode off) 1.7.0": {
     "right": {
      "right": 24,
      "share": 0.4,
@@ -2196,7 +2196,7 @@
   },
   "pairs": [
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
     "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "a_only": 1,
     "b_only": 23,
@@ -2209,8 +2209,8 @@
     "p_holm": 1.7881393432617188e-05
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 1,
     "b_only": 21,
     "difference": -0.3333333333333333,
@@ -2222,8 +2222,8 @@
     "p_holm": 4.38690185546875e-05
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 1,
     "b_only": 23,
     "difference": -0.36666666666666664,
@@ -2236,7 +2236,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 8,
     "b_only": 6,
     "difference": 0.03333333333333333,
@@ -2249,7 +2249,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 7,
     "b_only": 7,
     "difference": 0.0,
@@ -2261,8 +2261,8 @@
     "p_holm": 1.0
    },
    {
-    "a": "教育部 TaiwaneseTaigi 1.7.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "MOE TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 2,
     "difference": -0.03333333333333333,
@@ -2281,7 +2281,7 @@
   "toned": true,
   "confirm_by": "sentence",
   "systems": {
-   "信望愛 Taigi-Hakka IME 3.5.0": {
+   "FHL Taigi-Hakka IME 3.5.0": {
     "right": {
      "right": 55,
      "share": 0.9166666666666666,
@@ -2405,7 +2405,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi 1.7.0": {
+   "MOE TaiwaneseTaigi 1.7.0": {
     "right": {
      "right": 38,
      "share": 0.6333333333333333,
@@ -2467,7 +2467,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+   "MOE TaiwaneseTaigi (word mode off) 1.7.0": {
     "right": {
      "right": 42,
      "share": 0.7,
@@ -2532,7 +2532,7 @@
   },
   "pairs": [
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
     "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "a_only": 13,
     "b_only": 5,
@@ -2545,8 +2545,8 @@
     "p_holm": 0.28875732421875
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 21,
     "b_only": 4,
     "difference": 0.2833333333333333,
@@ -2558,8 +2558,8 @@
     "p_holm": 0.005463123321533203
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 16,
     "b_only": 3,
     "difference": 0.21666666666666667,
@@ -2572,7 +2572,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 14,
     "b_only": 5,
     "difference": 0.15,
@@ -2585,7 +2585,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 10,
     "b_only": 5,
     "difference": 0.08333333333333333,
@@ -2597,8 +2597,8 @@
     "p_holm": 0.603515625
    },
    {
-    "a": "教育部 TaiwaneseTaigi 1.7.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "MOE TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 6,
     "b_only": 10,
     "difference": -0.06666666666666667,
@@ -2617,7 +2617,7 @@
   "toned": true,
   "confirm_by": "word",
   "systems": {
-   "信望愛 Taigi-Hakka IME 3.5.0": {
+   "FHL Taigi-Hakka IME 3.5.0": {
     "right": {
      "right": 55,
      "share": 0.9166666666666666,
@@ -2741,7 +2741,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi 1.7.0": {
+   "MOE TaiwaneseTaigi 1.7.0": {
     "right": {
      "right": 49,
      "share": 0.8166666666666667,
@@ -2803,7 +2803,7 @@
      }
     }
    },
-   "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0": {
+   "MOE TaiwaneseTaigi (word mode off) 1.7.0": {
     "right": {
      "right": 50,
      "share": 0.8333333333333334,
@@ -2868,7 +2868,7 @@
   },
   "pairs": [
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
     "b": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
     "a_only": 12,
     "b_only": 4,
@@ -2881,8 +2881,8 @@
     "p_holm": 0.46087646484375
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 11,
     "b_only": 5,
     "difference": 0.1,
@@ -2894,8 +2894,8 @@
     "p_holm": 1.0
    },
    {
-    "a": "信望愛 Taigi-Hakka IME 3.5.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "FHL Taigi-Hakka IME 3.5.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 10,
     "b_only": 5,
     "difference": 0.08333333333333333,
@@ -2908,7 +2908,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi 1.7.0",
     "a_only": 5,
     "b_only": 7,
     "difference": -0.03333333333333333,
@@ -2921,7 +2921,7 @@
    },
    {
     "a": "TaigiKeyboard 2026.12.1 (main cb857d80b)",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 4,
     "b_only": 7,
     "difference": -0.05,
@@ -2933,8 +2933,8 @@
     "p_holm": 1.0
    },
    {
-    "a": "教育部 TaiwaneseTaigi 1.7.0",
-    "b": "教育部 TaiwaneseTaigi（關閉單詞模式） 1.7.0",
+    "a": "MOE TaiwaneseTaigi 1.7.0",
+    "b": "MOE TaiwaneseTaigi (word mode off) 1.7.0",
     "a_only": 0,
     "b_only": 1,
     "difference": -0.016666666666666666,

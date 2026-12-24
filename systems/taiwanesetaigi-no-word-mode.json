@@ -1,5 +1,5 @@
 {
- "name": "教育部 TaiwaneseTaigi（關閉單詞模式）",
+ "name": "MOE TaiwaneseTaigi (word mode off)",
  "engine": "taiwanesetaigi",
  "source": "tw.edu.inputmethod.TaiwaneseTaigi",
  "app": "~/Library/Input Methods/TaiwaneseTaigi.app",

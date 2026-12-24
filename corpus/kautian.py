@@ -1,4 +1,4 @@
-"""The MOE Taiwanese dictionary (教育部臺灣台語常用詞辭典), read from its ODS dump."""
+"""The MOE's dictionary of frequently used Taiwanese, read from its ODS dump."""
 
 import json
 import re

@@ -46,6 +46,20 @@ static void press(IMKInputController *controller, Field *field, unichar key) {
     if (![controller handleEvent:event client:field]) [field.text appendString:text];
 }
 
+/// What its candidate window would list after the keys and the confirm key.
+static NSArray *candidates(IMKInputController *controller, Field *field, const char *keys, ssize_t length) {
+    for (ssize_t i = 0; i < length; i++) press(controller, field, keys[i]);
+    if (!field.preedit.length) return @[];
+    press(controller, field, ' ');
+    if (!field.preedit.length) return @[ field.text ];  // the only one goes straight into the text
+    NSMutableArray *found = [NSMutableArray new];
+    NSUInteger count = ((NSUInteger (*)(id, SEL, id))objc_msgSend)(controller, NSSelectorFromString(@"candidateCountForController:"), nil);
+    for (NSUInteger i = 0; i < count; i++)
+        [found addObject:plain(((id (*)(id, SEL, id, NSUInteger))objc_msgSend)(controller, NSSelectorFromString(@"candidateController:candidateAtIndex:"), nil, i))];
+    for (int i = 0; field.preedit.length && i < CONFIRM_LIMIT; i++) press(controller, field, 27);
+    return found;
+}
+
 static void say(NSDictionary *value) {
     NSMutableData *line = [[NSJSONSerialization dataWithJSONObject:value options:0 error:nil] mutableCopy];
     [line appendBytes:"\n" length:1];
@@ -66,6 +80,11 @@ static void run(id application, SEL command) {
             if (line[length - 1] == '\n') length--;
             field.text = [NSMutableString new];
             field.preedit = @"";
+            // A line that starts with `?` asks for the candidates of its keys, which are then given up.
+            if (line[0] == '?') {
+                say(@{@"candidates" : candidates(controller, field, line + 1, length - 1), @"left" : field.preedit});
+                continue;
+            }
             NSMutableArray *times = [NSMutableArray new];
             void (^timed)(unichar) = ^(unichar key) {
                 uint64_t start = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);

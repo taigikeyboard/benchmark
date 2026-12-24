@@ -8,7 +8,7 @@ PORT ?= 8000
 UV := uv run python
 
 .DEFAULT_GOAL := help
-.PHONY: help all set run resources score page serve check test lint clean
+.PHONY: help all set run performance words score page serve check test lint clean
 
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z]+:.*## / {printf "  make %-10s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -22,8 +22,11 @@ set: ## Rebuild c2's rows.jsonl and checksums from source.txt (needs ../taigi-co
 run: ## Type the set into SYSTEM's engine; FORMS="HAN HL TL", ARGS="--toned --by-word"
 	$(UV) runner/engine.py systems/$(SYSTEM).json --set sets/$(SET) --form $(FORMS) $(ARGS)
 
-resources: ## Measure SYSTEM's memory, CPU and time per key; run nothing else meanwhile
-	$(UV) runner/engine.py systems/$(SYSTEM).json --set sets/$(SET) --resources
+performance: ## Measure SYSTEM's time per key, start, memory and size; run nothing else meanwhile
+	$(UV) runner/engine.py systems/$(SYSTEM).json --set sets/$(SET) --performance
+
+words: ## Look every word of sets/w1 up in all input methods, and count their dictionaries
+	$(UV) runner/words.py $(foreach s,taigikeyboard taiwanesetaigi taiwanesetaigi-no-word-mode taigihakka,systems/$(s).json)
 
 score: ## Raw outputs -> scores.json and scores.md of SET=c2
 	$(UV) score/score.py results/$(SET) > /dev/null
@@ -37,6 +40,7 @@ serve: page ## Build the page and serve it on localhost, PORT=8000
 check: ## What CI checks: the sets are the frozen ones, the scores follow from the outputs
 	cd sets/c1 && shasum -a 256 -c SHA256SUMS
 	cd sets/c2 && shasum -a 256 -c SHA256SUMS
+	cd sets/w1 && shasum -a 256 -c SHA256SUMS
 	$(MAKE) score SET=c1
 	$(MAKE) score SET=c2
 	git diff --exit-code results

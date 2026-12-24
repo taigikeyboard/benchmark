@@ -2,7 +2,7 @@
 
   uv run python corpus/draw.py sets/c2/drawn.tsv
 
-HAN: Taiwanese news of 公視台語台. HL: 台文通訊BONG報. TL: articles of 楊允言's corpus printed
+HAN: news of Taigi TV. HL: BONG Pò. TL: articles of Iûnn Ún-giân's corpus printed
 in Pe̍h-ōe-jī, rewritten as TL.
 One clause for each article, in an order fixed by SEED. More are drawn than the set needs: a person reads
 them from the top, and writes down why one is passed over (ANNOTATION.md).
